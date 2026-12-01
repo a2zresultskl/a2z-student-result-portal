@@ -1,5 +1,6 @@
+
 // A2Z Student Result Portal
-// Google Sheet Data Fetch
+// Google Sheet + PDF Result System
 
 
 const sheetURL = 
@@ -9,7 +10,12 @@ const sheetURL =
 
 let admissionNo = localStorage.getItem("admissionNo");
 
+let studentResult = [];
 
+
+
+
+// Fetch Google Sheet Data
 
 fetch(sheetURL)
 
@@ -21,41 +27,38 @@ fetch(sheetURL)
     let rows = data.split("\n");
 
 
-    let resultData = [];
-
-
     rows.forEach((row,index)=>{
 
 
         if(index === 0) return;
 
 
-        let column = row.split(",");
+        let col = row.split(",");
 
 
 
-        if(column[1] === admissionNo){
+        if(col[1] == admissionNo){
 
 
-            resultData.push({
+            studentResult.push({
 
-                slno: column[0],
+                slno: col[0],
 
-                admission: column[1],
+                admission: col[1],
 
-                name: column[2],
+                name: col[2],
 
-                course: column[3],
+                course: col[3],
 
-                batch: column[4],
+                batch: col[4],
 
-                semester: column[5],
+                semester: col[5],
 
-                subject: column[6],
+                subject: col[6],
 
-                maxMark: Number(column[7]),
+                maxMark:Number(col[7]),
 
-                obtained: Number(column[8])
+                mark:Number(col[8])
 
             });
 
@@ -67,7 +70,7 @@ fetch(sheetURL)
 
 
 
-    displayResult(resultData);
+    showResult(studentResult);
 
 
 
@@ -83,23 +86,26 @@ fetch(sheetURL)
 
 
 
-function displayResult(data){
+// Display Result
+
+
+function showResult(data){
 
 
     if(data.length === 0){
 
 
         document.getElementById("studentDetails").innerHTML =
-        "No Result Found";
-
+        "<h3>No Result Found</h3>";
 
         return;
+
 
     }
 
 
 
-    let student = data[0];
+    let student=data[0];
 
 
 
@@ -122,22 +128,21 @@ function displayResult(data){
 
 
 
-    let table = document.getElementById("resultTable");
+    let table=document.getElementById("resultTable");
+
+
+    let total=0;
+
+    let maxTotal=0;
 
 
 
-    let total = 0;
-
-    let maxTotal = 0;
+    data.forEach(item=>{
 
 
+        total += item.mark;
 
-    data.forEach(subject=>{
-
-
-        total += subject.obtained;
-
-        maxTotal += subject.maxMark;
+        maxTotal += item.maxMark;
 
 
 
@@ -146,13 +151,13 @@ function displayResult(data){
 
         <tr>
 
-        <td>${subject.subject}</td>
+        <td>${item.subject}</td>
 
-        <td>${subject.maxMark}</td>
+        <td>${item.maxMark}</td>
 
-        <td>${subject.obtained}</td>
+        <td>${item.mark}</td>
 
-        <td>${calculateGrade(subject.obtained)}</td>
+        <td>${calculateGrade(item.mark)}</td>
 
         </tr>
 
@@ -160,11 +165,12 @@ function displayResult(data){
         `;
 
 
+
     });
 
 
 
-    let percentage = ((total/maxTotal)*100).toFixed(2);
+    let percentage=((total/maxTotal)*100).toFixed(2);
 
 
 
@@ -173,7 +179,7 @@ function displayResult(data){
 
     <h3>Overall Result</h3>
 
-    <p><b>Total Mark:</b> ${total} / ${maxTotal}</p>
+    <p><b>Total Mark:</b> ${total}/${maxTotal}</p>
 
     <p><b>Percentage:</b> ${percentage}%</p>
 
@@ -189,34 +195,37 @@ function displayResult(data){
 
 
 
+// Grade Calculation
+
+
 function calculateGrade(mark){
 
 
-    if(mark >= 90){
+    if(mark>=90){
 
         return "A+";
 
     }
 
-    else if(mark >= 80){
+    else if(mark>=80){
 
         return "A";
 
     }
 
-    else if(mark >= 70){
+    else if(mark>=70){
 
         return "B+";
 
     }
 
-    else if(mark >= 60){
+    else if(mark>=60){
 
         return "B";
 
     }
 
-    else if(mark >= 50){
+    else if(mark>=50){
 
         return "C";
 
@@ -227,6 +236,120 @@ function calculateGrade(mark){
         return "F";
 
     }
+
+
+}
+
+
+
+
+
+
+// PDF DOWNLOAD FUNCTION
+
+
+function downloadPDF(){
+
+
+    const { jsPDF } = window.jspdf;
+
+
+    let doc = new jsPDF();
+
+
+
+    doc.setFontSize(16);
+
+    doc.text("A2Z Professional Diploma in Automobile Engineering",10,15);
+
+
+    doc.setFontSize(14);
+
+    doc.text("Student Result",10,25);
+
+
+
+    let student=studentResult[0];
+
+
+
+    doc.setFontSize(11);
+
+
+    doc.text(`Name: ${student.name}`,10,40);
+
+    doc.text(`Admission No: ${student.admission}`,10,50);
+
+    doc.text(`Course: ${student.course}`,10,60);
+
+    doc.text(`Batch: ${student.batch}`,10,70);
+
+
+
+
+    let tableData=[];
+
+
+
+    studentResult.forEach(item=>{
+
+
+        tableData.push([
+
+            item.subject,
+
+            item.maxMark,
+
+            item.mark,
+
+            calculateGrade(item.mark)
+
+        ]);
+
+
+    });
+
+
+
+    doc.autoTable({
+
+
+        startY:80,
+
+        head:[["Subject","Maximum","Obtained","Grade"]],
+
+        body:tableData
+
+
+    });
+
+
+
+
+    let total=studentResult.reduce((sum,x)=>sum+x.mark,0);
+
+
+    let max=studentResult.reduce((sum,x)=>sum+x.maxMark,0);
+
+
+
+    let percentage=((total/max)*100).toFixed(2);
+
+
+
+    doc.text(
+
+    `Total: ${total}/${max}   Percentage: ${percentage}%`,
+
+    10,
+
+    doc.lastAutoTable.finalY + 20
+
+    );
+
+
+
+    doc.save("A2Z_Result.pdf");
 
 
 }
