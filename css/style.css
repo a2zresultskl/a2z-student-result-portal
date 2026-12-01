@@ -1,0 +1,179 @@
+/* A2Z Student Result Portal */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+body {
+    background: #ffffff;
+    color: #333;
+}
+
+
+/* Header */
+
+header {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    background: #c62828;
+    color: white;
+    padding: 15px;
+}
+
+
+.logo img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+
+.title {
+    text-align: center;
+}
+
+
+.title h1 {
+    font-size: 35px;
+    font-weight: 700;
+}
+
+
+.title p {
+    font-size: 16px;
+}
+
+
+
+/* Hero Section */
+
+.hero {
+    min-height: calc(100vh - 170px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+
+.hero h2 {
+    color: #c62828;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+
+.hero p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.6;
+}
+
+
+
+/* Search Box */
+
+.search-box {
+    margin-top: 35px;
+    display: flex;
+    gap: 15px;
+}
+
+
+.search-box input {
+
+    width: 300px;
+    padding: 15px;
+
+    border: 2px solid #c62828;
+    border-radius: 8px;
+
+    font-size: 16px;
+
+}
+
+
+.search-box button {
+
+    background: #c62828;
+    color: white;
+
+    border: none;
+
+    padding: 15px 25px;
+
+    border-radius: 8px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.search-box button:hover {
+
+    background: #8e0000;
+
+}
+
+
+
+/* Footer */
+
+footer {
+
+    background: #c62828;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 15px;
+
+    font-size: 14px;
+
+}
+
+
+
+/* Mobile Responsive */
+
+@media(max-width:600px){
+
+    header{
+        flex-direction: column;
+        height:auto;
+    }
+
+
+    .search-box{
+
+        flex-direction: column;
+
+    }
+
+
+    .search-box input{
+
+        width:280px;
+
+    }
+
+
+    .hero h2{
+
+        font-size:28px;
+
+    }
+
+}
