@@ -1059,27 +1059,35 @@ let y=doc.lastAutoTable.finalY+20;
 
 
 doc.text(
-
-"Percentage : "+percentage+"%",
-
+  
+"Overall Mark : "+total+" / "+maxTotal,
 14,
-
 y
-
 );
 
 
+doc.text(
+  
+"Percentage : "+percentage+"%",
+14,
+y+10
+);
+
 
 doc.text(
-
-"Status : "+
-
-(Number(percentage)>=50?"PASSED":"FAILED"),
-
+  
+"Grade : "+calculateGrade(percentage),
 14,
+y+20
+);
 
-y+10
 
+doc.text(
+  
+"Status : "+
+(Number(percentage)>=50?"PASSED":"FAILED"),
+14,
+y+30
 );
 
 
