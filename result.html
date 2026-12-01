@@ -8,21 +8,37 @@
 
 <title>A2Z Student Result</title>
 
+
 <link rel="stylesheet" href="css/style.css">
+
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+
+<!-- PDF Library -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+
 </head>
+
 
 
 <body>
 
 
+
 <header>
 
+
 <div class="logo">
+
 <img src="images/logo.png" alt="A2Z Logo">
+
 </div>
+
 
 
 <div class="title">
@@ -35,14 +51,21 @@ Professional Diploma in Automobile Engineering
 
 </div>
 
+
 </header>
 
 
 
-<section class="result-container">
 
 
-<h2>Student Result</h2>
+<section class="result-container" id="resultArea">
+
+
+
+<h2>
+STUDENT RESULT
+</h2>
+
 
 
 
@@ -54,10 +77,17 @@ Loading Student Details...
 
 
 
-<h3>Subject Wise Result</h3>
+
+
+<h3>
+Subject Wise Result
+</h3>
+
+
 
 
 <table id="resultTable">
+
 
 <tr>
 
@@ -69,6 +99,7 @@ Loading Student Details...
 
 <th>Grade</th>
 
+
 </tr>
 
 
@@ -77,11 +108,24 @@ Loading Student Details...
 
 
 
+
 <div class="summary" id="summary">
+
 
 Loading Result Summary...
 
+
 </div>
+
+
+
+
+
+<button class="pdf-btn" onclick="downloadPDF()">
+
+DOWNLOAD RESULT PDF
+
+</button>
 
 
 
@@ -89,17 +133,30 @@ Loading Result Summary...
 
 
 
+
+
+
 <footer>
+
+
+<p>
 
 © 2026 A2Z Professional Diploma in Automobile Engineering
 
+</p>
+
+
 </footer>
+
+
 
 
 
 <script src="js/result.js"></script>
 
 
+
 </body>
+
 
 </html>
