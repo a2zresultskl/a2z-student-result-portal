@@ -1,6 +1,6 @@
 // =====================================
 // A2Z STUDENT RESULT PORTAL
-// Google Sheet + Semester Filter + PDF
+// Google Sheet + Semester Filter
 // =====================================
 
 
@@ -17,7 +17,7 @@ let currentSemester = "SEM 1";
 
 
 
-// LOAD GOOGLE SHEET DATA
+// FETCH DATA
 
 fetch(sheetURL)
 
@@ -39,10 +39,11 @@ fetch(sheetURL)
 
 
 
-        if(col[1] == admissionNo){
+        if(col[1] && col[1].trim() == admissionNo.trim()){
 
 
             allResults.push({
+
 
                 slno: col[0],
 
@@ -54,13 +55,14 @@ fetch(sheetURL)
 
                 batch: col[4],
 
-                semester: col[5].trim(),
+                semester: col[5],
 
                 subject: col[6],
 
                 maxMark: Number(col[7]),
 
                 mark: Number(col[8])
+
 
             });
 
@@ -74,7 +76,6 @@ fetch(sheetURL)
 
     showStudentDetails();
 
-
     filterSemester();
 
 
@@ -83,7 +84,7 @@ fetch(sheetURL)
 
 .catch(error=>{
 
-    console.log(error);
+console.log(error);
 
 });
 
@@ -99,36 +100,38 @@ fetch(sheetURL)
 function showStudentDetails(){
 
 
-    if(allResults.length == 0){
+if(allResults.length==0){
 
 
-        document.getElementById("studentDetails").innerHTML =
-        "No Result Found";
+document.getElementById("studentDetails").innerHTML =
+"No Result Found";
 
 
-        return;
-
-    }
+return;
 
 
-
-    let student = allResults[0];
+}
 
 
 
-    document.getElementById("studentDetails").innerHTML = `
+let student = allResults[0];
 
 
-    <p><b>Name:</b> ${student.name}</p>
 
-    <p><b>Admission No:</b> ${student.admission}</p>
-
-    <p><b>Course:</b> ${student.course}</p>
-
-    <p><b>Batch:</b> ${student.batch}</p>
+document.getElementById("studentDetails").innerHTML = `
 
 
-    `;
+<p><b>Name:</b> ${student.name}</p>
+
+<p><b>Admission No:</b> ${student.admission}</p>
+
+<p><b>Course:</b> ${student.course}</p>
+
+<p><b>Batch:</b> ${student.batch}</p>
+
+
+`;
+
 
 
 }
@@ -140,43 +143,58 @@ function showStudentDetails(){
 
 
 
-// SEMESTER FILTER
 
+// SEMESTER FILTER
 
 function filterSemester(){
 
 
-    currentSemester =
-    document.getElementById("semesterSelect").value;
+currentSemester =
+document.getElementById("semesterSelect").value;
 
 
 
-    let semesterData = allResults.filter(item => {
-
-
-        let sheetSem = item.semester
-        .toUpperCase()
-        .replace(/\s+/g,'')
-        .trim();
+let selected =
+normalizeSemester(currentSemester);
 
 
 
-        let selectedSem = currentSemester
-        .toUpperCase()
-        .replace(/\s+/g,'')
-        .trim();
+let semesterData = allResults.filter(item=>{
+
+
+return normalizeSemester(item.semester) == selected;
+
+
+});
 
 
 
-        return sheetSem == selectedSem;
-
-
-    });
+displayResult(semesterData);
 
 
 
-    displayResult(semesterData);
+}
 
+
+
+
+
+
+
+
+
+// SEMESTER FORMAT CLEAN
+
+function normalizeSemester(value){
+
+
+return value
+
+.toString()
+
+.toUpperCase()
+
+.replace(/[^A-Z0-9]/g,'');
 
 
 }
@@ -196,102 +214,102 @@ function displayResult(data){
 
 
 
-    let table =
-    document.getElementById("resultTable");
+let table =
+document.getElementById("resultTable");
 
 
 
-    table.innerHTML = `
+table.innerHTML = `
 
 
-    <tr>
+<tr>
 
-    <th>Subject</th>
+<th>Subject</th>
 
-    <th>Maximum Mark</th>
+<th>Maximum Mark</th>
 
-    <th>Obtained Mark</th>
+<th>Obtained Mark</th>
 
-    <th>Grade</th>
+<th>Grade</th>
 
-    </tr>
-
-
-    `;
+</tr>
 
 
-
-    let total = 0;
-
-    let maxTotal = 0;
+`;
 
 
 
-    data.forEach(item=>{
+let total = 0;
 
-
-        total += item.mark;
-
-        maxTotal += item.maxMark;
+let maxTotal = 0;
 
 
 
-        table.innerHTML += `
+data.forEach(item=>{
 
 
-        <tr>
+total += item.mark;
 
-        <td>${item.subject}</td>
-
-        <td>${item.maxMark}</td>
-
-        <td>${item.mark}</td>
-
-        <td>${calculateGrade(item.mark)}</td>
-
-
-        </tr>
-
-
-        `;
+maxTotal += item.maxMark;
 
 
 
-    });
+table.innerHTML += `
+
+
+<tr>
+
+<td>${item.subject}</td>
+
+<td>${item.maxMark}</td>
+
+<td>${item.mark}</td>
+
+<td>${calculateGrade(item.mark)}</td>
+
+</tr>
+
+
+`;
 
 
 
-
-
-    let percentage = 0;
-
-
-    if(maxTotal > 0){
-
-        percentage =
-        ((total/maxTotal)*100).toFixed(2);
-
-    }
+});
 
 
 
 
-    document.getElementById("summary").innerHTML = `
+
+let percentage = 0;
 
 
-    <h3>${currentSemester} Result</h3>
+if(maxTotal > 0){
+
+percentage =
+((total/maxTotal)*100).toFixed(2);
+
+}
 
 
-    <p><b>Total Mark:</b> ${total}/${maxTotal}</p>
 
 
-    <p><b>Percentage:</b> ${percentage}%</p>
+
+document.getElementById("summary").innerHTML = `
 
 
-    <p><b>Grade:</b> ${calculateGrade(percentage)}</p>
+<h3>${currentSemester} Result</h3>
 
 
-    `;
+<p><b>Total Mark:</b> ${total}/${maxTotal}</p>
+
+
+<p><b>Percentage:</b> ${percentage}%</p>
+
+
+<p><b>Grade:</b> ${calculateGrade(percentage)}</p>
+
+
+`;
 
 
 
@@ -304,50 +322,45 @@ function displayResult(data){
 
 
 
-// GRADE CALCULATION
+
+// GRADE
 
 
 function calculateGrade(mark){
 
 
-    if(mark >= 90){
+if(mark>=90)
 
-        return "A+";
+return "A+";
 
-    }
 
-    else if(mark >= 80){
+else if(mark>=80)
 
-        return "A";
+return "A";
 
-    }
 
-    else if(mark >= 70){
+else if(mark>=70)
 
-        return "B+";
+return "B+";
 
-    }
 
-    else if(mark >= 60){
+else if(mark>=60)
 
-        return "B";
+return "B";
 
-    }
 
-    else if(mark >= 50){
+else if(mark>=50)
 
-        return "C";
+return "C";
 
-    }
 
-    else{
+else
 
-        return "F";
-
-    }
+return "F";
 
 
 }
+
 
 
 
@@ -362,124 +375,117 @@ function calculateGrade(mark){
 function downloadPDF(){
 
 
-    const { jsPDF } = window.jspdf;
+const { jsPDF } = window.jspdf;
 
 
-    let doc = new jsPDF();
-
-
-
-    let student = allResults[0];
+let doc = new jsPDF();
 
 
 
-    doc.setFontSize(16);
-
-
-    doc.text(
-    "A2Z Professional Diploma in Automobile Engineering",
-    10,
-    15
-    );
+let student = allResults[0];
 
 
 
-    doc.setFontSize(12);
+doc.setFontSize(16);
 
 
-    doc.text(
-    `${currentSemester} Result`,
-    10,
-    25
-    );
-
-
-
-    doc.text(
-    `Name: ${student.name}`,
-    10,
-    40
-    );
-
-
-    doc.text(
-    `Admission No: ${student.admission}`,
-    10,
-    50
-    );
+doc.text(
+"A2Z Professional Diploma in Automobile Engineering",
+10,
+15
+);
 
 
 
-
-    let semesterData = allResults.filter(item => {
-
-
-        return item.semester
-        .toUpperCase()
-        .replace(/\s+/g,'')
-        ==
-        currentSemester
-        .toUpperCase()
-        .replace(/\s+/g,'');
+doc.setFontSize(12);
 
 
-    });
+doc.text(
+currentSemester+" Result",
+10,
+25
+);
+
+
+
+doc.text(
+"Name : "+student.name,
+10,
+40
+);
+
+
+
+doc.text(
+"Admission No : "+student.admission,
+10,
+50
+);
 
 
 
 
-    let tableData=[];
+let semesterData = allResults.filter(item=>{
+
+return normalizeSemester(item.semester)==
+normalizeSemester(currentSemester);
+
+});
 
 
 
-    semesterData.forEach(item=>{
-
-
-        tableData.push([
-
-            item.subject,
-
-            item.maxMark,
-
-            item.mark,
-
-            calculateGrade(item.mark)
-
-        ]);
-
-
-    });
+let tableData=[];
 
 
 
+semesterData.forEach(item=>{
 
 
-    doc.autoTable({
+tableData.push([
 
-        startY:65,
+item.subject,
 
-        head:[
-            [
-                "Subject",
-                "Maximum",
-                "Obtained",
-                "Grade"
-            ]
-        ],
+item.maxMark,
 
-        body:tableData
+item.mark,
+
+calculateGrade(item.mark)
+
+]);
 
 
-    });
+});
 
 
 
 
+doc.autoTable({
 
-    doc.save(
-    student.name+"_"+currentSemester+"_Result.pdf"
-    );
+startY:65,
 
+head:[
+
+[
+"Subject",
+"Maximum",
+"Obtained",
+"Grade"
+]
+
+],
+
+body:tableData
+
+
+});
+
+
+
+doc.save(
+
+student.name+"_"+currentSemester+"_Result.pdf"
+
+);
 
 
 }
