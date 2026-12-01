@@ -43,6 +43,7 @@ Professional Diploma in Automobile Engineering
 
 
 
+
 <section class="hero">
 
 
@@ -57,13 +58,22 @@ A2Z Professional Diploma in Automobile Engineering
 
 
 
+
+
 <div class="search-box">
 
 
-<input type="text" id="admissionNo" placeholder="Enter Admission Number">
+<input 
+type="text" 
+id="admissionNo" 
+placeholder="Enter Admission Number"
+autocomplete="off"
+>
 
 
-<button onclick="searchResult()">
+<button 
+id="searchBtn"
+onclick="searchResult()">
 
 SEARCH RESULT
 
@@ -74,7 +84,13 @@ SEARCH RESULT
 
 
 
+<p id="message"></p>
+
+
+
 </section>
+
+
 
 
 
@@ -83,12 +99,18 @@ SEARCH RESULT
 <footer>
 
 <p>
+
 © 2026 A2Z Professional Diploma in Automobile Engineering
+
 <br>
+
 All Rights Reserved
+
 </p>
 
 </footer>
+
+
 
 
 
