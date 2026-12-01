@@ -1,16 +1,21 @@
 
-// A2Z Student Result Portal
-// Google Sheet + PDF Result System
+// =====================================
+// A2Z STUDENT RESULT PORTAL
+// Google Sheet + Semester Filter + PDF
+// =====================================
 
 
-const sheetURL = 
+const sheetURL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vR5iZpIE8sXGXmA_CZMGLuzkkRPRVmvuZ4PVGzbc8Nqu2G4tFc3BkmuBIXw0WSt8KBdfKYkNO1_p0nm/pub?output=csv";
 
 
 
 let admissionNo = localStorage.getItem("admissionNo");
 
-let studentResult = [];
+let allResults = [];
+
+let currentSemester = "Semester 1";
+
 
 
 
@@ -27,10 +32,12 @@ fetch(sheetURL)
     let rows = data.split("\n");
 
 
+
     rows.forEach((row,index)=>{
 
 
         if(index === 0) return;
+
 
 
         let col = row.split(",");
@@ -40,7 +47,7 @@ fetch(sheetURL)
         if(col[1] == admissionNo){
 
 
-            studentResult.push({
+            allResults.push({
 
                 slno: col[0],
 
@@ -56,9 +63,9 @@ fetch(sheetURL)
 
                 subject: col[6],
 
-                maxMark:Number(col[7]),
+                maxMark: Number(col[7]),
 
-                mark:Number(col[8])
+                mark: Number(col[8])
 
             });
 
@@ -66,11 +73,16 @@ fetch(sheetURL)
         }
 
 
+
     });
 
 
 
-    showResult(studentResult);
+
+    showStudentDetails();
+
+
+    filterSemester();
 
 
 
@@ -86,111 +98,197 @@ fetch(sheetURL)
 
 
 
-// Display Result
 
 
-function showResult(data){
 
+// Student Details
 
-    if(data.length === 0){
 
+function showStudentDetails(){
 
-        document.getElementById("studentDetails").innerHTML =
-        "<h3>No Result Found</h3>";
 
-        return;
+if(allResults.length==0){
 
 
-    }
+document.getElementById("studentDetails").innerHTML =
+"No Result Found";
 
 
+return;
 
-    let student=data[0];
 
+}
 
 
-    document.getElementById("studentDetails").innerHTML = `
 
+let student = allResults[0];
 
-    <p><b>Name:</b> ${student.name}</p>
 
-    <p><b>Admission No:</b> ${student.admission}</p>
 
-    <p><b>Course:</b> ${student.course}</p>
+document.getElementById("studentDetails").innerHTML = `
 
-    <p><b>Batch:</b> ${student.batch}</p>
 
-    <p><b>Semester:</b> ${student.semester}</p>
+<p><b>Name:</b> ${student.name}</p>
 
+<p><b>Admission No:</b> ${student.admission}</p>
 
-    `;
+<p><b>Course:</b> ${student.course}</p>
 
+<p><b>Batch:</b> ${student.batch}</p>
 
 
-
-    let table=document.getElementById("resultTable");
-
-
-    let total=0;
-
-    let maxTotal=0;
-
-
-
-    data.forEach(item=>{
-
-
-        total += item.mark;
-
-        maxTotal += item.maxMark;
-
-
-
-        table.innerHTML += `
-
-
-        <tr>
-
-        <td>${item.subject}</td>
-
-        <td>${item.maxMark}</td>
-
-        <td>${item.mark}</td>
-
-        <td>${calculateGrade(item.mark)}</td>
-
-        </tr>
-
-
-        `;
-
-
-
-    });
-
-
-
-    let percentage=((total/maxTotal)*100).toFixed(2);
-
-
-
-    document.getElementById("summary").innerHTML = `
-
-
-    <h3>Overall Result</h3>
-
-    <p><b>Total Mark:</b> ${total}/${maxTotal}</p>
-
-    <p><b>Percentage:</b> ${percentage}%</p>
-
-    <p><b>Overall Grade:</b> ${calculateGrade(percentage)}</p>
-
-
-    `;
+`;
 
 
 
 }
+
+
+
+
+
+
+
+
+
+// Semester Filter
+
+
+function filterSemester(){
+
+
+currentSemester =
+document.getElementById("semesterSelect").value;
+
+
+
+let semesterData =
+allResults.filter(item => item.semester == currentSemester);
+
+
+
+displayResult(semesterData);
+
+
+
+}
+
+
+
+
+
+
+
+
+// Display Semester Result
+
+
+function displayResult(data){
+
+
+
+let table =
+document.getElementById("resultTable");
+
+
+
+table.innerHTML = `
+
+
+<tr>
+
+<th>Subject</th>
+
+<th>Maximum Mark</th>
+
+<th>Obtained Mark</th>
+
+<th>Grade</th>
+
+</tr>
+
+
+`;
+
+
+
+let total = 0;
+
+let maxTotal = 0;
+
+
+
+data.forEach(item=>{
+
+
+total += item.mark;
+
+maxTotal += item.maxMark;
+
+
+
+table.innerHTML += `
+
+
+<tr>
+
+<td>${item.subject}</td>
+
+<td>${item.maxMark}</td>
+
+<td>${item.mark}</td>
+
+<td>${calculateGrade(item.mark)}</td>
+
+
+</tr>
+
+
+`;
+
+
+
+});
+
+
+
+
+let percentage = 0;
+
+
+if(maxTotal>0){
+
+percentage=((total/maxTotal)*100).toFixed(2);
+
+}
+
+
+
+
+document.getElementById("summary").innerHTML = `
+
+
+<h3>${currentSemester} Result</h3>
+
+
+<p><b>Total Mark:</b> ${total}/${maxTotal}</p>
+
+
+<p><b>Percentage:</b> ${percentage}%</p>
+
+
+<p><b>Grade:</b> ${calculateGrade(percentage)}</p>
+
+
+`;
+
+
+
+}
+
+
+
+
 
 
 
@@ -201,41 +299,34 @@ function showResult(data){
 function calculateGrade(mark){
 
 
-    if(mark>=90){
+if(mark>=90)
 
-        return "A+";
+return "A+";
 
-    }
 
-    else if(mark>=80){
+else if(mark>=80)
 
-        return "A";
+return "A";
 
-    }
 
-    else if(mark>=70){
+else if(mark>=70)
 
-        return "B+";
+return "B+";
 
-    }
 
-    else if(mark>=60){
+else if(mark>=60)
 
-        return "B";
+return "B";
 
-    }
 
-    else if(mark>=50){
+else if(mark>=50)
 
-        return "C";
+return "C";
 
-    }
 
-    else{
+else
 
-        return "F";
-
-    }
+return "F";
 
 
 }
@@ -245,111 +336,131 @@ function calculateGrade(mark){
 
 
 
-// PDF DOWNLOAD FUNCTION
+
+
+
+// PDF Download
 
 
 function downloadPDF(){
 
 
-    const { jsPDF } = window.jspdf;
 
+const { jsPDF } = window.jspdf;
 
-    let doc = new jsPDF();
 
+let doc = new jsPDF();
 
 
-    doc.setFontSize(16);
 
-    doc.text("A2Z Professional Diploma in Automobile Engineering",10,15);
+let student = allResults[0];
 
 
-    doc.setFontSize(14);
 
-    doc.text("Student Result",10,25);
+doc.setFontSize(16);
 
 
+doc.text(
+"A2Z Professional Diploma in Automobile Engineering",
+10,
+15
+);
 
-    let student=studentResult[0];
 
 
+doc.setFontSize(13);
 
-    doc.setFontSize(11);
 
+doc.text(
+`${currentSemester} Student Result`,
+10,
+25
+);
 
-    doc.text(`Name: ${student.name}`,10,40);
 
-    doc.text(`Admission No: ${student.admission}`,10,50);
 
-    doc.text(`Course: ${student.course}`,10,60);
 
-    doc.text(`Batch: ${student.batch}`,10,70);
+doc.setFontSize(11);
 
 
+doc.text(
+`Name: ${student.name}`,
+10,
+40
+);
 
 
-    let tableData=[];
 
+doc.text(
+`Admission No: ${student.admission}`,
+10,
+50
+);
 
 
-    studentResult.forEach(item=>{
 
 
-        tableData.push([
+let semesterData =
+allResults.filter(item=>item.semester==currentSemester);
 
-            item.subject,
 
-            item.maxMark,
 
-            item.mark,
+let tableData=[];
 
-            calculateGrade(item.mark)
 
-        ]);
+semesterData.forEach(item=>{
 
 
-    });
+tableData.push([
 
+item.subject,
 
+item.maxMark,
 
-    doc.autoTable({
+item.mark,
 
+calculateGrade(item.mark)
 
-        startY:80,
+]);
 
-        head:[["Subject","Maximum","Obtained","Grade"]],
 
-        body:tableData
+});
 
 
-    });
 
 
 
+doc.autoTable({
 
-    let total=studentResult.reduce((sum,x)=>sum+x.mark,0);
 
+startY:65,
 
-    let max=studentResult.reduce((sum,x)=>sum+x.maxMark,0);
 
+head:[
 
+[
+"Subject",
+"Maximum",
+"Obtained",
+"Grade"
+]
 
-    let percentage=((total/max)*100).toFixed(2);
+],
 
 
+body:tableData
 
-    doc.text(
 
-    `Total: ${total}/${max}   Percentage: ${percentage}%`,
+});
 
-    10,
 
-    doc.lastAutoTable.finalY + 20
 
-    );
 
 
+doc.save(
+`${student.name}_${currentSemester}_Result.pdf`
+);
 
-    doc.save("A2Z_Result.pdf");
 
 
 }
