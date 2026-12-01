@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
+
 <!-- PDF Library -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -25,7 +26,9 @@
 </head>
 
 
+
 <body>
+
 
 
 
@@ -48,6 +51,7 @@
 Professional Diploma in Automobile Engineering
 </p>
 
+
 </div>
 
 
@@ -58,23 +62,41 @@ Professional Diploma in Automobile Engineering
 
 
 
+
+
 <section class="result-container" id="resultArea">
 
 
 
+
+
 <h2>
+
 STUDENT RESULT
+
 </h2>
 
 
 
 
 
+
+
+
+<!-- Student Details -->
+
+
 <div class="student-details" id="studentDetails">
+
 
 Loading Student Details...
 
+
 </div>
+
+
+
+
 
 
 
@@ -84,31 +106,55 @@ Loading Student Details...
 <!-- Semester Selection -->
 
 
-<div class="semester-select">
+<div class="semester-select" id="semesterBox">
 
 
-<label><b>Select Semester:</b></label>
+<label>
+
+<b>Select Semester:</b>
+
+</label>
+
 
 
 <select id="semesterSelect" onchange="filterSemester()">
 
+
+
 <option value="SEM 1">
+
 SEM 1
+
 </option>
+
+
 
 <option value="SEM 2">
+
 SEM 2
+
 </option>
+
+
 
 <option value="SEM 3">
+
 SEM 3
+
 </option>
+
+
 
 <option value="SEM 4">
+
 SEM 4
+
 </option>
 
+
+
 </select>
+
 
 </div>
 
@@ -118,8 +164,19 @@ SEM 4
 
 
 
+
+
+<!-- FULL RESULT TABLE -->
+
+
+<div id="fullResult">
+
+
+
 <h3>
+
 Subject Wise Result
+
 </h3>
 
 
@@ -131,13 +188,26 @@ Subject Wise Result
 
 <tr>
 
-<th>Subject</th>
 
-<th>Maximum Mark</th>
+<th>
+Subject
+</th>
 
-<th>Obtained Mark</th>
 
-<th>Grade</th>
+<th>
+Maximum Mark
+</th>
+
+
+<th>
+Obtained Mark
+</th>
+
+
+<th>
+Grade
+</th>
+
 
 </tr>
 
@@ -146,7 +216,17 @@ Subject Wise Result
 
 
 
+</div>
 
+
+
+
+
+
+
+
+
+<!-- MARK RESULT SUMMARY -->
 
 
 <div class="summary" id="summary">
@@ -163,10 +243,54 @@ Loading Result Summary...
 
 
 
-<button class="pdf-btn" onclick="downloadPDF()">
+
+
+
+<!-- PASS FAIL RESULT -->
+
+
+<div id="simpleResult" style="display:none;">
+
+
+<h2>
+
+FINAL RESULT
+
+</h2>
+
+
+
+<h1 id="passFailStatus">
+
+</h1>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- PDF BUTTON -->
+
+
+<button 
+
+class="pdf-btn"
+
+id="pdfButton"
+
+onclick="downloadPDF()">
+
 
 
 DOWNLOAD RESULT PDF
+
 
 
 </button>
@@ -175,7 +299,12 @@ DOWNLOAD RESULT PDF
 
 
 
+
+
+
 </section>
+
+
 
 
 
@@ -191,6 +320,7 @@ DOWNLOAD RESULT PDF
 
 © 2026 A2Z Professional Diploma in Automobile Engineering
 
+
 </p>
 
 
@@ -201,11 +331,14 @@ DOWNLOAD RESULT PDF
 
 
 
+
+
+
 <script src="js/result.js"></script>
 
 
 
-</body>
 
+</body>
 
 </html>
