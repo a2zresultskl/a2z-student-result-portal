@@ -4,7 +4,6 @@
 // =====================================
 
 
-
 function searchResult(){
 
 
@@ -13,13 +12,14 @@ let admissionNo = document
 .value
 .trim();
 
+let message = document.getElementById("message");
 
 
 
 if(admissionNo === ""){
 
 
-document.getElementById("message").innerHTML =
+message.innerHTML =
 "Please Enter Admission Number";
 
 
@@ -28,6 +28,10 @@ return;
 
 }
 
+
+
+// Convert to uppercase
+admissionNo = admissionNo.toUpperCase();
 
 
 
@@ -40,10 +44,20 @@ admissionNo
 
 
 
+// Loading message
+
+message.innerHTML =
+"Searching Result...";
+
+
 
 // Open Result Page
 
+setTimeout(function(){
+
 window.location.href = "result.html";
+
+},500);
 
 
 
@@ -53,9 +67,10 @@ window.location.href = "result.html";
 
 
 
-
-
+// =====================================
 // Grade Calculation
+// =====================================
+
 
 function calculateGrade(mark){
 
