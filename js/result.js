@@ -150,6 +150,7 @@ simpleResults[0].status
 .toUpperCase()
 .trim();
 
+console.log("STATUS CHECK:", status);
 
 
 if(status=="RESTRICTED"){
