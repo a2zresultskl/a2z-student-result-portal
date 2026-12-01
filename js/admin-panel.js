@@ -5,30 +5,35 @@
 
 
 
-const adminSheetURL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0geq4NVaSRIExN63Ic_y1PBU7iHrDXXzELi6_S8YhrUK9u_PpKi_4MP28UMV8gcv8Bv/pub?output=csv";
-
-
-
-let selectedStudent = null;
-
-
-
-
-
 // ==============================================
-// CHECK ADMIN LOGIN
+// ADMIN SECURITY CHECK
 // ==============================================
 
 
 if(sessionStorage.getItem("adminLogin") !== "true"){
 
 
-window.location.href="admin.html";
+window.location.href = "admin.html";
 
 
 }
 
+
+
+
+
+
+
+// GOOGLE SHEET URL
+
+const adminSheetURL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0geq4NVaSRIExN63Ic_y1PBU7iHrDXXzELi6_S8YhrUK9u_PpKi_4MP28UMV8gcv8Bv/pub?output=csv";
+
+
+
+
+
+let selectedStudent = null;
 
 
 
@@ -44,15 +49,17 @@ window.location.href="admin.html";
 function findStudent(){
 
 
-let admission =
-document.getElementById("studentAdmission")
+
+let admission = document
+.getElementById("studentAdmission")
 .value
 .trim();
 
 
 
-let info =
-document.getElementById("studentInfo");
+let info = document
+.getElementById("studentInfo");
+
 
 
 
@@ -61,13 +68,15 @@ if(admission==""){
 
 
 info.innerHTML =
-"Enter Admission Number";
+"Please Enter Admission Number";
 
 
 return;
 
 
 }
+
+
 
 
 
@@ -88,7 +97,10 @@ let found=false;
 
 
 
+
+
 rows.forEach((col,index)=>{
+
 
 
 if(index==0) return;
@@ -103,12 +115,21 @@ found=true;
 
 
 
+
 selectedStudent={
 
 
 admission:col[1],
 
 name:col[2],
+
+course:col[3],
+
+examDate:col[4],
+
+subject:col[5],
+
+result:col[6],
 
 status:col[7] || "ACTIVE"
 
@@ -117,7 +138,14 @@ status:col[7] || "ACTIVE"
 
 
 
-info.innerHTML=`
+
+
+
+
+info.innerHTML = `
+
+
+<div class="student-card">
 
 
 <h3>Student Details</h3>
@@ -129,17 +157,34 @@ info.innerHTML=`
 <p><b>Admission No:</b> ${selectedStudent.admission}</p>
 
 
+<p><b>Course:</b> ${selectedStudent.course}</p>
+
+
 <p><b>Status:</b> ${selectedStudent.status}</p>
+
+
+</div>
 
 
 `;
 
 
 
-document.getElementById("statusControl").style.display="block";
+
+
+document.getElementById("statusControl")
+.style.display="block";
+
+
+
+document.getElementById("newStatus")
+.value =
+selectedStudent.status.toUpperCase();
+
 
 
 }
+
 
 
 
@@ -149,14 +194,18 @@ document.getElementById("statusControl").style.display="block";
 
 
 
+
+
 if(!found){
+
 
 
 info.innerHTML =
 "No Student Found";
 
 
-document.getElementById("statusControl").style.display="none";
+document.getElementById("statusControl")
+.style.display="none";
 
 
 }
@@ -178,6 +227,7 @@ info.innerHTML =
 });
 
 
+
 }
 
 
@@ -187,20 +237,65 @@ info.innerHTML =
 
 
 
+
 // ==============================================
-// UPDATE STATUS (COMING NEXT)
+// UPDATE STATUS
 // ==============================================
 
 
 function updateStatus(){
 
 
-alert(
-"Status Update Connection will be added using Google Apps Script"
-);
+
+if(selectedStudent==null){
+
+
+alert("Please Search Student First");
+
+
+return;
 
 
 }
+
+
+
+
+
+let newStatus =
+document.getElementById("newStatus")
+.value;
+
+
+
+
+
+alert(
+
+"Status Change Requested : "
+
++
+
+selectedStudent.admission
+
++
+
+" → "
+
++
+
+newStatus
+
+);
+
+
+
+// Google Apps Script connection will be added here
+
+
+
+}
+
 
 
 
@@ -215,6 +310,7 @@ alert(
 
 
 function parseCSV(text){
+
 
 
 let rows=[];
@@ -236,13 +332,16 @@ rows.push(line.split(","));
 }
 
 
+
 });
+
 
 
 return rows;
 
 
 }
+
 
 
 
@@ -259,10 +358,16 @@ return rows;
 function adminLogout(){
 
 
-sessionStorage.removeItem("adminLogin");
+
+sessionStorage.removeItem(
+"adminLogin"
+);
 
 
-window.location.href="admin.html";
+
+window.location.href =
+"admin.html";
+
 
 
 }
