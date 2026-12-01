@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A2Z Admin Panel</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+
+<div class="logo">
+
+<img src="images/logo.png" alt="A2Z Logo">
+
+</div>
+
+
+<div class="title">
+
+<h1>A2Z</h1>
+
+<p>
+Admin Result Management Panel
+</p>
+
+</div>
+
+
+</header>
+
+
+
+
+
+<section class="result-container">
+
+
+<h2>
+ADMIN DASHBOARD
+</h2>
+
+
+
+<div class="admin-box">
+
+
+<input 
+type="text"
+id="studentAdmission"
+placeholder="Enter Admission Number"
+>
+
+
+
+<button onclick="findStudent()">
+
+SEARCH STUDENT
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div id="studentInfo">
+
+</div>
+
+
+
+
+
+
+<div id="statusControl" style="display:none;">
+
+
+<h3>
+Change Result Status
+</h3>
+
+
+<select id="newStatus">
+
+
+<option value="ACTIVE">
+ACTIVE
+</option>
+
+
+<option value="RESTRICTED">
+RESTRICTED
+</option>
+
+
+</select>
+
+
+
+<button onclick="updateStatus()">
+
+UPDATE STATUS
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<button onclick="adminLogout()">
+
+LOGOUT
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+<p>
+
+© 2026 A2Z Professional Diploma in Automobile Engineering
+
+</p>
+
+</footer>
+
+
+
+
+
+<script src="js/admin-panel.js"></script>
+
+
+</body>
+
+</html>
