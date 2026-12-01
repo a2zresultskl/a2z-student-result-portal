@@ -1,6 +1,6 @@
 // =====================================
 // A2Z STUDENT RESULT PORTAL
-// Google Sheet + Semester Filter
+// FINAL RESULT JS
 // =====================================
 
 
@@ -17,7 +17,9 @@ let currentSemester = "SEM 1";
 
 
 
-// FETCH DATA
+
+// ================= FETCH DATA =================
+
 
 fetch(sheetURL)
 
@@ -26,57 +28,57 @@ fetch(sheetURL)
 .then(data => {
 
 
-    let rows = data.split("\n");
+let rows = data.split("\n");
 
 
-    rows.forEach((row,index)=>{
+rows.forEach((row,index)=>{
 
 
-        if(index === 0) return;
+if(index===0) return;
 
 
-        let col = row.split(",");
-
-
-
-        if(col[1] && col[1].trim() == admissionNo.trim()){
-
-
-            allResults.push({
-
-
-                slno: col[0],
-
-                admission: col[1],
-
-                name: col[2],
-
-                course: col[3],
-
-                batch: col[4],
-
-                semester: col[5],
-
-                subject: col[6],
-
-                maxMark: Number(col[7]),
-
-                mark: Number(col[8])
-
-
-            });
-
-
-        }
-
-
-    });
+let col=row.split(",");
 
 
 
-    showStudentDetails();
+if(col[1] && col[1].trim()==admissionNo.trim()){
 
-    filterSemester();
+
+
+allResults.push({
+
+slno:col[0],
+
+admission:col[1],
+
+name:col[2],
+
+course:col[3],
+
+batch:col[4],
+
+semester:col[5],
+
+subject:col[6],
+
+maxMark:Number(col[7]),
+
+mark:Number(col[8])
+
+});
+
+
+}
+
+
+
+});
+
+
+
+showStudentDetails();
+
+filterSemester();
 
 
 
@@ -95,31 +97,28 @@ console.log(error);
 
 
 
-// STUDENT DETAILS
+
+// ================= STUDENT DETAILS =================
+
 
 function showStudentDetails(){
 
 
 if(allResults.length==0){
 
-
-document.getElementById("studentDetails").innerHTML =
+document.getElementById("studentDetails").innerHTML=
 "No Result Found";
 
-
 return;
-
 
 }
 
 
 
-let student = allResults[0];
+let student=allResults[0];
 
 
-
-document.getElementById("studentDetails").innerHTML = `
-
+document.getElementById("studentDetails").innerHTML=`
 
 <p><b>Name:</b> ${student.name}</p>
 
@@ -128,7 +127,6 @@ document.getElementById("studentDetails").innerHTML = `
 <p><b>Course:</b> ${student.course}</p>
 
 <p><b>Batch:</b> ${student.batch}</p>
-
 
 `;
 
@@ -144,25 +142,24 @@ document.getElementById("studentDetails").innerHTML = `
 
 
 
-// SEMESTER FILTER
+// ================= SEMESTER FILTER =================
+
 
 function filterSemester(){
 
 
-currentSemester =
+currentSemester=
 document.getElementById("semesterSelect").value;
 
 
 
-let selected =
+let semesterData=allResults.filter(item=>{
+
+
+return normalizeSemester(item.semester)
+==
 normalizeSemester(currentSemester);
 
-
-
-let semesterData = allResults.filter(item=>{
-
-
-return normalizeSemester(item.semester) == selected;
 
 
 });
@@ -183,7 +180,8 @@ displayResult(semesterData);
 
 
 
-// SEMESTER FORMAT CLEAN
+// ================= NORMALIZE SEM =================
+
 
 function normalizeSemester(value){
 
@@ -207,20 +205,18 @@ return value
 
 
 
-// DISPLAY RESULT
+// ================= DISPLAY RESULT =================
 
 
 function displayResult(data){
 
 
 
-let table =
-document.getElementById("resultTable");
+let table=document.getElementById("resultTable");
 
 
 
-table.innerHTML = `
-
+table.innerHTML=`
 
 <tr>
 
@@ -234,14 +230,13 @@ table.innerHTML = `
 
 </tr>
 
-
 `;
 
 
 
-let total = 0;
+let total=0;
 
-let maxTotal = 0;
+let maxTotal=0;
 
 
 
@@ -256,7 +251,6 @@ maxTotal += item.maxMark;
 
 table.innerHTML += `
 
-
 <tr>
 
 <td>${item.subject}</td>
@@ -269,7 +263,6 @@ table.innerHTML += `
 
 </tr>
 
-
 `;
 
 
@@ -280,33 +273,29 @@ table.innerHTML += `
 
 
 
-let percentage = 0;
+let percentage=0;
 
 
-if(maxTotal > 0){
+if(maxTotal>0){
 
-percentage =
-((total/maxTotal)*100).toFixed(2);
+percentage=((total/maxTotal)*100).toFixed(2);
 
 }
 
 
 
 
-
-document.getElementById("summary").innerHTML = `
-
+document.getElementById("summary").innerHTML=`
 
 <h3>${currentSemester} Result</h3>
 
-
 <p><b>Total Mark:</b> ${total}/${maxTotal}</p>
-
 
 <p><b>Percentage:</b> ${percentage}%</p>
 
+<p><b>Overall Grade:</b> ${calculateGrade(percentage)}</p>
 
-<p><b>Grade:</b> ${calculateGrade(percentage)}</p>
+<p><b>Status:</b> ${percentage>=50 ? "PASSED":"FAILED"}</p>
 
 
 `;
@@ -323,7 +312,7 @@ document.getElementById("summary").innerHTML = `
 
 
 
-// GRADE
+// ================= GRADE =================
 
 
 function calculateGrade(mark){
@@ -369,20 +358,21 @@ return "F";
 
 
 
-// PDF DOWNLOAD
+// ================= PDF DOWNLOAD =================
 
 
 function downloadPDF(){
 
 
-const { jsPDF } = window.jspdf;
+
+const {jsPDF}=window.jspdf;
 
 
-let doc = new jsPDF();
+let doc=new jsPDF();
 
 
 
-let student = allResults[0];
+let student=allResults[0];
 
 
 
@@ -390,9 +380,13 @@ doc.setFontSize(16);
 
 
 doc.text(
+
 "A2Z Professional Diploma in Automobile Engineering",
+
 10,
+
 15
+
 );
 
 
@@ -401,44 +395,97 @@ doc.setFontSize(12);
 
 
 doc.text(
+
 currentSemester+" Result",
+
 10,
+
 25
+
 );
 
 
 
 doc.text(
+
 "Name : "+student.name,
+
 10,
+
 40
+
 );
 
 
 
 doc.text(
+
 "Admission No : "+student.admission,
+
 10,
+
 50
+
+);
+
+
+
+doc.text(
+
+"Course : "+student.course,
+
+10,
+
+60
+
+);
+
+
+
+doc.text(
+
+"Batch : "+student.batch,
+
+10,
+
+70
+
 );
 
 
 
 
-let semesterData = allResults.filter(item=>{
 
-return normalizeSemester(item.semester)==
+
+let semesterData=allResults.filter(item=>{
+
+
+return normalizeSemester(item.semester)
+==
 normalizeSemester(currentSemester);
 
+
 });
+
 
 
 
 let tableData=[];
 
 
+let total=0;
+
+let maxTotal=0;
+
+
 
 semesterData.forEach(item=>{
+
+
+total += item.mark;
+
+maxTotal += item.maxMark;
+
 
 
 tableData.push([
@@ -459,9 +506,11 @@ calculateGrade(item.mark)
 
 
 
+
+
 doc.autoTable({
 
-startY:65,
+startY:85,
 
 head:[
 
@@ -476,8 +525,68 @@ head:[
 
 body:tableData
 
-
 });
+
+
+
+
+
+
+let percentage=((total/maxTotal)*100).toFixed(2);
+
+
+
+let y=doc.lastAutoTable.finalY+20;
+
+
+
+doc.text(
+
+"Total Mark : "+total+"/"+maxTotal,
+
+10,
+
+y
+
+);
+
+
+
+doc.text(
+
+"Percentage : "+percentage+"%",
+
+10,
+
+y+10
+
+);
+
+
+
+doc.text(
+
+"Overall Grade : "+calculateGrade(percentage),
+
+10,
+
+y+20
+
+);
+
+
+
+doc.text(
+
+"Status : "+(percentage>=50?"PASSED":"FAILED"),
+
+10,
+
+y+30
+
+);
+
+
 
 
 
@@ -486,6 +595,7 @@ doc.save(
 student.name+"_"+currentSemester+"_Result.pdf"
 
 );
+
 
 
 }
