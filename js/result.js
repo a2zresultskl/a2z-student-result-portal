@@ -879,9 +879,11 @@ return "F";
 // ==============================================
 
 
-// ===============================
-// PDF DOWNLOAD
-// ===============================
+// ==============================================
+// A2Z STUDENT RESULT PORTAL
+// PDF WITH LOGO
+// ==============================================
+
 
 function downloadPDF(){
 
@@ -895,12 +897,10 @@ return;
 }
 
 
-
 const {jsPDF}=window.jspdf;
 
 
 let doc=new jsPDF();
-
 
 
 let width=doc.internal.pageSize.getWidth();
@@ -908,8 +908,40 @@ let width=doc.internal.pageSize.getWidth();
 let height=doc.internal.pageSize.getHeight();
 
 
-
 let date=new Date().toLocaleDateString();
+
+
+// ===============================
+// ADD LOGO
+// ===============================
+
+
+let logo=new Image();
+
+
+logo.src="assets/a2z-logo.png";
+
+
+
+logo.onload=function(){
+
+
+
+doc.addImage(
+
+logo,
+
+"PNG",
+
+75,
+
+10,
+
+60,
+
+25
+
+);
 
 
 
@@ -918,7 +950,7 @@ let date=new Date().toLocaleDateString();
 // ===============================
 
 
-doc.setFontSize(18);
+doc.setFontSize(16);
 
 
 doc.text(
@@ -927,7 +959,7 @@ doc.text(
 
 width/2,
 
-20,
+45,
 
 {
 align:"center"
@@ -946,7 +978,7 @@ doc.text(
 
 width/2,
 
-28,
+53,
 
 {
 align:"center"
@@ -965,7 +997,7 @@ doc.text(
 
 width/2,
 
-40,
+65,
 
 {
 align:"center"
@@ -978,12 +1010,11 @@ align:"center"
 
 
 // ===============================
-// MARK RESULT PDF
+// STUDENT DETAILS
 // ===============================
 
 
 if(currentStudent){
-
 
 
 let student=currentStudent.data;
@@ -992,12 +1023,11 @@ let headers=currentStudent.headers;
 
 
 
-
 doc.rect(
 
 12,
 
-50,
+75,
 
 186,
 
@@ -1017,7 +1047,7 @@ doc.text(
 
 18,
 
-62
+88
 
 );
 
@@ -1029,7 +1059,7 @@ doc.text(
 
 18,
 
-70
+96
 
 );
 
@@ -1041,7 +1071,7 @@ doc.text(
 
 18,
 
-78
+104
 
 );
 
@@ -1053,12 +1083,16 @@ doc.text(
 
 18,
 
-86
+112
 
 );
 
 
 
+
+// ===============================
+// SUBJECT TABLE
+// ===============================
 
 
 let tableData=[];
@@ -1066,8 +1100,8 @@ let tableData=[];
 
 let total=0;
 
-let max=0;
 
+let max=0;
 
 
 
@@ -1085,9 +1119,10 @@ if(subject && subject.trim()!==""){
 
 
 
-total += mark;
+total+=mark;
 
-max += 100;
+
+max+=100;
 
 
 
@@ -1112,7 +1147,8 @@ getGrade(mark)
 
 doc.autoTable({
 
-startY:110,
+
+startY:135,
 
 
 head:[
@@ -1155,7 +1191,6 @@ percentage>=50
 :
 
 "FAIL";
-
 
 
 
@@ -1204,6 +1239,8 @@ y+20
 
 
 
+// Signature
+
 
 doc.text(
 
@@ -1235,224 +1272,12 @@ y+50
 
 
 
-
-
-
-// ===============================
-// STATUS RESULT PDF
-// ===============================
-
-
-else if(statusResultData.length>0){
-
-
-
-let student=statusResultData[0];
-
-
-
-doc.rect(
-
-12,
-
-50,
-
-186,
-
-50
-
-);
-
-
-
-
-
-doc.text(
-
-"Name : "+student[1],
-
-18,
-
-65
-
-);
-
-
-
-doc.text(
-
-"Admission No : "+student[2],
-
-18,
-
-75
-
-);
-
-
-
-doc.text(
-
-"Course : "+student[3],
-
-18,
-
-85
-
-);
-
-
-
-doc.text(
-
-"Exam Date : "+student[4],
-
-18,
-
-95
-
-);
-
-
-
-
-
-
-let tableData=[];
-
-
-let finalStatus="PASS";
-
-
-
-statusResultData.forEach(row=>{
-
-
-tableData.push([
-
-row[5],
-
-row[6]
-
-]);
-
-
-
-if(
-
-row[6] &&
-
-row[6].toUpperCase()=="FAIL"
-
-){
-
-
-finalStatus="FAIL";
-
-
-}
-
-
-});
-
-
-
-
-
-doc.autoTable({
-
-startY:120,
-
-
-head:[
-
-[
-"SUBJECT",
-"RESULT"
-]
-
-],
-
-
-body:tableData,
-
-
-theme:"grid"
-
-
-});
-
-
-
-
-
-let y=
-
-doc.lastAutoTable.finalY+25;
-
-
-
-
-doc.setFontSize(14);
-
-
-
-doc.text(
-
-"FINAL STATUS : "+finalStatus,
-
-width/2,
-
-y,
-
-{
-align:"center"
-}
-
-);
-
-
-
-
-doc.text(
-
-"Authorized Signature",
-
-140,
-
-y+35
-
-);
-
-
-
-doc.line(
-
-140,
-
-y+40,
-
-190,
-
-y+40
-
-);
-
-
-
-}
-
-
-
-
-
 // ===============================
 // FOOTER
 // ===============================
 
 
 doc.setFontSize(9);
-
 
 
 doc.text(
@@ -1468,7 +1293,6 @@ align:"center"
 }
 
 );
-
 
 
 doc.text(
@@ -1494,6 +1318,10 @@ doc.save(
 "A2Z_Result_Card.pdf"
 
 );
+
+
+
+};
 
 
 
