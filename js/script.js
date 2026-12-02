@@ -3,113 +3,56 @@
 // Search Controller
 // =====================================
 
+function searchResult() {
 
-function searchResult(){
+    let admissionNo = document
+        .getElementById("admissionNo")
+        .value
+        .trim();
 
+    let message = document.getElementById("message");
 
-let admissionNo = document
-.getElementById("admissionNo")
-.value
-.trim();
+    if (admissionNo === "") {
 
-let message = document.getElementById("message");
+        message.innerHTML =
+            "Please Enter Admission Number";
 
+        return;
 
+    }
 
-if(admissionNo === ""){
+    // Convert to uppercase
+    admissionNo = admissionNo.toUpperCase();
 
+    // Save Admission Number
+    localStorage.setItem("admissionNo", admissionNo);
 
-message.innerHTML =
-"Please Enter Admission Number";
+    // Clear previously selected semester
+    localStorage.removeItem("selectedSemester");
 
+    // Loading message
+    message.innerHTML = "Searching Result...";
 
-return;
+    // Open Result Page
+    setTimeout(function () {
 
+        window.location.href = "result.html";
 
-}
-
-
-
-// Convert to uppercase
-admissionNo = admissionNo.toUpperCase();
-
-
-
-// Save Admission Number
-
-localStorage.setItem(
-"admissionNo",
-admissionNo
-);
-
-
-
-// Loading message
-
-message.innerHTML =
-"Searching Result...";
-
-
-
-// Open Result Page
-
-setTimeout(function(){
-
-window.location.href = "result.html";
-
-},500);
-
-
+    }, 500);
 
 }
-
-
-
-
 
 // =====================================
 // Grade Calculation
 // =====================================
 
+function calculateGrade(mark) {
 
-function calculateGrade(mark){
+    if (mark >= 90) return "A+";
+    if (mark >= 80) return "A";
+    if (mark >= 70) return "B+";
+    if (mark >= 60) return "B";
+    if (mark >= 50) return "C";
 
-
-if(mark >= 90){
-
-return "A+";
-
-}
-
-else if(mark >= 80){
-
-return "A";
-
-}
-
-else if(mark >= 70){
-
-return "B+";
-
-}
-
-else if(mark >= 60){
-
-return "B";
-
-}
-
-else if(mark >= 50){
-
-return "C";
-
-}
-
-else{
-
-return "F";
-
-}
-
-
+    return "F";
 }
