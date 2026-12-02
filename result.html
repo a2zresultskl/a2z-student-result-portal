@@ -8,101 +8,262 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-<title>A2Z Student Result</title>
+<title>A2Z Student Result Portal</title>
 
 
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
 
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
-<!-- PDF Library -->
+<style>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+body{
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+font-family:'Poppins',sans-serif;
+
+background:#f2f5f9;
+
+margin:0;
+
+padding:20px;
+
+}
+
+
+.container{
+
+max-width:900px;
+
+margin:auto;
+
+background:white;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+}
+
+
+
+.logo{
+
+text-align:center;
+
+}
+
+
+.logo img{
+
+width:120px;
+
+}
+
+
+
+h1,h2,h3{
+
+text-align:center;
+
+}
+
+
+
+.search-box{
+
+text-align:center;
+
+margin:20px;
+
+}
+
+
+input,select{
+
+padding:12px;
+
+border-radius:8px;
+
+border:1px solid #ccc;
+
+font-size:15px;
+
+}
+
+
+
+button{
+
+padding:12px 20px;
+
+background:#004aad;
+
+color:white;
+
+border:none;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+background:#003580;
+
+}
+
+
+
+#loading{
+
+display:none;
+
+text-align:center;
+
+font-weight:bold;
+
+color:#004aad;
+
+}
+
+
+
+.student-card,
+.summary-card{
+
+background:#f8f9fa;
+
+padding:15px;
+
+margin:15px 0;
+
+border-radius:10px;
+
+}
+
+
+
+.result-table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-top:20px;
+
+}
+
+
+
+.result-table th,
+.result-table td{
+
+border:1px solid #ccc;
+
+padding:10px;
+
+text-align:center;
+
+}
+
+
+
+.pass{
+
+color:green;
+
+font-weight:bold;
+
+}
+
+
+
+.fail{
+
+color:red;
+
+font-weight:bold;
+
+}
+
+
+
+.message-box,
+.restricted-box{
+
+text-align:center;
+
+padding:20px;
+
+background:#ffecec;
+
+color:red;
+
+border-radius:10px;
+
+margin-top:20px;
+
+}
+
+
+</style>
 
 
 </head>
 
 
-
 <body>
 
 
+<div class="container">
 
-<header>
 
 
 <div class="logo">
 
-<img src="images/logo.png" alt="A2Z Logo">
+<img src="a2z-logo.png" alt="A2Z Logo">
 
 </div>
 
 
 
-<div class="title">
 
-<h1>A2Z</h1>
-
-
-<p>
-Professional Diploma in Automobile Engineering
-</p>
+<h1>A2Z TECHNICAL INSTITUTE</h1>
 
 
-</div>
-
-
-</header>
+<h3>Student Result Portal</h3>
 
 
 
 
 
+<div class="search-box">
 
 
-<section class="result-container" id="resultArea">
+<input 
 
+type="text"
 
+id="admissionInput"
 
-<div id="restrictionMessage"></div>
-
-
-
-
-
-<h2>
-
-STUDENT RESULT
-
-</h2>
+placeholder="Enter Admission Number">
 
 
 
+<button onclick="searchResult()">
 
+Search Result
 
+</button>
 
-
-<!-- STUDENT DETAILS -->
-  
-<div id="loading" class="loading-box">
-  
-    <div class="spinner"></div>
-
-    <h3>Loading Result...</h3>
-  
-    <p>Please wait...</p>
-
-  
-</div>
-
-<div class="student-details" id="studentDetails">
-
-
-Loading Student Details...
 
 
 </div>
@@ -111,21 +272,18 @@ Loading Student Details...
 
 
 
+<div id="loading">
+
+Loading Result Please Wait...
+
+</div>
 
 
-<!-- SEMESTER SELECT -->
 
 
-<div class="semester-select" id="semesterBox">
 
 
-<label>
-
-<b>Select Semester:</b>
-
-</label>
-
-
+<div style="text-align:center;">
 
 
 <select id="semesterSelect" onchange="filterSemester()">
@@ -134,24 +292,21 @@ Loading Student Details...
 
 <option value="SEM 1">
 
-Semester 1
+SEM 1
 
 </option>
-
 
 
 <option value="SEM 2">
 
-Semester 2
+SEM 2
 
 </option>
-
 
 
 </select>
 
 
-
 </div>
 
 
@@ -160,47 +315,25 @@ Semester 2
 
 
 
+<div id="studentDetails">
 
 
-<!-- RESULT TABLE -->
+</div>
+
+
+
 
 
 <div id="fullResult">
 
 
-<h3>
-
-Subject Wise Result
-
-</h3>
-
-
-<table id="resultTable">
-
-
-<tr>
-
-
-<th>
-Subject
-</th>
-
-
-<th>
-Mark
-</th>
-
-
-<th>
-Grade
-</th>
-
-
-</tr>
+</div>
 
 
 
-</table>
+
+
+<div id="summary">
 
 
 </div>
@@ -209,102 +342,92 @@ Grade
 
 
 
+<div style="text-align:center;margin-top:20px;">
 
 
-<!-- SUMMARY -->
+<button onclick="downloadPDF()">
 
-
-<div class="summary" id="summary">
-
-
-Loading Result Summary...
-
-
-</div>
-
-
-
-
-
-
-
-<!-- FINAL RESULT -->
-
-
-<div class="simple-result" id="simpleResult" style="display:none;">
-
-
-<h2>
-
-FINAL RESULT
-
-</h2>
-
-
-<h1 id="passFailStatus">
-
-</h1>
-
-
-</div>
-
-
-
-
-
-
-
-<!-- PDF DOWNLOAD -->
-
-
-<button
-
-class="pdf-btn"
-
-id="pdfButton"
-
-onclick="downloadPDF()">
-
-
-DOWNLOAD RESULT PDF
-
+Download PDF
 
 </button>
 
 
+</div>
 
 
 
-
-
-</section>
-
-
-
-
-
-
-
-
-<footer>
-
-
-<p>
-
-© 2026 A2Z Professional Diploma in Automobile Engineering
-
-</p>
-
-
-</footer>
+</div>
 
 
 
 
 
 
+<!-- PDF LIBRARIES -->
 
-<script src="js/result.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+
+
+
+
+<!-- RESULT JS -->
+
+
+<script src="result.js"></script>
+
+
+
+
+
+<script>
+
+
+function searchResult(){
+
+
+
+let admission=document.getElementById("admissionInput").value.trim();
+
+
+
+if(admission===""){
+
+
+alert("Enter Admission Number");
+
+
+return;
+
+
+}
+
+
+
+localStorage.setItem(
+
+"admissionNo",
+
+admission
+
+);
+
+
+
+location.reload();
+
+
+
+}
+
+
+
+</script>
 
 
 
