@@ -919,7 +919,7 @@ let date=new Date().toLocaleDateString();
 let logo=new Image();
 
 
-logo.src="assets/a2z-logo.png";
+logo.src="a2z-logo.png";
 
 
 
