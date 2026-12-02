@@ -4,9 +4,12 @@
 <head>
 
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+
 <title>A2Z Student Result</title>
+
 
 <link rel="stylesheet" href="css/style.css">
 
@@ -14,10 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
-
-<!-- PDF Library -->
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
@@ -27,7 +28,6 @@
 
 
 <body>
-
 
 
 
@@ -50,7 +50,6 @@
 Professional Diploma in Automobile Engineering
 </p>
 
-
 </div>
 
 
@@ -60,13 +59,8 @@ Professional Diploma in Automobile Engineering
 
 
 
+<section class="result-container">
 
-
-
-<section class="result-container" id="resultArea">
-
-
-<!-- Restriction Message -->
 
 <div id="restrictionMessage"></div>
 
@@ -75,27 +69,18 @@ Professional Diploma in Automobile Engineering
 
 
 <h2>
-
 STUDENT RESULT
-
 </h2>
 
 
 
 
-
-
-
-
-<!-- Student Details -->
 
 
 <div class="student-details" id="studentDetails">
 
-
 Loading Student Details...
 
-
 </div>
 
 
@@ -104,164 +89,15 @@ Loading Student Details...
 
 
 
+<!-- PASS FAIL RESULT CARD -->
 
 
-
-<!-- Semester Selection -->
-
-
-<div class="semester-select" id="semesterBox">
-
-
-<label>
-
-<b>Select Semester:</b>
-
-</label>
-
-
-
-<select id="semesterSelect" onchange="filterSemester()">
-
-
-
-<option value="SEM 1">
-
-SEM 1
-
-</option>
-
-
-
-<option value="SEM 2">
-
-SEM 2
-
-</option>
-
-
-
-<option value="SEM 3">
-
-SEM 3
-
-</option>
-
-
-
-<option value="SEM 4">
-
-SEM 4
-
-</option>
-
-
-
-</select>
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- FULL RESULT TABLE -->
-
-
-<div id="fullResult">
-
-
-
-<h3>
-
-Subject Wise Result
-
-</h3>
-
-
-
-
-
-<table id="resultTable">
-
-
-<tr>
-
-
-<th>
-Subject
-</th>
-
-
-<th>
-Maximum Mark
-</th>
-
-
-<th>
-Obtained Mark
-</th>
-
-
-<th>
-Grade
-</th>
-
-
-</tr>
-
-
-</table>
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- MARK RESULT SUMMARY -->
-
-
-<div class="summary" id="summary">
-
-
-Loading Result Summary...
-
-
-</div>
-
-
-
-
-
-
-
-
-
-
-<!-- PASS FAIL RESULT -->
-
-
-<div id="simpleResult" style="display:none;">
+<div class="simple-result" id="simpleResult">
 
 
 <h2>
-
 FINAL RESULT
-
 </h2>
-
 
 
 <h1 id="passFailStatus">
@@ -278,12 +114,85 @@ FINAL RESULT
 
 
 
+<!-- DETAILED RESULT BUTTON -->
 
 
-<!-- PDF BUTTON -->
+<div id="detailButtonBox">
 
 
 <button 
+class="pdf-btn"
+onclick="openDetailedResult()">
+
+VIEW DETAILED RESULT
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- SEMESTER SELECT -->
+
+
+<div class="semester-select" id="semesterBox">
+
+
+<label>
+
+<b>Select Semester:</b>
+
+</label>
+
+
+<select id="semesterSelect">
+
+
+<option value="SEM1">
+
+Semester 1
+
+</option>
+
+
+<option value="SEM2">
+
+Semester 2
+
+</option>
+
+
+</select>
+
+
+
+<button 
+class="pdf-btn"
+onclick="goToSemesterResult()">
+
+VIEW RESULT
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- PDF -->
+
+
+<button
 
 class="pdf-btn"
 
@@ -291,16 +200,9 @@ id="pdfButton"
 
 onclick="downloadPDF()">
 
-
-
 DOWNLOAD RESULT PDF
 
-
-
 </button>
-
-
-
 
 
 
@@ -315,18 +217,13 @@ DOWNLOAD RESULT PDF
 
 
 
-
-
 <footer>
-
 
 <p>
 
 © 2026 A2Z Professional Diploma in Automobile Engineering
 
-
 </p>
-
 
 </footer>
 
@@ -337,9 +234,7 @@ DOWNLOAD RESULT PDF
 
 
 
-
 <script src="js/result.js"></script>
-
 
 
 
