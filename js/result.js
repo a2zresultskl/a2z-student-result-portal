@@ -1,8 +1,8 @@
 // ==============================================
 // A2Z STUDENT RESULT PORTAL
-// RESULT.JS V6.0
+// RESULT.JS V6.1
 // PART 1/3
-// CONNECTION + LOADING ENGINE
+// CONNECTION + SEARCH ENGINE
 // ==============================================
 
 
@@ -10,15 +10,12 @@
 // GOOGLE SHEET LINKS
 // ===============================
 
-
 const statusSheetURL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vT763S5Y_gyrmZq8QjX94W9gUgwcGqEXCa2nr18mLdqWfALq9luGeE8sQwSSw0E0j3dB_2JSxJPDa5Q/pub?output=csv";
 
 
-
 const sem1SheetURL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTo6Y5uupGDZ9jWYody4pmgMku_cHasO7sDyIh2PDnLLBpUmlm7-UxGbxO2pI0PHyIux_m8PvtCZJQE/pub?output=csv";
-
 
 
 const sem2SheetURL =
@@ -31,48 +28,83 @@ const sem2SheetURL =
 // VARIABLES
 // ===============================
 
-
 let admissionNo =
 localStorage.getItem("admissionNo") || "";
 
 
-
-let selectedSemester="SEM 1";
-
-
-let currentStudent=null;
+let selectedSemester = "SEM 1";
 
 
-let statusResultData=[];
+let currentStudent = null;
+
+
+let statusResultData = [];
+
 
 
 
 // ===============================
-// PAGE START
+// PAGE LOAD
 // ===============================
-
 
 window.onload=function(){
 
 
-if(admissionNo===""){
+    if(admissionNo===""){
+
+        showMessage("Admission Number Missing");
+
+        return;
+
+    }
 
 
-showMessage("Admission Number Missing");
+    startLoading();
 
-return;
+
+    checkStatus();
+
+
+};
+
+
+
+
+// ===============================
+// LOADING SYSTEM
+// ===============================
+
+function startLoading(){
+
+
+let loader=document.getElementById("loading");
+
+
+if(loader){
+
+loader.style.display="block";
+
+}
 
 
 }
 
 
 
-checkStatus();
+function stopLoading(){
 
 
-};
+let loader=document.getElementById("loading");
 
 
+if(loader){
+
+loader.style.display="none";
+
+}
+
+
+}
 
 
 
@@ -81,14 +113,14 @@ checkStatus();
 // CHECK STATUS SHEET
 // ===============================
 
-
 function checkStatus(){
-
 
 
 fetch(statusSheetURL)
 
+
 .then(response=>response.text())
+
 
 .then(data=>{
 
@@ -106,24 +138,23 @@ statusResultData=[];
 rows.forEach((row,index)=>{
 
 
-if(index===0)return;
+if(index===0) return;
 
 
 
+// NEW COLUMN
+// C = ADMISSION NUMBER
 
-if(row[1] &&
+if(row[2] &&
 
-row[1].trim().toUpperCase()
-
+row[2].trim().toUpperCase()
 ===
+admissionNo.trim().toUpperCase()
 
-admissionNo.toUpperCase())
-
-{
+){
 
 
 found=true;
-
 
 
 statusResultData.push(row);
@@ -133,9 +164,7 @@ statusResultData.push(row);
 let status=
 
 (row[7] || "ACTIVE")
-
 .trim()
-
 .toUpperCase();
 
 
@@ -145,7 +174,6 @@ if(status==="RESTRICTED"){
 
 showRestricted();
 
-
 return;
 
 
@@ -153,10 +181,7 @@ return;
 
 
 
-
-
-// Try marks result first
-
+// Load marks result
 
 loadSemesterResult("SEM 1");
 
@@ -165,26 +190,28 @@ loadSemesterResult("SEM 1");
 }
 
 
-
 });
-
-
-
 
 
 
 if(!found){
 
 
+setTimeout(()=>{
+
+
 showMessage("Result Not Found");
+
+
+},1000);
 
 
 }
 
 
 
-
 })
+
 
 .catch(error=>{
 
@@ -206,8 +233,6 @@ showMessage("Unable to load result");
 
 
 
-
-
 // ===============================
 // LOAD SEMESTER RESULT
 // ===============================
@@ -216,20 +241,15 @@ showMessage("Unable to load result");
 function loadSemesterResult(semester){
 
 
-
 selectedSemester=semester;
-
 
 
 let url="";
 
 
-
 if(semester==="SEM 1"){
 
-
 url=sem1SheetURL;
-
 
 }
 
@@ -237,9 +257,7 @@ url=sem1SheetURL;
 
 if(semester==="SEM 2"){
 
-
 url=sem2SheetURL;
-
 
 }
 
@@ -248,7 +266,9 @@ url=sem2SheetURL;
 
 fetch(url)
 
+
 .then(response=>response.text())
+
 
 .then(data=>{
 
@@ -260,7 +280,6 @@ let rows=parseCSV(data);
 let headers=rows[0];
 
 
-
 let found=null;
 
 
@@ -270,18 +289,19 @@ rows.forEach((row,index)=>{
 
 if(index===0)return;
 
-console.log("Sheet:", row[1], "| Search:", admissionNo);
 
 
-if(row[1] &&
+// NEW COLUMN
+// C = ADMISSION NUMBER
 
-row[1].trim().toUpperCase()
 
+if(row[2] &&
+
+row[2].trim().toUpperCase()
 ===
+admissionNo.trim().toUpperCase()
 
-admissionNo.toUpperCase())
-
-{
+){
 
 
 found={
@@ -293,13 +313,10 @@ data:row
 };
 
 
-
 }
 
 
-
 });
-
 
 
 
@@ -311,6 +328,9 @@ if(found){
 currentStudent=found;
 
 
+stopLoading();
+
+
 displayResult();
 
 
@@ -319,11 +339,10 @@ displayResult();
 else{
 
 
-// No marks available
-// Show PASS/FAIL result
-
-
 if(statusResultData.length>0){
+
+
+stopLoading();
 
 
 displayStatusResult();
@@ -331,12 +350,24 @@ displayStatusResult();
 
 }
 
+else{
+
+
+stopLoading();
+
+
+showMessage("Result Not Found");
+
 
 }
 
 
 
+}
+
+
 })
+
 
 .catch(error=>{
 
@@ -344,15 +375,10 @@ displayStatusResult();
 console.log(error);
 
 
-
-if(statusResultData.length>0){
-
-
-displayStatusResult();
+stopLoading();
 
 
-}
-
+showMessage("Error Loading Result");
 
 
 });
@@ -367,11 +393,9 @@ displayStatusResult();
 
 
 
-
 // ===============================
 // SEMESTER CHANGE
 // ===============================
-
 
 function filterSemester(){
 
@@ -383,8 +407,10 @@ document.getElementById("semesterSelect").value;
 
 
 
-currentStudent=null;
+startLoading();
 
+
+currentStudent=null;
 
 
 loadSemesterResult(sem);
@@ -415,25 +441,20 @@ return text
 .map(row=>row.split(","));
 
 
-
 }
 // ==============================================
 // A2Z STUDENT RESULT PORTAL
-// RESULT.JS V6.0
+// RESULT.JS V6.1
 // PART 2/3
 // DISPLAY + CALCULATION
 // ==============================================
-
-
 
 
 // ===============================
 // DISPLAY MARK RESULT
 // ===============================
 
-
 function displayResult(){
-
 
 
 let student=currentStudent.data;
@@ -448,10 +469,10 @@ document.getElementById("studentDetails").innerHTML=`
 <div class="student-card">
 
 
-<p><b>Name :</b> ${student[2]}</p>
+<p><b>Name :</b> ${student[1]}</p>
 
 
-<p><b>Admission No :</b> ${student[1]}</p>
+<p><b>Admission No :</b> ${student[2]}</p>
 
 
 <p><b>Course :</b> ${student[3]}</p>
@@ -471,7 +492,6 @@ document.getElementById("studentDetails").innerHTML=`
 
 
 
-
 let tableHTML="";
 
 
@@ -479,7 +499,6 @@ let total=0;
 
 
 let max=0;
-
 
 
 
@@ -505,21 +524,16 @@ max += 100;
 
 
 
-
 tableHTML += `
 
 
 <tr>
 
-
 <td>${subject}</td>
-
 
 <td>${mark}</td>
 
-
 <td>${getGrade(mark)}</td>
-
 
 </tr>
 
@@ -527,13 +541,10 @@ tableHTML += `
 `;
 
 
-
 }
 
 
-
 }
-
 
 
 
@@ -547,7 +558,6 @@ percentage=((total/max)*100).toFixed(2);
 
 
 }
-
 
 
 
@@ -568,11 +578,11 @@ percentage >= 50
 
 
 
+
 document.getElementById("fullResult").innerHTML=`
 
 
 <h3>${selectedSemester} RESULT</h3>
-
 
 
 <table class="result-table">
@@ -580,15 +590,11 @@ document.getElementById("fullResult").innerHTML=`
 
 <tr>
 
-
 <th>SUBJECT</th>
-
 
 <th>MARK</th>
 
-
 <th>GRADE</th>
-
 
 </tr>
 
@@ -606,7 +612,6 @@ ${tableHTML}
 
 
 
-
 document.getElementById("summary").innerHTML=`
 
 
@@ -614,6 +619,7 @@ document.getElementById("summary").innerHTML=`
 
 
 <h3>RESULT SUMMARY</h3>
+
 
 
 <p>
@@ -664,14 +670,9 @@ ${finalResult}
 
 
 
-
-
-
-
 // ===============================
-// PASS / FAIL ONLY DISPLAY
+// PASS / FAIL DISPLAY
 // ===============================
-
 
 function displayStatusResult(){
 
@@ -680,12 +681,10 @@ function displayStatusResult(){
 let student=statusResultData[0];
 
 
-
 let html="";
 
 
 let finalStatus="PASS";
-
 
 
 
@@ -697,12 +696,9 @@ html += `
 
 <tr>
 
-
 <td>${row[5]}</td>
 
-
 <td>${row[6]}</td>
-
 
 </tr>
 
@@ -711,7 +707,13 @@ html += `
 
 
 
-if(row[6].toUpperCase()=="FAIL"){
+if(
+
+row[6] &&
+
+row[6].toUpperCase()=="FAIL"
+
+){
 
 
 finalStatus="FAIL";
@@ -728,17 +730,16 @@ finalStatus="FAIL";
 
 
 
-
 document.getElementById("studentDetails").innerHTML=`
 
 
 <div class="student-card">
 
 
-<p><b>Name :</b> ${student[2]}</p>
+<p><b>Name :</b> ${student[1]}</p>
 
 
-<p><b>Admission No :</b> ${student[1]}</p>
+<p><b>Admission No :</b> ${student[2]}</p>
 
 
 <p><b>Course :</b> ${student[3]}</p>
@@ -764,17 +765,15 @@ document.getElementById("fullResult").innerHTML=`
 <h3>RESULT</h3>
 
 
+
 <table class="result-table">
 
 
 <tr>
 
-
 <th>SUBJECT</th>
 
-
 <th>RESULT</th>
-
 
 </tr>
 
@@ -793,7 +792,6 @@ ${html}
 
 
 
-
 document.getElementById("summary").innerHTML=`
 
 
@@ -803,15 +801,11 @@ document.getElementById("summary").innerHTML=`
 <h3>FINAL RESULT</h3>
 
 
-
 <p>
-
 
 <b>${finalStatus}</b>
 
-
 </p>
-
 
 
 </div>
@@ -827,9 +821,6 @@ document.getElementById("summary").innerHTML=`
 
 
 
-
-
-
 // ===============================
 // GRADE SYSTEM
 // ===============================
@@ -838,101 +829,74 @@ document.getElementById("summary").innerHTML=`
 function getGrade(mark){
 
 
-
 mark=Number(mark);
 
 
 
 if(mark>=90){
 
-
 return "A+";
 
-
 }
-
 
 else if(mark>=80){
 
-
 return "A";
 
-
 }
-
 
 else if(mark>=70){
 
-
 return "B+";
 
-
 }
-
 
 else if(mark>=60){
 
-
 return "B";
 
-
 }
-
 
 else if(mark>=50){
 
-
 return "C";
 
-
 }
-
 
 else{
 
-
 return "F";
 
-
 }
-
 
 
 }
 // ==============================================
 // A2Z STUDENT RESULT PORTAL
-// RESULT.JS V6.0
+// RESULT.JS V6.1
 // PART 3/3
-// PROFESSIONAL PDF + FINAL FUNCTIONS
+// PDF + FINAL FUNCTIONS
 // ==============================================
 
 
-
 // ===============================
-// PROFESSIONAL PDF DOWNLOAD
+// PDF DOWNLOAD
 // ===============================
-
 
 function downloadPDF(){
 
 
-
 if(!window.jspdf){
-
 
 alert("PDF Library Missing");
 
-
 return;
-
 
 }
 
 
 
-
 const {jsPDF}=window.jspdf;
-
 
 
 let doc=new jsPDF();
@@ -946,7 +910,6 @@ let height=doc.internal.pageSize.getHeight();
 
 
 let date=new Date().toLocaleDateString();
-
 
 
 
@@ -1014,7 +977,6 @@ align:"center"
 
 
 
-
 // ===============================
 // MARK RESULT PDF
 // ===============================
@@ -1026,8 +988,8 @@ if(currentStudent){
 
 let student=currentStudent.data;
 
-
 let headers=currentStudent.headers;
+
 
 
 
@@ -1051,7 +1013,7 @@ doc.setFontSize(11);
 
 doc.text(
 
-"Name : "+student[2],
+"Name : "+student[1],
 
 18,
 
@@ -1063,7 +1025,7 @@ doc.text(
 
 doc.text(
 
-"Admission No : "+student[1],
+"Admission No : "+student[2],
 
 18,
 
@@ -1104,13 +1066,12 @@ let tableData=[];
 
 let total=0;
 
-
 let max=0;
 
 
 
-for(let i=6;i<headers.length;i++){
 
+for(let i=6;i<headers.length;i++){
 
 
 let subject=headers[i];
@@ -1124,24 +1085,19 @@ if(subject && subject.trim()!==""){
 
 
 
-total+=mark;
+total += mark;
 
-
-max+=100;
+max += 100;
 
 
 
 tableData.push([
 
-
 subject,
-
 
 mark,
 
-
 getGrade(mark)
-
 
 ]);
 
@@ -1154,10 +1110,7 @@ getGrade(mark)
 
 
 
-
-
 doc.autoTable({
-
 
 startY:110,
 
@@ -1179,9 +1132,7 @@ body:tableData,
 theme:"grid"
 
 
-
 });
-
 
 
 
@@ -1288,7 +1239,7 @@ y+50
 
 
 // ===============================
-// PASS FAIL ONLY PDF
+// STATUS RESULT PDF
 // ===============================
 
 
@@ -1314,9 +1265,11 @@ doc.rect(
 
 
 
+
+
 doc.text(
 
-"Name : "+student[2],
+"Name : "+student[1],
 
 18,
 
@@ -1328,7 +1281,7 @@ doc.text(
 
 doc.text(
 
-"Admission No : "+student[1],
+"Admission No : "+student[2],
 
 18,
 
@@ -1385,7 +1338,13 @@ row[6]
 
 
 
-if(row[6].toUpperCase()=="FAIL"){
+if(
+
+row[6] &&
+
+row[6].toUpperCase()=="FAIL"
+
+){
 
 
 finalStatus="FAIL";
@@ -1394,17 +1353,13 @@ finalStatus="FAIL";
 }
 
 
-
 });
 
 
 
 
 
-
-
 doc.autoTable({
-
 
 startY:120,
 
@@ -1423,7 +1378,6 @@ body:tableData,
 
 
 theme:"grid"
-
 
 
 });
@@ -1460,7 +1414,6 @@ align:"center"
 
 
 
-
 doc.text(
 
 "Authorized Signature",
@@ -1488,7 +1441,6 @@ y+40
 
 
 }
-
 
 
 
@@ -1537,7 +1489,6 @@ align:"center"
 
 
 
-
 doc.save(
 
 "A2Z_Result_Card.pdf"
@@ -1553,13 +1504,17 @@ doc.save(
 
 
 
-
 // ===============================
 // RESTRICTED MESSAGE
 // ===============================
 
 
 function showRestricted(){
+
+
+
+stopLoading();
+
 
 
 document.getElementById("resultArea").innerHTML=`
@@ -1571,11 +1526,7 @@ document.getElementById("resultArea").innerHTML=`
 <h2>RESULT RESTRICTED</h2>
 
 
-<p>
-
-Please contact office.
-
-</p>
+<p>Please contact office.</p>
 
 
 </div>
@@ -1592,15 +1543,39 @@ Please contact office.
 
 
 
+
 // ===============================
-// COMMON MESSAGE
+// MESSAGE
 // ===============================
 
 
 function showMessage(msg){
 
 
-document.getElementById("studentDetails").innerHTML=msg;
+
+stopLoading();
+
+
+
+let area=document.getElementById("studentDetails");
+
+
+if(area){
+
+area.innerHTML=`
+
+
+<div class="message-box">
+
+${msg}
+
+</div>
+
+
+`;
+
+}
+
 
 
 }
