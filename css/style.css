@@ -1,17 +1,14 @@
-/* =========================================
+/* =====================================
 A2Z STUDENT RESULT PORTAL
-STYLE.CSS V6.2 FINAL
-========================================= */
+STYLE.CSS FINAL
+===================================== */
 
 
 *{
 
 margin:0;
-
 padding:0;
-
 box-sizing:border-box;
-
 font-family:'Poppins',sans-serif;
 
 }
@@ -20,32 +17,27 @@ font-family:'Poppins',sans-serif;
 
 body{
 
+min-height:100vh;
 
 background:linear-gradient(
 135deg,
-#eef5ff,
+#eaf2ff,
 #ffffff
 );
 
-
-min-height:100vh;
-
 padding:20px;
-
 
 }
 
 
 
-/* MAIN CONTAINER */
-
+/* MAIN RESULT CONTAINER */
 
 .container{
 
-
 width:95%;
 
-max-width:950px;
+max-width:900px;
 
 margin:auto;
 
@@ -57,36 +49,28 @@ border-radius:20px;
 
 box-shadow:
 
-0 10px 30px rgba(0,0,0,0.12);
-
+0 10px 30px rgba(0,0,0,0.15);
 
 }
 
 
 
-
-
 /* LOGO */
 
-
 .logo{
-
 
 text-align:center;
 
 margin-bottom:10px;
-
 
 }
 
 
 .logo img{
 
-
-width:130px;
+width:120px;
 
 height:auto;
-
 
 }
 
@@ -94,65 +78,38 @@ height:auto;
 
 /* HEADINGS */
 
-
 h1{
-
 
 text-align:center;
 
-font-size:28px;
+color:#004aad;
 
-color:#003b8f;
+font-size:28px;
 
 font-weight:700;
 
-
 }
-
 
 
 h3{
 
-
 text-align:center;
 
-color:#333;
+margin:8px 0;
 
-margin:10px 0;
-
-
-}
-
-
-
-
-/* SEARCH AREA */
-
-
-.search-box{
-
-
-display:flex;
-
-justify-content:center;
-
-gap:10px;
-
-margin:25px 0;
-
-flex-wrap:wrap;
-
+color:#444;
 
 }
 
 
 
-input,select{
+/* SELECT */
 
+select{
 
-padding:12px 15px;
+padding:12px 20px;
 
-border-radius:8px;
+border-radius:10px;
 
 border:1px solid #ccc;
 
@@ -160,70 +117,15 @@ font-size:15px;
 
 outline:none;
 
-
 }
 
-
-
-input:focus{
-
-
-border-color:#004aad;
-
-
-}
-
-
-
-
-
-/* BUTTON */
-
-
-button{
-
-
-background:#004aad;
-
-color:white;
-
-border:none;
-
-padding:12px 22px;
-
-border-radius:10px;
-
-cursor:pointer;
-
-font-size:15px;
-
-font-weight:600;
-
-transition:0.3s;
-
-
-}
-
-
-
-button:hover{
-
-
-background:#002f73;
-
-transform:translateY(-2px);
-
-
-}
 
 
 
 
 /* LOADING */
 
-
 #loading{
-
 
 display:none;
 
@@ -235,13 +137,20 @@ font-weight:600;
 
 margin:20px;
 
-
 }
 
 
 
 
-/* STUDENT CARD */
+/* STUDENT DETAILS */
+
+student-card{
+
+
+display:block;
+
+}
+
 
 
 .student-card{
@@ -253,10 +162,9 @@ border-left:5px solid #004aad;
 
 padding:20px;
 
-margin-top:20px;
-
 border-radius:12px;
 
+margin-top:20px;
 
 }
 
@@ -264,13 +172,12 @@ border-radius:12px;
 
 .student-card p{
 
-
 margin:8px 0;
 
 font-size:15px;
 
-
 }
+
 
 
 
@@ -280,15 +187,11 @@ font-size:15px;
 
 .result-table{
 
-
 width:100%;
 
 border-collapse:collapse;
 
 margin-top:20px;
-
-overflow:hidden;
-
 
 }
 
@@ -324,11 +227,10 @@ text-align:center;
 
 .result-table tr:nth-child(even){
 
-
-background:#f8f8f8;
-
+background:#f7f7f7;
 
 }
+
 
 
 
@@ -339,16 +241,15 @@ background:#f8f8f8;
 .summary-card{
 
 
-background:#f8f9fa;
+margin-top:20px;
 
 padding:20px;
 
-margin-top:20px;
+background:#f8f9fa;
 
-border-radius:12px;
+border-radius:15px;
 
 text-align:center;
-
 
 }
 
@@ -356,11 +257,11 @@ text-align:center;
 
 .summary-card h3{
 
-
 color:#004aad;
 
-
 }
+
+
 
 
 
@@ -369,13 +270,11 @@ color:#004aad;
 
 .pass{
 
-
 color:green;
 
+font-size:20px;
+
 font-weight:bold;
-
-font-size:18px;
-
 
 }
 
@@ -383,39 +282,50 @@ font-size:18px;
 
 .fail{
 
-
 color:red;
+
+font-size:20px;
 
 font-weight:bold;
 
-font-size:18px;
-
-
 }
 
 
 
 
-/* MESSAGE */
+
+/* BUTTON */
 
 
-.message-box{
+button{
 
 
 margin-top:20px;
 
-padding:20px;
+background:#004aad;
 
-background:#fff3cd;
+color:white;
+
+border:none;
+
+padding:13px 25px;
 
 border-radius:10px;
 
-text-align:center;
-
-color:#856404;
+font-size:16px;
 
 font-weight:600;
 
+cursor:pointer;
+
+
+}
+
+
+
+button:hover{
+
+background:#003580;
 
 }
 
@@ -423,58 +333,7 @@ font-weight:600;
 
 
 
-/* RESTRICTED */
-
-
-.restricted-box{
-
-
-margin-top:20px;
-
-padding:25px;
-
-background:#ffe5e5;
-
-border-radius:15px;
-
-text-align:center;
-
-color:red;
-
-
-}
-
-
-
-.restricted-box h2{
-
-
-margin-bottom:10px;
-
-
-}
-
-
-
-
-
-/* PDF BUTTON */
-
-
-button:last-child{
-
-
-margin-top:20px;
-
-
-}
-
-
-
-
-
-
-/* MOBILE DESIGN */
+/* MOBILE */
 
 
 @media(max-width:600px){
@@ -483,11 +342,9 @@ margin-top:20px;
 
 .container{
 
-
 padding:20px;
 
 width:100%;
-
 
 }
 
@@ -495,9 +352,7 @@ width:100%;
 
 h1{
 
-
 font-size:22px;
-
 
 }
 
@@ -505,9 +360,7 @@ font-size:22px;
 
 .result-table{
 
-
 font-size:13px;
-
 
 }
 
@@ -516,39 +369,15 @@ font-size:13px;
 .result-table th,
 .result-table td{
 
-
 padding:8px;
 
-
 }
 
 
 
-input,select,button{
-
+button{
 
 width:100%;
-
-
-}
-
-
-
-.search-box{
-
-
-flex-direction:column;
-
-
-}
-
-
-
-.logo img{
-
-
-width:100px;
-
 
 }
 
