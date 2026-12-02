@@ -887,9 +887,11 @@ return "F";
 
 
 
-// ===============================
-// PDF DOWNLOAD
-// ===============================
+// ==============================================
+// PROFESSIONAL PDF DOWNLOAD
+// A2Z RED WHITE STYLE
+// ==============================================
+
 
 function downloadPDF(){
 
@@ -898,7 +900,6 @@ if(!window.jspdf){
 
 
 alert("PDF Library Missing");
-
 
 return;
 
@@ -920,13 +921,6 @@ let height=doc.internal.pageSize.getHeight();
 
 
 
-let date=new Date().toLocaleDateString();
-
-
-
-// Load logo safely
-
-
 let logo=new Image();
 
 
@@ -937,7 +931,7 @@ logo.src="./a2z-logo.png";
 logo.onload=function(){
 
 
-createPDF(doc,logo,date,width,height);
+createProfessionalPDF(doc,logo,width,height);
 
 
 };
@@ -947,7 +941,7 @@ createPDF(doc,logo,date,width,height);
 logo.onerror=function(){
 
 
-createPDF(doc,null,date,width,height);
+createProfessionalPDF(doc,null,width,height);
 
 
 };
@@ -960,15 +954,43 @@ createPDF(doc,null,date,width,height);
 
 
 
-// ===============================
-// CREATE PDF
-// ===============================
 
-function createPDF(doc,logo,date,width,height){
+
+function createProfessionalPDF(doc,logo,width,height){
 
 
 
-// ADD LOGO IF AVAILABLE
+let student=currentStudent.data;
+
+let headers=currentStudent.headers;
+
+
+
+// RED HEADER LINE
+
+
+doc.setFillColor(215,25,32);
+
+
+doc.rect(
+
+0,
+
+0,
+
+width,
+
+8,
+
+"F"
+
+);
+
+
+
+
+
+// LOGO
 
 
 if(logo){
@@ -982,7 +1004,7 @@ logo,
 
 75,
 
-10,
+15,
 
 60,
 
@@ -997,11 +1019,13 @@ logo,
 
 
 
-// HEADER
+// TITLE
 
 
-doc.setFontSize(16);
+doc.setTextColor(215,25,32);
 
+
+doc.setFontSize(18);
 
 
 doc.text(
@@ -1010,7 +1034,7 @@ doc.text(
 
 width/2,
 
-45,
+55,
 
 {
 
@@ -1022,35 +1046,20 @@ align:"center"
 
 
 
-
-
-// COURSE FROM SHEET
-
-
-let course="";
-
-
-if(currentStudent){
-
-
-course=currentStudent.data[3] || "";
-
-
-}
+doc.setTextColor(0,0,0);
 
 
 
-doc.setFontSize(11);
-
+doc.setFontSize(12);
 
 
 doc.text(
 
-course,
+student[3],
 
 width/2,
 
-53,
+64,
 
 {
 
@@ -1062,10 +1071,7 @@ align:"center"
 
 
 
-
-
-doc.setFontSize(14);
-
+doc.setFontSize(15);
 
 
 doc.text(
@@ -1074,7 +1080,7 @@ doc.text(
 
 width/2,
 
-65,
+75,
 
 {
 
@@ -1089,36 +1095,24 @@ align:"center"
 
 
 
-
-// ===============================
-// MARK RESULT
-// ===============================
+// STUDENT DETAILS BOX
 
 
-if(currentStudent){
-
-
-
-let student=currentStudent.data;
-
-
-let headers=currentStudent.headers;
-
-
-
-doc.rect(
+doc.roundedRect(
 
 12,
 
-75,
+85,
 
 186,
 
-45
+45,
+
+5,
+
+5
 
 );
-
-
 
 
 
@@ -1132,7 +1126,7 @@ doc.text(
 
 18,
 
-88
+98
 
 );
 
@@ -1144,7 +1138,7 @@ doc.text(
 
 18,
 
-96
+106
 
 );
 
@@ -1156,7 +1150,7 @@ doc.text(
 
 18,
 
-104
+114
 
 );
 
@@ -1168,13 +1162,17 @@ doc.text(
 
 18,
 
-112
+122
 
 );
 
 
 
 
+
+
+
+// TABLE
 
 
 let tableData=[];
@@ -1187,20 +1185,17 @@ let max=0;
 
 
 
-
 for(let i=6;i<headers.length;i++){
 
 
 
 let subject=headers[i];
 
-
-let mark=Number(student[i]) || 0;
+let mark=Number(student[i])||0;
 
 
 
 if(subject && subject.trim()!==""){
-
 
 
 total+=mark;
@@ -1234,7 +1229,7 @@ getGrade(mark)
 doc.autoTable({
 
 
-startY:135,
+startY:145,
 
 
 head:[
@@ -1248,10 +1243,23 @@ head:[
 ],
 
 
+
 body:tableData,
 
 
-theme:"grid"
+
+theme:"grid",
+
+
+
+headStyles:{
+
+
+fillColor:[215,25,32]
+
+
+}
+
 
 
 });
@@ -1276,7 +1284,6 @@ percentage>=50
 :
 
 "FAIL";
-
 
 
 
@@ -1324,6 +1331,11 @@ y+20
 
 
 
+
+
+// SIGNATURE
+
+
 doc.text(
 
 "Authorized Signature",
@@ -1350,15 +1362,11 @@ y+50
 
 
 
-}
 
 
 
 
-
-// ===============================
 // FOOTER
-// ===============================
 
 
 doc.setFontSize(9);
@@ -1383,24 +1391,6 @@ align:"center"
 
 
 
-doc.text(
-
-"Date : "+date,
-
-width/2,
-
-height-14,
-
-{
-
-align:"center"
-
-}
-
-);
-
-
-
 
 
 doc.save(
@@ -1412,8 +1402,6 @@ doc.save(
 
 
 }
-
-
 
 
 
