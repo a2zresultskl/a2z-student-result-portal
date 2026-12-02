@@ -1,6 +1,6 @@
 // ==============================================
 // A2Z STUDENT RESULT PORTAL
-// RESULT.JS V6.1
+// RESULT.JS V6.2 FINAL
 // PART 1/3
 // CONNECTION + SEARCH ENGINE
 // ==============================================
@@ -47,22 +47,25 @@ let statusResultData = [];
 // PAGE LOAD
 // ===============================
 
-window.onload=function(){
+window.onload = function(){
 
 
-    if(admissionNo===""){
-
-        showMessage("Admission Number Missing");
-
-        return;
-
-    }
+if(admissionNo===""){
 
 
-    startLoading();
+showMessage("Admission Number Missing");
 
 
-    checkStatus();
+return;
+
+
+}
+
+
+startLoading();
+
+
+checkStatus();
 
 
 };
@@ -71,7 +74,7 @@ window.onload=function(){
 
 
 // ===============================
-// LOADING SYSTEM
+// LOADING
 // ===============================
 
 function startLoading(){
@@ -109,15 +112,16 @@ loader.style.display="none";
 
 
 
+
+
 // ===============================
-// CHECK STATUS SHEET
+// CHECK STATUS
 // ===============================
 
 function checkStatus(){
 
 
 fetch(statusSheetURL)
-
 
 .then(response=>response.text())
 
@@ -142,8 +146,8 @@ if(index===0) return;
 
 
 
-// NEW COLUMN
-// C = ADMISSION NUMBER
+// COLUMN C = ADMISSION NO
+
 
 if(row[2] &&
 
@@ -154,16 +158,16 @@ admissionNo.trim().toUpperCase()
 ){
 
 
+
 found=true;
+
 
 
 statusResultData.push(row);
 
 
 
-let status=
-
-(row[7] || "ACTIVE")
+let status=(row[7] || "ACTIVE")
 .trim()
 .toUpperCase();
 
@@ -174,6 +178,7 @@ if(status==="RESTRICTED"){
 
 showRestricted();
 
+
 return;
 
 
@@ -181,7 +186,6 @@ return;
 
 
 
-// Load marks result
 
 loadSemesterResult("SEM 1");
 
@@ -190,20 +194,20 @@ loadSemesterResult("SEM 1");
 }
 
 
+
 });
+
+
 
 
 
 if(!found){
 
 
-setTimeout(()=>{
+stopLoading();
 
 
 showMessage("Result Not Found");
-
-
-},1000);
 
 
 }
@@ -213,10 +217,14 @@ showMessage("Result Not Found");
 })
 
 
+
 .catch(error=>{
 
 
 console.log(error);
+
+
+stopLoading();
 
 
 showMessage("Unable to load result");
@@ -233,12 +241,13 @@ showMessage("Unable to load result");
 
 
 
+
 // ===============================
 // LOAD SEMESTER RESULT
 // ===============================
 
-
 function loadSemesterResult(semester){
+
 
 
 selectedSemester=semester;
@@ -247,12 +256,12 @@ selectedSemester=semester;
 let url="";
 
 
+
 if(semester==="SEM 1"){
 
 url=sem1SheetURL;
 
 }
-
 
 
 if(semester==="SEM 2"){
@@ -276,11 +285,11 @@ fetch(url)
 let rows=parseCSV(data);
 
 
-
 let headers=rows[0];
 
 
 let found=null;
+
 
 
 
@@ -291,8 +300,7 @@ if(index===0)return;
 
 
 
-// NEW COLUMN
-// C = ADMISSION NUMBER
+// COLUMN C = ADMISSION NO
 
 
 if(row[2] &&
@@ -313,7 +321,9 @@ data:row
 };
 
 
+
 }
+
 
 
 });
@@ -366,6 +376,7 @@ showMessage("Result Not Found");
 }
 
 
+
 })
 
 
@@ -391,8 +402,6 @@ showMessage("Error Loading Result");
 
 
 
-
-
 // ===============================
 // SEMESTER CHANGE
 // ===============================
@@ -400,11 +409,7 @@ showMessage("Error Loading Result");
 function filterSemester(){
 
 
-
-let sem=
-
-document.getElementById("semesterSelect").value;
-
+let sem=document.getElementById("semesterSelect").value;
 
 
 startLoading();
@@ -428,7 +433,6 @@ loadSemesterResult(sem);
 // CSV PARSER
 // ===============================
 
-
 function parseCSV(text){
 
 
@@ -444,10 +448,11 @@ return text
 }
 // ==============================================
 // A2Z STUDENT RESULT PORTAL
-// RESULT.JS V6.1
+// RESULT.JS V6.2 FINAL
 // PART 2/3
 // DISPLAY + CALCULATION
 // ==============================================
+
 
 
 // ===============================
@@ -465,29 +470,22 @@ let headers=currentStudent.headers;
 
 document.getElementById("studentDetails").innerHTML=`
 
-
 <div class="student-card">
-
 
 <p><b>Name :</b> ${student[1]}</p>
 
-
 <p><b>Admission No :</b> ${student[2]}</p>
-
 
 <p><b>Course :</b> ${student[3]}</p>
 
-
 <p><b>Batch :</b> ${student[4]}</p>
-
 
 <p><b>Semester :</b> ${student[5]}</p>
 
-
 </div>
 
-
 `;
+
 
 
 
@@ -505,7 +503,6 @@ let max=0;
 for(let i=6;i<headers.length;i++){
 
 
-
 let subject=headers[i];
 
 
@@ -514,7 +511,6 @@ let mark=Number(student[i]) || 0;
 
 
 if(subject && subject.trim()!==""){
-
 
 
 total += mark;
@@ -526,7 +522,6 @@ max += 100;
 
 tableHTML += `
 
-
 <tr>
 
 <td>${subject}</td>
@@ -537,14 +532,16 @@ tableHTML += `
 
 </tr>
 
-
 `;
 
 
+
 }
 
 
+
 }
+
 
 
 
@@ -553,9 +550,7 @@ let percentage=0;
 
 if(max>0){
 
-
 percentage=((total/max)*100).toFixed(2);
-
 
 }
 
@@ -563,7 +558,7 @@ percentage=((total/max)*100).toFixed(2);
 
 let finalResult =
 
-percentage >= 50
+percentage>=50
 
 ?
 
@@ -572,7 +567,6 @@ percentage >= 50
 :
 
 "FAIL";
-
 
 
 
@@ -612,6 +606,8 @@ ${tableHTML}
 
 
 
+
+
 document.getElementById("summary").innerHTML=`
 
 
@@ -619,7 +615,6 @@ document.getElementById("summary").innerHTML=`
 
 
 <h3>RESULT SUMMARY</h3>
-
 
 
 <p>
@@ -631,7 +626,6 @@ ${total}/${max}
 </p>
 
 
-
 <p>
 
 <b>Percentage :</b>
@@ -641,11 +635,9 @@ ${percentage}%
 </p>
 
 
-
 <p>
 
 <b>Final Result :</b>
-
 
 <span class="${finalResult.toLowerCase()}">
 
@@ -670,8 +662,11 @@ ${finalResult}
 
 
 
+
+
+
 // ===============================
-// PASS / FAIL DISPLAY
+// PASS / FAIL STATUS RESULT
 // ===============================
 
 function displayStatusResult(){
@@ -691,8 +686,7 @@ let finalStatus="PASS";
 statusResultData.forEach(row=>{
 
 
-html += `
-
+html +=`
 
 <tr>
 
@@ -702,25 +696,17 @@ html += `
 
 </tr>
 
-
 `;
 
 
 
-if(
-
-row[6] &&
-
-row[6].toUpperCase()=="FAIL"
-
-){
+if(row[6] && row[6].toUpperCase()=="FAIL"){
 
 
 finalStatus="FAIL";
 
 
 }
-
 
 
 });
@@ -765,7 +751,6 @@ document.getElementById("fullResult").innerHTML=`
 <h3>RESULT</h3>
 
 
-
 <table class="result-table">
 
 
@@ -791,7 +776,6 @@ ${html}
 
 
 
-
 document.getElementById("summary").innerHTML=`
 
 
@@ -801,11 +785,7 @@ document.getElementById("summary").innerHTML=`
 <h3>FINAL RESULT</h3>
 
 
-<p>
-
-<b>${finalStatus}</b>
-
-</p>
+<h2>${finalStatus}</h2>
 
 
 </div>
@@ -821,10 +801,12 @@ document.getElementById("summary").innerHTML=`
 
 
 
+
+
+
 // ===============================
 // GRADE SYSTEM
 // ===============================
-
 
 function getGrade(mark){
 
@@ -839,11 +821,13 @@ return "A+";
 
 }
 
+
 else if(mark>=80){
 
 return "A";
 
 }
+
 
 else if(mark>=70){
 
@@ -851,17 +835,20 @@ return "B+";
 
 }
 
+
 else if(mark>=60){
 
 return "B";
 
 }
 
+
 else if(mark>=50){
 
 return "C";
 
 }
+
 
 else{
 
@@ -873,28 +860,31 @@ return "F";
 }
 // ==============================================
 // A2Z STUDENT RESULT PORTAL
-// RESULT.JS V6.1
+// RESULT.JS V6.2 FINAL
 // PART 3/3
 // PDF + FINAL FUNCTIONS
 // ==============================================
 
 
-// ==============================================
-// A2Z STUDENT RESULT PORTAL
-// PDF WITH LOGO
-// ==============================================
 
+// ===============================
+// PDF DOWNLOAD
+// ===============================
 
 function downloadPDF(){
 
 
 if(!window.jspdf){
 
+
 alert("PDF Library Missing");
+
 
 return;
 
+
 }
+
 
 
 const {jsPDF}=window.jspdf;
@@ -903,18 +893,18 @@ const {jsPDF}=window.jspdf;
 let doc=new jsPDF();
 
 
+
 let width=doc.internal.pageSize.getWidth();
 
 let height=doc.internal.pageSize.getHeight();
 
 
+
 let date=new Date().toLocaleDateString();
 
 
-// ===============================
-// ADD LOGO
-// ===============================
 
+// OPTIONAL LOGO
 
 let logo=new Image();
 
@@ -925,6 +915,43 @@ logo.src="a2z-logo.png";
 
 logo.onload=function(){
 
+
+generatePDF(doc,logo,date,width,height);
+
+
+};
+
+
+
+logo.onerror=function(){
+
+
+generatePDF(doc,null,date,width,height);
+
+
+};
+
+
+
+}
+
+
+
+
+
+
+
+// ===============================
+// CREATE PDF
+// ===============================
+
+function generatePDF(doc,logo,date,width,height){
+
+
+
+// LOGO
+
+if(logo){
 
 
 doc.addImage(
@@ -944,10 +971,12 @@ logo,
 );
 
 
+}
 
-// ===============================
+
+
+
 // HEADER
-// ===============================
 
 
 doc.setFontSize(16);
@@ -1009,15 +1038,15 @@ align:"center"
 
 
 
-// ===============================
-// STUDENT DETAILS
-// ===============================
+// MARK RESULT PDF
 
 
 if(currentStudent){
 
 
+
 let student=currentStudent.data;
+
 
 let headers=currentStudent.headers;
 
@@ -1090,9 +1119,6 @@ doc.text(
 
 
 
-// ===============================
-// SUBJECT TABLE
-// ===============================
 
 
 let tableData=[];
@@ -1106,6 +1132,7 @@ let max=0;
 
 
 for(let i=6;i<headers.length;i++){
+
 
 
 let subject=headers[i];
@@ -1140,7 +1167,9 @@ getGrade(mark)
 }
 
 
+
 }
+
 
 
 
@@ -1174,9 +1203,8 @@ theme:"grid"
 
 
 
-let percentage=
 
-((total/max)*100).toFixed(2);
+let percentage=((total/max)*100).toFixed(2);
 
 
 
@@ -1195,9 +1223,9 @@ percentage>=50
 
 
 
-let y=
 
-doc.lastAutoTable.finalY+20;
+let y=doc.lastAutoTable.finalY+20;
+
 
 
 
@@ -1237,11 +1265,6 @@ y+20
 
 
 
-
-
-// Signature
-
-
 doc.text(
 
 "Authorized Signature",
@@ -1272,9 +1295,11 @@ y+50
 
 
 
-// ===============================
+
+
+
+
 // FOOTER
-// ===============================
 
 
 doc.setFontSize(9);
@@ -1293,6 +1318,7 @@ align:"center"
 }
 
 );
+
 
 
 doc.text(
@@ -1321,11 +1347,9 @@ doc.save(
 
 
 
-};
-
-
-
 }
+
+
 
 
 
@@ -1336,7 +1360,6 @@ doc.save(
 // RESTRICTED MESSAGE
 // ===============================
 
-
 function showRestricted(){
 
 
@@ -1345,7 +1368,13 @@ stopLoading();
 
 
 
-document.getElementById("resultArea").innerHTML=`
+let area=document.getElementById("resultArea");
+
+
+if(area){
+
+
+area.innerHTML=`
 
 
 <div class="restricted-box">
@@ -1362,6 +1391,7 @@ document.getElementById("resultArea").innerHTML=`
 
 `;
 
+}
 
 
 }
@@ -1372,13 +1402,12 @@ document.getElementById("resultArea").innerHTML=`
 
 
 
-// ===============================
-// MESSAGE
-// ===============================
 
+// ===============================
+// COMMON MESSAGE
+// ===============================
 
 function showMessage(msg){
-
 
 
 stopLoading();
@@ -1388,7 +1417,9 @@ stopLoading();
 let area=document.getElementById("studentDetails");
 
 
+
 if(area){
+
 
 area.innerHTML=`
 
@@ -1403,7 +1434,6 @@ ${msg}
 `;
 
 }
-
 
 
 }
