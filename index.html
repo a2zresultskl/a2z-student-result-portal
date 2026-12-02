@@ -8,108 +8,249 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
-<meta name="description" content="A2Z Professional Diploma in Automobile Engineering Student Result Portal">
+<title>A2Z Student Login</title>
 
 
-<title>
-A2Z Student Result Portal
-</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
 
-<link rel="stylesheet" href="css/style.css">
+
+<style>
 
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+*{
+
+box-sizing:border-box;
+
+font-family:'Poppins',sans-serif;
+
+}
+
+
+
+body{
+
+
+margin:0;
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(
+135deg,
+#004aad,
+#001f4d
+);
+
+
+}
+
+
+
+.login-box{
+
+
+background:white;
+
+width:360px;
+
+padding:35px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+
+
+}
+
+
+
+
+.logo img{
+
+
+width:120px;
+
+margin-bottom:15px;
+
+
+}
+
+
+
+h1{
+
+
+font-size:22px;
+
+color:#004aad;
+
+margin-bottom:5px;
+
+
+}
+
+
+
+h3{
+
+
+font-size:16px;
+
+color:#555;
+
+margin-bottom:25px;
+
+
+}
+
+
+
+input{
+
+
+width:100%;
+
+padding:14px;
+
+border-radius:10px;
+
+border:1px solid #ccc;
+
+font-size:15px;
+
+outline:none;
+
+margin-bottom:20px;
+
+
+}
+
+
+
+input:focus{
+
+
+border-color:#004aad;
+
+
+}
+
+
+
+button{
+
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+border-radius:10px;
+
+background:#004aad;
+
+color:white;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+
+}
+
+
+
+button:hover{
+
+
+background:#003580;
+
+
+}
+
+
+
+.footer{
+
+
+margin-top:20px;
+
+font-size:12px;
+
+color:#777;
+
+
+}
+
+
+
+</style>
 
 
 </head>
 
 
-
 <body>
 
 
+<div class="login-box">
 
-<header>
 
 
 <div class="logo">
 
-<img src="images/logo.png" alt="A2Z Logo">
+<img src="a2z-logo.png" alt="A2Z Logo">
 
 </div>
 
 
 
-<div class="title">
 
-<h1>A2Z</h1>
-
-
-<p>
-Professional Diploma in Automobile Engineering
-</p>
+<h1>A2Z TECHNICAL INSTITUTE</h1>
 
 
-</div>
-
-
-</header>
+<h3>Student Result Portal</h3>
 
 
 
 
-
-<section class="hero">
-
-
-<h2>
-STUDENT RESULT PORTAL
-</h2>
-
-
-
-<p>
-
-Official Result Management System
-
-<br>
-
-A2Z Professional Diploma in Automobile Engineering
-
-</p>
-
-
-
-
-
-<div class="search-box">
-
-
-<input
+<input 
 
 type="text"
 
 id="admissionNo"
 
-placeholder="Enter Admission Number"
-
-autocomplete="off"
-
->
+placeholder="Enter Admission Number">
 
 
-<button
 
-id="searchBtn"
 
-onclick="searchResult()"
 
->
+<button onclick="login()">
 
-SEARCH RESULT
+LOGIN
 
 </button>
+
+
+
+
+<div class="footer">
+
+© A2Z Student Portal
+
+</div>
 
 
 
@@ -119,39 +260,51 @@ SEARCH RESULT
 
 
 
-<div id="message"></div>
+
+<script>
+
+
+function login(){
+
+
+let admission=document
+.getElementById("admissionNo")
+.value
+.trim();
 
 
 
-</section>
+if(admission===""){
+
+
+alert("Please Enter Admission Number");
+
+
+return;
+
+
+}
 
 
 
+localStorage.setItem(
+
+"admissionNo",
+
+admission
+
+);
 
 
 
-
-<footer>
-
-
-<p>
-
-© 2026 A2Z Professional Diploma in Automobile Engineering
-
-<br>
-
-All Rights Reserved
-
-</p>
+window.location.href="result.html";
 
 
-</footer>
+}
 
 
 
-
-
-<script src="js/script.js"></script>
+</script>
 
 
 
