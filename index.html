@@ -14,14 +14,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
 
-
 <style>
-
 
 *{
 
+margin:0;
+padding:0;
 box-sizing:border-box;
-
 font-family:'Poppins',sans-serif;
 
 }
@@ -31,8 +30,6 @@ font-family:'Poppins',sans-serif;
 body{
 
 
-margin:0;
-
 height:100vh;
 
 display:flex;
@@ -41,11 +38,7 @@ justify-content:center;
 
 align-items:center;
 
-background:linear-gradient(
-135deg,
-#004aad,
-#001f4d
-);
+background:#ffffff;
 
 
 }
@@ -55,17 +48,21 @@ background:linear-gradient(
 .login-box{
 
 
-background:white;
-
 width:360px;
+
+background:white;
 
 padding:35px;
 
-border-radius:20px;
+border-radius:15px;
+
+border-top:6px solid #d71920;
+
+box-shadow:
+
+0 5px 20px rgba(0,0,0,0.15);
 
 text-align:center;
-
-box-shadow:0 10px 30px rgba(0,0,0,0.25);
 
 
 }
@@ -90,9 +87,9 @@ h1{
 
 font-size:22px;
 
-color:#004aad;
+color:#d71920;
 
-margin-bottom:5px;
+font-weight:700;
 
 
 }
@@ -104,9 +101,9 @@ h3{
 
 font-size:16px;
 
-color:#555;
+color:#333;
 
-margin-bottom:25px;
+margin:10px 0 25px;
 
 
 }
@@ -118,11 +115,11 @@ input{
 
 width:100%;
 
-padding:14px;
-
-border-radius:10px;
+padding:13px;
 
 border:1px solid #ccc;
+
+border-radius:8px;
 
 font-size:15px;
 
@@ -138,7 +135,7 @@ margin-bottom:20px;
 input:focus{
 
 
-border-color:#004aad;
+border:2px solid #d71920;
 
 
 }
@@ -150,15 +147,15 @@ button{
 
 width:100%;
 
-padding:14px;
+padding:13px;
+
+background:#d71920;
+
+color:white;
 
 border:none;
 
-border-radius:10px;
-
-background:#004aad;
-
-color:white;
+border-radius:8px;
 
 font-size:16px;
 
@@ -174,7 +171,7 @@ cursor:pointer;
 button:hover{
 
 
-background:#003580;
+background:#a90000;
 
 
 }
@@ -192,7 +189,6 @@ color:#777;
 
 
 }
-
 
 
 </style>
@@ -225,14 +221,15 @@ color:#777;
 
 
 
-<input 
+<input
 
 type="text"
 
 id="admissionNo"
 
-placeholder="Enter Admission Number">
+placeholder="Enter Admission Number"
 
+>
 
 
 
@@ -246,15 +243,18 @@ LOGIN
 
 
 
+
 <div class="footer">
 
-© A2Z Student Portal
+© A2Z Student Result Portal
 
 </div>
 
 
 
+
 </div>
+
 
 
 
@@ -267,14 +267,14 @@ LOGIN
 function login(){
 
 
-let admission=document
+let admissionNo=document
 .getElementById("admissionNo")
 .value
 .trim();
 
 
 
-if(admission===""){
+if(admissionNo===""){
 
 
 alert("Please Enter Admission Number");
@@ -291,7 +291,7 @@ localStorage.setItem(
 
 "admissionNo",
 
-admission
+admissionNo
 
 );
 
@@ -303,12 +303,10 @@ window.location.href="result.html";
 }
 
 
-
 </script>
 
 
 
 </body>
-
 
 </html>
