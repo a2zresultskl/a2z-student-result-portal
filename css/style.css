@@ -1,6 +1,6 @@
 /* =====================================
 A2Z STUDENT RESULT PORTAL
-STYLE.CSS FINAL
+STANDARD RED & WHITE THEME
 ===================================== */
 
 
@@ -19,11 +19,7 @@ body{
 
 min-height:100vh;
 
-background:linear-gradient(
-135deg,
-#eaf2ff,
-#ffffff
-);
+background:#ffffff;
 
 padding:20px;
 
@@ -31,7 +27,7 @@ padding:20px;
 
 
 
-/* MAIN RESULT CONTAINER */
+/* MAIN CONTAINER */
 
 .container{
 
@@ -45,11 +41,13 @@ background:white;
 
 padding:30px;
 
-border-radius:20px;
+border-radius:15px;
+
+border-top:6px solid #d71920;
 
 box-shadow:
 
-0 10px 30px rgba(0,0,0,0.15);
+0 5px 20px rgba(0,0,0,0.12);
 
 }
 
@@ -61,14 +59,14 @@ box-shadow:
 
 text-align:center;
 
-margin-bottom:10px;
+margin-bottom:15px;
 
 }
 
 
 .logo img{
 
-width:120px;
+width:130px;
 
 height:auto;
 
@@ -76,13 +74,16 @@ height:auto;
 
 
 
-/* HEADINGS */
+
+
+/* HEADER */
+
 
 h1{
 
 text-align:center;
 
-color:#004aad;
+color:#d71920;
 
 font-size:28px;
 
@@ -91,31 +92,37 @@ font-weight:700;
 }
 
 
+
 h3{
 
 text-align:center;
 
-margin:8px 0;
+color:#333;
 
-color:#444;
+margin:8px 0 20px;
 
 }
 
 
 
-/* SELECT */
+
+
+/* SELECT BOX */
+
 
 select{
 
 padding:12px 20px;
 
-border-radius:10px;
+border:2px solid #d71920;
 
-border:1px solid #ccc;
+border-radius:8px;
 
 font-size:15px;
 
-outline:none;
+color:#333;
+
+background:white;
 
 }
 
@@ -125,13 +132,14 @@ outline:none;
 
 /* LOADING */
 
+
 #loading{
 
 display:none;
 
 text-align:center;
 
-color:#004aad;
+color:#d71920;
 
 font-weight:600;
 
@@ -142,29 +150,22 @@ margin:20px;
 
 
 
+
 /* STUDENT DETAILS */
-
-student-card{
-
-
-display:block;
-
-}
-
 
 
 .student-card{
 
 
-background:#f5f9ff;
+background:#fff5f5;
 
-border-left:5px solid #004aad;
+border-left:5px solid #d71920;
 
 padding:20px;
 
-border-radius:12px;
-
 margin-top:20px;
+
+border-radius:10px;
 
 }
 
@@ -172,9 +173,30 @@ margin-top:20px;
 
 .student-card p{
 
+
 margin:8px 0;
 
 font-size:15px;
+
+color:#333;
+
+}
+
+
+
+
+
+/* RESULT TITLE */
+
+
+#fullResult h3{
+
+
+color:#d71920;
+
+font-size:20px;
+
+margin-top:25px;
 
 }
 
@@ -191,7 +213,7 @@ width:100%;
 
 border-collapse:collapse;
 
-margin-top:20px;
+margin-top:15px;
 
 }
 
@@ -200,12 +222,11 @@ margin-top:20px;
 .result-table th{
 
 
-background:#004aad;
+background:#d71920;
 
 color:white;
 
 padding:12px;
-
 
 }
 
@@ -220,14 +241,13 @@ padding:12px;
 
 text-align:center;
 
-
 }
 
 
 
 .result-table tr:nth-child(even){
 
-background:#f7f7f7;
+background:#fff5f5;
 
 }
 
@@ -241,13 +261,15 @@ background:#f7f7f7;
 .summary-card{
 
 
-margin-top:20px;
+background:#fff;
+
+border:2px solid #d71920;
 
 padding:20px;
 
-background:#f8f9fa;
+margin-top:20px;
 
-border-radius:15px;
+border-radius:12px;
 
 text-align:center;
 
@@ -257,7 +279,7 @@ text-align:center;
 
 .summary-card h3{
 
-color:#004aad;
+color:#d71920;
 
 }
 
@@ -272,9 +294,9 @@ color:#004aad;
 
 color:green;
 
-font-size:20px;
+font-weight:700;
 
-font-weight:bold;
+font-size:20px;
 
 }
 
@@ -284,9 +306,9 @@ font-weight:bold;
 
 color:red;
 
-font-size:20px;
+font-weight:700;
 
-font-weight:bold;
+font-size:20px;
 
 }
 
@@ -300,17 +322,15 @@ font-weight:bold;
 button{
 
 
-margin-top:20px;
-
-background:#004aad;
+background:#d71920;
 
 color:white;
 
 border:none;
 
-padding:13px 25px;
+padding:13px 30px;
 
-border-radius:10px;
+border-radius:8px;
 
 font-size:16px;
 
@@ -318,6 +338,7 @@ font-weight:600;
 
 cursor:pointer;
 
+margin-top:20px;
 
 }
 
@@ -325,7 +346,60 @@ cursor:pointer;
 
 button:hover{
 
-background:#003580;
+
+background:#a90000;
+
+
+}
+
+
+
+
+
+/* MESSAGE BOX */
+
+
+.message-box{
+
+
+background:#fff3f3;
+
+border:1px solid #d71920;
+
+color:#d71920;
+
+padding:20px;
+
+text-align:center;
+
+border-radius:10px;
+
+margin-top:20px;
+
+font-weight:600;
+
+}
+
+
+
+
+/* RESTRICTED */
+
+
+.restricted-box{
+
+
+background:#fff0f0;
+
+border:2px solid red;
+
+color:red;
+
+padding:25px;
+
+text-align:center;
+
+border-radius:12px;
 
 }
 
@@ -358,9 +432,9 @@ font-size:22px;
 
 
 
-.result-table{
+.logo img{
 
-font-size:13px;
+width:100px;
 
 }
 
@@ -370,6 +444,8 @@ font-size:13px;
 .result-table td{
 
 padding:8px;
+
+font-size:13px;
 
 }
 
