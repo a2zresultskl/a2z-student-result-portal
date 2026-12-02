@@ -1,48 +1,60 @@
 // ==============================================
 // A2Z STUDENT RESULT PORTAL
-// RESULT.JS - PART 1
-// STATUS RESTRICTION UPDATE
+// RESULT.JS V2.0
+// PART 1
+// STATUS + SEMESTER RESULT LOADING
 // ==============================================
 
 
-// DETAILED RESULT SHEET
-
-const detailedSheetURL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vR5iZpIE8sXGXmA_CZMGLuzkkRPRVmvuZ4PVGzbc8Nqu2G4tFc3BkmuBIXw0WSt8KBdfKYkNO1_p0nm/pub?output=csv";
-
+// ===============================
+// GOOGLE SHEET CSV LINKS
+// ===============================
 
 
-// PASS / FAIL SHEET
+// PASS / FAIL + STATUS SHEET
 
-const passFailSheetURL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vRvlrpdF5_nI0geq4NVaSRIExN63Ic_y1PBU7iHrDXXzELi6_S8YhrUK9u_PpKi_4MP28UMV8gcv8Bv/pub?output=csv";
+const statusSheetURL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vT763S5Y_gyrmZq8QjX94W9gUgwcGqEXCa2nr18mLdqWfALq9luGeE8sQwSSw0E0j3dB_2JSxJPDa5Q/pub?output=csv";
 
 
 
+// SEM 1 RESULT SHEET
+
+const sem1SheetURL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vTo6Y5uupGDZ9jWYody4pmgMku_cHasO7sDyIh2PDnLLBpUmlm7-UxGbxO2pI0PHyIux_m8PvtCZJQE/pub?output=csv";
 
 
-let admissionNo = localStorage.getItem("admissionNo") || "";
 
-let allResults = [];
+// SEM 2 RESULT SHEET
 
-let simpleResults = [];
-
-let currentSemester = "SEM 1";
-
-let isRestricted = false;
+const sem2SheetURL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vT8PbCN18-Hw-ja1f7RDbvU9SQQ9c7cdAHzEIMBErrMGOHaAF6pSaO6OnGyUUHeNrfuX0scoKr9_et6/pub?output=csv";
 
 
 
 
+// ===============================
+// VARIABLES
+// ===============================
+
+let admissionNo =
+localStorage.getItem("admissionNo") || "";
+
+
+let studentData = [];
+
+let selectedSemester = "SEM 1";
+
+let finalResult = "";
 
 
 
-// ==============================================
+
+// ===============================
 // START
-// ==============================================
+// ===============================
 
-
-if(admissionNo.trim()==""){
+if(admissionNo===""){
 
 
 document.getElementById("studentDetails").innerHTML =
@@ -54,7 +66,7 @@ document.getElementById("studentDetails").innerHTML =
 else{
 
 
-loadPassFailResult();
+checkStatus();
 
 
 }
@@ -63,20 +75,14 @@ loadPassFailResult();
 
 
 
+// ===============================
+// CHECK STATUS FIRST
+// ===============================
+
+function checkStatus(){
 
 
-
-
-// ==============================================
-// LOAD PASS FAIL SHEET FIRST
-// CHECK STATUS
-// ==============================================
-
-
-function loadPassFailResult(){
-
-
-fetch(passFailSheetURL)
+fetch(statusSheetURL)
 
 
 .then(response=>response.text())
@@ -88,78 +94,47 @@ fetch(passFailSheetURL)
 let rows=parseCSV(data);
 
 
-simpleResults=[];
+
+let found=false;
 
 
 
-rows.forEach((col,index)=>{
+rows.forEach((row,index)=>{
 
 
-if(index==0) return;
-
-
-
-if(col[1] && col[1].trim()==admissionNo.trim()){
+if(index===0) return;
 
 
 
-simpleResults.push({
-
-
-slno:col[0],
-
-admission:col[1],
-
-name:col[2],
-
-course:col[3],
-
-examDate:col[4],
-
-subject:col[5],
-
-result:col[6],
-
-
-// NEW STATUS COLUMN
-
-status:col[7] || "ACTIVE"
-
-
-});
-
-
-}
+if(row[1] && row[1].trim().toUpperCase()
+===
+admissionNo.toUpperCase()){
 
 
 
-});
+found=true;
 
-
-
-
-
-// STATUS CHECK
-
-
-if(simpleResults.length>0){
 
 
 let status =
-simpleResults[0].status
-.toUpperCase()
-.trim();
-
-console.log("STATUS CHECK:", status);
+(row[7] || "ACTIVE")
+.trim()
+.toUpperCase();
 
 
-if(status=="RESTRICTED"){
+
+if(status==="RESTRICTED"){
 
 
 showRestricted();
 
 
-return;
+}
+
+else{
+
+
+loadSemesterResult("SEM 1");
 
 
 }
@@ -170,10 +145,17 @@ return;
 
 
 
+});
 
-// If Active Continue Loading Result
 
-loadDetailedResult();
+
+if(!found){
+
+
+showMessage("No Result Found");
+
+
+}
 
 
 
@@ -186,7 +168,7 @@ loadDetailedResult();
 console.log(error);
 
 
-loadDetailedResult();
+showMessage("Unable to load result");
 
 
 });
@@ -199,54 +181,286 @@ loadDetailedResult();
 
 
 
+// ===============================
+// LOAD SEMESTER RESULT
+// ===============================
+
+
+function loadSemesterResult(semester){
+
+
+selectedSemester = semester;
 
 
 
-// ==============================================
-// RESTRICTED DISPLAY
-// ==============================================
+let sheetURL;
 
+
+
+if(semester==="SEM 1"){
+
+
+sheetURL = sem1SheetURL;
+
+
+}
+
+
+else if(semester==="SEM 2"){
+
+
+sheetURL = sem2SheetURL;
+
+
+}
+
+
+
+
+
+fetch(sheetURL)
+
+
+.then(response=>response.text())
+
+
+.then(data=>{
+
+
+let rows=parseCSV(data);
+
+
+
+studentData=[];
+
+
+
+let headers=rows[0];
+
+
+
+
+
+rows.forEach((row,index)=>{
+
+
+if(index===0) return;
+
+
+
+if(row[1] &&
+row[1].trim().toUpperCase()
+===
+admissionNo.toUpperCase()){
+
+
+
+studentData.push({
+
+headers:headers,
+
+data:row
+
+
+});
+
+
+
+}
+
+
+
+});
+
+
+
+
+
+if(studentData.length>0){
+
+
+displayStudent();
+
+
+calculateResult();
+
+
+
+}
+
+else{
+
+
+showMessage("Semester Result Not Found");
+
+
+}
+
+
+
+})
+
+
+.catch(error=>{
+
+
+console.log(error);
+
+
+});
+
+
+}
+
+
+
+
+
+
+// ===============================
+// SEMESTER CHANGE
+// ===============================
+
+
+function filterSemester(){
+
+
+let semester =
+document.getElementById("semesterSelect").value;
+
+
+
+loadSemesterResult(semester);
+
+
+}
+
+
+
+
+
+
+// ===============================
+// CSV PARSER
+// ===============================
+
+
+function parseCSV(text){
+
+
+let lines=text.split(/\r?\n/);
+
+
+let result=[];
+
+
+
+lines.forEach(line=>{
+
+
+if(line.trim()!==""){
+
+
+result.push(line.split(","));
+
+
+}
+
+
+});
+
+
+return result;
+
+
+}
+
+
+
+
+
+
+// ===============================
+// RESTRICTED MESSAGE
+// ===============================
 
 function showRestricted(){
 
 
-document.getElementById("fullResult").style.display="none";
-
-
-document.getElementById("summary").style.display="none";
-
-
-document.getElementById("semesterBox").style.display="none";
-
-
-document.getElementById("simpleResult").style.display="none";
-
-
-document.getElementById("pdfButton").style.display="none";
-
-
-
-document.getElementById("restrictionMessage").innerHTML = `
-
+document.getElementById("resultArea").innerHTML=`
 
 <div class="restricted-box">
 
-
 <h2>🔒 RESULT RESTRICTED</h2>
 
-
 <p>
-
 Your result has been restricted by administration.
-
 </p>
-
 
 <p>
-
-Please contact the office for further assistance.
-
+Please contact office.
 </p>
+
+
+</div>
+
+`;
+
+
+
+}
+
+
+
+
+
+
+// ===============================
+// COMMON MESSAGE
+// ===============================
+
+function showMessage(msg){
+
+
+document.getElementById("studentDetails").innerHTML=
+msg;
+
+
+}
+// ==============================================
+// RESULT.JS V2.0
+// PART 2
+// RESULT CALCULATION + DISPLAY
+// ==============================================
+
+
+
+// ===============================
+// DISPLAY STUDENT DETAILS
+// ===============================
+
+function displayStudent(){
+
+
+let student = studentData[0].data;
+
+
+
+document.getElementById("studentDetails").innerHTML = `
+
+
+<div class="student-card">
+
+
+<p><b>Name :</b> ${student[2]}</p>
+
+<p><b>Admission No :</b> ${student[1]}</p>
+
+<p><b>Course :</b> ${student[3]}</p>
+
+<p><b>Batch :</b> ${student[4]}</p>
+
+<p><b>Semester :</b> ${student[5]}</p>
 
 
 </div>
@@ -264,296 +478,124 @@ Please contact the office for further assistance.
 
 
 
+// ===============================
+// CALCULATE RESULT
+// ===============================
 
 
-// ==============================================
-// LOAD DETAILED RESULT SHEET
-// ==============================================
+function calculateResult(){
 
 
-function loadDetailedResult(){
+let student = studentData[0].data;
 
+let headers = studentData[0].headers;
 
-fetch(detailedSheetURL)
 
 
-.then(response=>response.text())
+let totalMark = 0;
 
+let maxMark = 0;
 
-.then(data=>{
+let subjectCount = 0;
 
 
-let rows=parseCSV(data);
+let subjectHTML = "";
 
 
 
-allResults=[];
 
 
+// Subjects start from column 7
 
-rows.forEach((col,index)=>{
+for(let i=6; i<headers.length; i++){
 
 
-if(index==0) return;
 
+let subject = headers[i];
 
 
-if(col[1] && col[1].trim()==admissionNo.trim()){
+let mark = Number(student[i]) || 0;
 
 
 
-allResults.push({
+if(subject.trim()!==""){
 
 
-slno:col[0],
 
-admission:col[1],
+subjectCount++;
 
-name:col[2],
 
-course:col[3],
 
-batch:col[4],
+totalMark += mark;
 
-semester:col[5],
 
-subject:col[6],
+maxMark += 100;
 
-maxMark:Number(col[7]) || 0,
 
-mark:Number(col[8]) || 0
-
-
-});
-
-
-}
-
-
-
-});
-
-
-
-
-
-if(allResults.length>0){
-
-
-showStudentDetails();
-
-
-filterSemester();
-
-
-}
-
-
-else{
-
-
-showPassFailResult();
-
-
-}
-
-
-
-})
-
-
-.catch(error=>{
-
-
-console.log(error);
-
-
-showPassFailResult();
-
-
-});
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==============================================
-// CSV PARSER
-// ==============================================
-
-
-function parseCSV(text){
-
-
-let rows=[];
-
-
-let lines=text.split(/\r?\n/);
-
-
-
-lines.forEach(line=>{
-
-
-if(line.trim()!=""){
-
-
-rows.push(line.split(","));
-
-
-}
-
-
-});
-
-
-
-return rows;
-
-
-}
-// ==============================================
-// RESULT.JS - PART 2
-// STUDENT DISPLAY + SEMESTER + RESULT
-// ==============================================
-
-
-// ==============================================
-// STUDENT DETAILS
-// ==============================================
-
-
-function showStudentDetails(){
-
-
-let student = allResults[0];
-
-
-document.getElementById("studentDetails").innerHTML = `
-
-
-<p><b>Name:</b> ${student.name}</p>
-
-<p><b>Admission No:</b> ${student.admission}</p>
-
-<p><b>Course:</b> ${student.course}</p>
-
-<p><b>Batch:</b> ${student.batch}</p>
-
-
-`;
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==============================================
-// PASS FAIL RESULT DISPLAY
-// ==============================================
-
-
-function showPassFailResult(){
-
-
-
-if(simpleResults.length==0){
-
-
-document.getElementById("studentDetails").innerHTML =
-"No Result Found";
-
-
-return;
-
-
-}
-
-
-
-
-document.getElementById("semesterBox").style.display="none";
-
-
-document.getElementById("fullResult").style.display="none";
-
-
-
-let student=simpleResults[0];
-
-
-
-document.getElementById("studentDetails").innerHTML = `
-
-
-<p><b>Name:</b> ${student.name}</p>
-
-<p><b>Admission No:</b> ${student.admission}</p>
-
-<p><b>Course:</b> ${student.course}</p>
-
-<p><b>Exam Date:</b> ${student.examDate}</p>
-
-
-`;
-
-
-
-
-
-let subjectHTML="";
-
-
-let finalStatus="PASS";
-
-
-
-
-
-simpleResults.forEach(item=>{
 
 
 subjectHTML += `
 
 
-<p>
+<tr>
 
-<b>${item.subject}</b> :
 
-${item.result}
+<td>
+${subject}
+</td>
 
-</p>
+
+<td>
+${mark}
+</td>
+
+
+<td>
+${getGrade(mark)}
+</td>
+
+
+</tr>
 
 
 `;
 
 
 
-if(item.result.toUpperCase()=="FAIL"){
+}
 
-
-finalStatus="FAIL";
 
 
 }
 
 
 
-});
+
+
+
+let percentage =
+((totalMark / maxMark) * 100).toFixed(2);
+
+
+
+
+
+
+if(Number(percentage)>=50){
+
+
+finalResult="PASS";
+
+
+}
+
+else{
+
+
+finalResult="FAIL";
+
+
+}
 
 
 
@@ -561,140 +603,97 @@ finalStatus="FAIL";
 
 
 
-document.getElementById("simpleResult").style.display="block";
+document.getElementById("fullResult").innerHTML = `
 
 
-document.getElementById("summary").innerHTML="";
+<h3>${selectedSemester} Subject Result</h3>
 
 
+<table class="result-table">
 
-document.getElementById("passFailStatus").innerHTML = `
+
+<tr>
+
+<th>
+Subject
+</th>
+
+
+<th>
+Mark
+</th>
+
+
+<th>
+Grade
+</th>
+
+
+</tr>
 
 
 ${subjectHTML}
 
 
-<hr>
-
-
-FINAL RESULT : ${finalStatus}
+</table>
 
 
 `;
 
 
 
-}
 
 
 
 
 
 
+document.getElementById("summary").innerHTML = `
 
 
+<div class="summary-card">
 
-// ==============================================
-// SEMESTER FILTER
-// ==============================================
 
+<h3>RESULT SUMMARY</h3>
 
-function filterSemester(){
 
+<p>
 
-let select=document.getElementById("semesterSelect");
+<b>Total Mark :</b>
 
+${totalMark} / ${maxMark}
 
-if(!select) return;
+</p>
 
 
 
-currentSemester=select.value;
+<p>
 
+<b>Percentage :</b>
 
+${percentage}%
 
-let semesterData = allResults.filter(item=>{
+</p>
 
 
-return normalizeSemester(item.semester)
 
-===
 
-normalizeSemester(currentSemester);
+<p>
 
+<b>Final Result :</b>
 
+<span class="${finalResult.toLowerCase()}">
 
-});
+${finalResult}
 
+</span>
 
 
+</p>
 
-displayResult(semesterData);
 
 
-
-}
-
-
-
-
-
-
-
-
-
-// ==============================================
-// SEMESTER FORMAT
-// ==============================================
-
-
-function normalizeSemester(value){
-
-
-return String(value || "")
-
-.toUpperCase()
-
-.replace(/[^A-Z0-9]/g,"");
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==============================================
-// DISPLAY RESULT TABLE
-// ==============================================
-
-
-function displayResult(data){
-
-
-
-let table=document.getElementById("resultTable");
-
-
-
-table.innerHTML=`
-
-
-<tr>
-
-<th>Subject</th>
-
-<th>Maximum Mark</th>
-
-<th>Obtained Mark</th>
-
-<th>Grade</th>
-
-</tr>
+</div>
 
 
 `;
@@ -703,66 +702,6 @@ table.innerHTML=`
 
 
 
-let total=0;
-
-
-let maxTotal=0;
-
-
-
-
-
-data.forEach(item=>{
-
-
-total += item.mark;
-
-
-maxTotal += item.maxMark;
-
-
-
-table.innerHTML += `
-
-
-<tr>
-
-
-<td>${item.subject}</td>
-
-
-<td>${item.maxMark}</td>
-
-
-<td>${item.mark}</td>
-
-
-<td>${calculateGrade(item.mark)}</td>
-
-
-</tr>
-
-
-`;
-
-
-
-});
-
-
-
-
-
-
-
-let percentage="0.00";
-
-
-
-if(maxTotal>0){
-
-
-percentage=((total/maxTotal)*100).toFixed(2);
 
 
 }
@@ -773,63 +712,13 @@ percentage=((total/maxTotal)*100).toFixed(2);
 
 
 
-let status = Number(percentage)>=50
-
-?
-
-"PASSED"
-
-:
-
-"FAILED";
-
-
-
-
-
-
-
-
-document.getElementById("summary").innerHTML=`
-
-
-
-<h3>${currentSemester} Result</h3>
-
-
-<p><b>Overall Mark:</b> ${total}/${maxTotal}</p>
-
-
-<p><b>Percentage:</b> ${percentage}%</p>
-
-
-<p><b>Grade:</b> ${calculateGrade(percentage)}</p>
-
-
-<p><b>Status:</b> ${status}</p>
-
-
-
-`;
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==============================================
+// ===============================
 // GRADE CALCULATION
-// ==============================================
+// ===============================
 
 
-function calculateGrade(mark){
+function getGrade(mark){
+
 
 
 mark=Number(mark);
@@ -875,65 +764,28 @@ return "F";
 
 }
 // ==============================================
-// RESULT.JS - PART 3
+// RESULT.JS V2.0
+// PART 3
 // PDF DOWNLOAD SYSTEM
 // ==============================================
 
-
-
-// ==============================================
-// MAIN PDF FUNCTION
-// ==============================================
 
 
 function downloadPDF(){
 
 
 
-if(allResults.length > 0){
-
-
-downloadDetailedPDF();
-
-
-}
-
-
-else if(simpleResults.length > 0){
-
-
-downloadPassFailPDF();
-
-
-}
-
-
-else{
+if(studentData.length===0){
 
 
 alert("No Result Available");
 
 
+return;
+
+
 }
 
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==============================================
-// DETAILED RESULT PDF
-// ==============================================
-
-
-function downloadDetailedPDF(){
 
 
 
@@ -950,21 +802,28 @@ return;
 
 
 
+
 const {jsPDF}=window.jspdf;
 
 
-let doc=new jsPDF();
 
-
-
-let student=allResults[0];
+let doc = new jsPDF();
 
 
 
 
+let student = studentData[0].data;
+
+
+let headers = studentData[0].headers;
+
+
+
+
+
+// TITLE
 
 doc.setFontSize(16);
-
 
 
 doc.text(
@@ -981,10 +840,7 @@ doc.text(
 
 
 
-
-
 doc.setFontSize(12);
-
 
 
 doc.text(
@@ -1002,11 +858,9 @@ doc.text(
 
 
 
-
-
 doc.text(
 
-currentSemester+" RESULT",
+selectedSemester+" RESULT",
 
 105,
 
@@ -1021,6 +875,8 @@ currentSemester+" RESULT",
 
 
 
+// STUDENT DETAILS
+
 
 doc.setFontSize(11);
 
@@ -1028,11 +884,11 @@ doc.setFontSize(11);
 
 doc.text(
 
-"Name : "+student.name,
+"Name : "+student[2],
 
 14,
 
-45
+50
 
 );
 
@@ -1040,11 +896,11 @@ doc.text(
 
 doc.text(
 
-"Admission No : "+student.admission,
+"Admission No : "+student[1],
 
 14,
 
-53
+58
 
 );
 
@@ -1052,11 +908,11 @@ doc.text(
 
 doc.text(
 
-"Course : "+student.course,
+"Course : "+student[3],
 
 14,
 
-61
+66
 
 );
 
@@ -1064,11 +920,11 @@ doc.text(
 
 doc.text(
 
-"Batch : "+student.batch,
+"Batch : "+student[4],
 
 14,
 
-69
+74
 
 );
 
@@ -1078,66 +934,57 @@ doc.text(
 
 
 
-let semesterData = allResults.filter(item=>{
 
-
-return normalizeSemester(item.semester)
-
-===
-
-normalizeSemester(currentSemester);
-
-
-
-});
-
-
-
-
-
+// TABLE DATA
 
 
 let tableData=[];
 
 
-let total=0;
+let totalMark=0;
 
 
-let maxTotal=0;
+let maxMark=0;
 
 
 
 
-
-semesterData.forEach(item=>{
-
-
-total += item.mark;
+for(let i=6;i<headers.length;i++){
 
 
-maxTotal += item.maxMark;
+let subject=headers[i];
+
+
+let mark=Number(student[i]) || 0;
+
+
+
+if(subject.trim()!==""){
+
+
+totalMark += mark;
+
+
+maxMark +=100;
 
 
 
 tableData.push([
 
+subject,
 
-item.subject,
+mark,
 
-item.maxMark,
-
-item.mark,
-
-calculateGrade(item.mark)
-
-
+getGrade(mark)
 
 ]);
 
 
+}
 
-});
 
+
+}
 
 
 
@@ -1149,15 +996,14 @@ calculateGrade(item.mark)
 doc.autoTable({
 
 
-startY:80,
+startY:85,
 
 
 head:[
 
 [
 "Subject",
-"Maximum",
-"Obtained",
+"Mark",
 "Grade"
 ]
 
@@ -1170,6 +1016,7 @@ body:tableData,
 theme:"grid"
 
 
+
 });
 
 
@@ -1179,25 +1026,24 @@ theme:"grid"
 
 
 
-
-let percentage = "0.00";
-
-
-
-if(maxTotal>0){
+let percentage =
+((totalMark/maxMark)*100).toFixed(2);
 
 
-percentage=((total/maxTotal)*100).toFixed(2);
 
-
-}
-
+let result =
+Number(percentage)>=50
+?
+"PASS"
+:
+"FAIL";
 
 
 
 
 
-let y=doc.lastAutoTable.finalY+20;
+
+let y = doc.lastAutoTable.finalY + 20;
 
 
 
@@ -1205,13 +1051,14 @@ let y=doc.lastAutoTable.finalY+20;
 
 doc.text(
 
-"Overall Mark : "+total+" / "+maxTotal,
+"Total Mark : "+totalMark+" / "+maxMark,
 
 14,
 
 y
 
 );
+
 
 
 
@@ -1227,9 +1074,11 @@ y+10
 
 
 
+
+
 doc.text(
 
-"Grade : "+calculateGrade(percentage),
+"Final Result : "+result,
 
 14,
 
@@ -1239,271 +1088,13 @@ y+20
 
 
 
-doc.text(
-
-"Status : "+
-
-(Number(percentage)>=50?"PASSED":"FAILED"),
-
-14,
-
-y+30
-
-);
-
-
-
 
 
 
 
 doc.save(
 
-student.name+"_Result.pdf"
-
-);
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ==============================================
-// PASS FAIL PDF
-// ==============================================
-
-
-function downloadPassFailPDF(){
-
-
-
-if(!window.jspdf){
-
-
-alert("PDF Library Missing");
-
-
-return;
-
-
-}
-
-
-
-const {jsPDF}=window.jspdf;
-
-
-let doc=new jsPDF();
-
-
-
-let student=simpleResults[0];
-
-
-
-
-
-
-
-doc.setFontSize(16);
-
-
-
-doc.text(
-
-"A2Z TECHNICAL INSTITUTE",
-
-105,
-
-15,
-
-{align:"center"}
-
-);
-
-
-
-
-
-
-doc.setFontSize(12);
-
-
-
-doc.text(
-
-"PASS / FAIL RESULT",
-
-105,
-
-25,
-
-{align:"center"}
-
-);
-
-
-
-
-
-
-doc.setFontSize(11);
-
-
-
-doc.text(
-
-"Name : "+student.name,
-
-14,
-
-45
-
-);
-
-
-
-doc.text(
-
-"Admission No : "+student.admission,
-
-14,
-
-53
-
-);
-
-
-
-doc.text(
-
-"Course : "+student.course,
-
-14,
-
-61
-
-);
-
-
-
-doc.text(
-
-"Exam Date : "+student.examDate,
-
-14,
-
-69
-
-);
-
-
-
-
-
-
-
-
-let tableData=[];
-
-
-let finalStatus="PASS";
-
-
-
-
-
-simpleResults.forEach(item=>{
-
-
-tableData.push([
-
-item.subject,
-
-item.result
-
-]);
-
-
-
-if(item.result.toUpperCase()=="FAIL"){
-
-
-finalStatus="FAIL";
-
-
-}
-
-
-
-});
-
-
-
-
-
-
-
-doc.autoTable({
-
-
-startY:80,
-
-
-head:[
-
-[
-"Subject",
-"Result"
-]
-
-],
-
-
-body:tableData,
-
-
-theme:"grid"
-
-
-});
-
-
-
-
-
-
-
-let y=doc.lastAutoTable.finalY+20;
-
-
-
-
-
-doc.text(
-
-"FINAL RESULT : "+finalStatus,
-
-14,
-
-y
-
-);
-
-
-
-
-
-doc.save(
-
-student.name+"_PassFail_Result.pdf"
+student[2]+"_"+selectedSemester+"_Result.pdf"
 
 );
 
