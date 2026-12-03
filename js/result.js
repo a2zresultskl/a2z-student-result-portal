@@ -880,7 +880,6 @@ finalY,
 );
 
 
-
 pdf.text(
 "Total Mark : "+
 document.getElementById("totalMark").innerText,
