@@ -722,15 +722,12 @@ pdf.text(
 
 
 
-pdf.roundRect(
+pdf.rect(
 15,
 58,
 180,
-35,
-3,
-3
+35
 );
-
 
 
 pdf.setFontSize(10);
@@ -875,13 +872,11 @@ pdf.lastAutoTable.finalY + 15;
 
 
 
-pdf.roundRect(
+pdf.rect(
 15,
 finalY,
 180,
-35,
-3,
-3
+35
 );
 
 
