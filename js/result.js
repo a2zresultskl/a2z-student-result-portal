@@ -380,6 +380,7 @@ table.innerHTML="";
 
 fetch(sem1URL)
 
+
 .then(res=>res.text())
 
 
@@ -397,23 +398,38 @@ let found = false;
 
 
 
+
 rows.forEach(row=>{
 
 
-let col = 
-    row.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
+if(!row.trim()) return;
+
+
+
+// CSV SAFE SPLIT
+
+let col =
+row.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
+
+
+
+if(!col || col.length < 7) return;
 
 
 
 let adm =
-col[2]
+(col[2] || "")
 .replace(/"/g,"")
 .trim()
 .toUpperCase();
 
 
 
-if(adm === student.admissionNo.toUpperCase()){
+
+if(
+adm === student.admissionNo
+.toUpperCase()
+){
 
 
 
@@ -422,18 +438,23 @@ found = true;
 
 
 let subject =
-col[5]
+(col[5] || "")
 .replace(/"/g,"")
 .trim();
 
 
 
 let result =
-col[6]
+(col[6] || "")
 .replace(/"/g,"")
 .trim()
 .toUpperCase();
 
+
+
+
+
+if(subject){
 
 
 
@@ -462,6 +483,10 @@ ${result}
 
 
 
+}
+
+
+
 
 if(result === "FAIL"){
 
@@ -480,7 +505,8 @@ overall="FAIL";
 
 
 
-// IF NO RESULT FOUND
+
+// NO RESULT
 
 if(!found){
 
@@ -491,13 +517,14 @@ table.innerHTML = `
 
 <td colspan="3">
 
-No Result Found
+NO RESULT FOUND
 
 </td>
 
 </tr>
 
 `;
+
 
 overall="FAIL";
 
@@ -510,21 +537,30 @@ overall="FAIL";
 
 
 
-// HIDE TOTAL AND PERCENTAGE
+// HIDE TOTAL & PERCENTAGE
 
-document.querySelectorAll(".summary-box")[0]
+
+document
+.querySelectorAll(".summary-box")[0]
 .style.display="none";
 
 
-document.querySelectorAll(".summary-box")[1]
+
+document
+.querySelectorAll(".summary-box")[1]
 .style.display="none";
+
+
+
 
 
 
 
 // SHOW OVERALL GRADE
 
-document.getElementById("finalGrade")
+
+document
+.getElementById("finalGrade")
 .innerText =
 overall;
 
@@ -532,7 +568,9 @@ overall;
 
 
 
+
 // FINAL RESULT
+
 
 showFinalResult(
 
@@ -544,14 +582,23 @@ overall.toLowerCase()
 
 
 
+
+
+})
+
+.catch(error=>{
+
+
+console.log(
+"Other Course Error:",
+error
+);
+
+
 });
 
 
-
 }
-
-
-
 
 // CALCULATE RESULT
 
