@@ -1,12 +1,10 @@
 // ======================================
 // A2Z STUDENT RESULT PORTAL V2
-// LOGIN SYSTEM
+// LOGIN SYSTEM (UPDATED)
 // ======================================
 
 
-
-// GOOGLE SHEET CSV LINK
-// Replace this with your published Google Sheet CSV link
+// STUDENT DETAILS SHEET CSV LINK
 
 const studentSheetURL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vT763S5Y_gyrmZq8QjX94W9gUgwcGqEXCa2nr18mLdqWfALq9luGeE8sQwSSw0E0j3dB_2JSxJPDa5Q/pub?output=csv";
@@ -17,7 +15,6 @@ const studentSheetURL =
 // LOGIN FUNCTION
 
 function loginStudent(){
-
 
 
     let admissionNo = 
@@ -37,12 +34,12 @@ function loginStudent(){
 
 
         message.innerHTML =
+
         `
         <div class="alert alert-error">
-        Please enter Admission Number
+        Enter Admission Number
         </div>
         `;
-
 
         return;
 
@@ -51,8 +48,8 @@ function loginStudent(){
 
 
 
-
     message.innerHTML =
+
     `
     <div class="loader"></div>
     `;
@@ -72,8 +69,8 @@ function loginStudent(){
 
 
 
-        let rows = data
-        .split("\n")
+        let rows =
+        data.split("\n")
         .slice(1);
 
 
@@ -82,23 +79,25 @@ function loginStudent(){
 
 
 
+        rows.forEach(row => {
 
-        rows.forEach(row=>{
 
 
             let columns =
-            row.split(",");
+            row.split(",")
+            .map(item => item.trim());
 
 
 
-            let adm =
+            let sheetAdmission =
             columns[2]
-            ?.trim()
-            .toUpperCase();
+            ?.toUpperCase();
 
 
 
-            if(adm === admissionNo){
+
+            if(sheetAdmission === admissionNo){
+
 
 
                 student = {
@@ -116,11 +115,11 @@ function loginStudent(){
                     columns[3],
 
 
-                    examDate:
+                    batch:
                     columns[4],
 
 
-                    subject:
+                    semester:
                     columns[5],
 
 
@@ -136,6 +135,7 @@ function loginStudent(){
                 };
 
 
+
             }
 
 
@@ -147,7 +147,11 @@ function loginStudent(){
 
 
 
+        // STUDENT NOT FOUND
+
+
         if(student === null){
+
 
 
             message.innerHTML =
@@ -155,7 +159,7 @@ function loginStudent(){
             `
             <div class="alert alert-error">
 
-            Student not found
+            Student Not Found
 
             </div>
             `;
@@ -163,9 +167,8 @@ function loginStudent(){
 
             return;
 
+
         }
-
-
 
 
 
@@ -174,12 +177,14 @@ function loginStudent(){
         // STATUS CHECK
 
 
+
         if(
         student.status
-        .trim()
         .toUpperCase()
-        !== "ACTIVE"
+        !==
+        "ACTIVE"
         ){
+
 
 
             message.innerHTML =
@@ -193,6 +198,7 @@ function loginStudent(){
             `;
 
 
+
             return;
 
 
@@ -203,7 +209,8 @@ function loginStudent(){
 
 
 
-        // SAVE STUDENT DATA
+
+        // SAVE DATA
 
 
         localStorage.setItem(
@@ -219,7 +226,7 @@ function loginStudent(){
 
 
 
-        // GO RESULT PAGE
+        // REDIRECT
 
 
         window.location.href =
@@ -228,11 +235,15 @@ function loginStudent(){
 
 
 
+
     })
 
 
 
-    .catch(error=>{
+
+
+    .catch(error => {
+
 
 
         console.log(error);
@@ -244,7 +255,7 @@ function loginStudent(){
         `
         <div class="alert alert-error">
 
-        Server Error. Try Again.
+        Unable to connect Google Sheet
 
         </div>
         `;
@@ -252,6 +263,7 @@ function loginStudent(){
 
 
     });
+
 
 
 
