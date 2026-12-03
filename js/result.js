@@ -559,86 +559,249 @@ box.className =
 
 
 
-// ===============================
-// PDF
-// ===============================
-
+// ==========================================
+// PROFESSIONAL PDF DOWNLOAD
+// ==========================================
 
 function downloadPDF(){
 
 
-
-const {jsPDF}=window.jspdf;
-
-
-let pdf=new jsPDF();
+const { jsPDF } = window.jspdf;
 
 
+let pdf = new jsPDF("p","mm","a4");
+
+
+
+let y = 20;
+
+
+// HEADER
 
 pdf.setFontSize(18);
-
 
 pdf.text(
 "A2Z TECHNICAL INSTITUTE",
 105,
-25,
+y,
 {
 align:"center"
 }
 );
 
 
+y += 8;
 
-pdf.setFontSize(12);
 
+pdf.setFontSize(13);
 
 pdf.text(
 "STUDENT RESULT CARD",
 105,
-40,
+y,
 {
 align:"center"
 }
 );
 
 
+y += 15;
+
+
+
+// STUDENT DETAILS
+
+
+pdf.setFontSize(11);
+
 
 pdf.text(
-"Name : "+student.name,
+"Student Name : "+student.name,
 20,
-65
+y
 );
 
+
+y += 8;
 
 
 pdf.text(
 "Admission No : "+student.admissionNo,
 20,
-75
+y
 );
 
+
+y += 8;
 
 
 pdf.text(
 "Course : "+student.course,
 20,
-85
+y
+);
+
+
+y += 8;
+
+
+pdf.text(
+"Batch / Exam Date : "+student.examDate,
+20,
+y
+);
+
+
+
+y += 15;
+
+
+
+// TABLE HEADER
+
+
+pdf.setFontSize(11);
+
+
+pdf.text(
+"Subject",
+20,
+y
+);
+
+
+pdf.text(
+"Mark",
+120,
+y
+);
+
+
+pdf.text(
+"Grade",
+160,
+y
+);
+
+
+
+y += 8;
+
+
+
+// GET TABLE DATA
+
+
+let rows =
+document.querySelectorAll(
+"#resultTableBody tr"
+);
+
+
+
+rows.forEach(row=>{
+
+
+let data =
+row.querySelectorAll("td");
+
+
+
+if(data.length>0){
+
+
+pdf.text(
+data[0].innerText.substring(0,35),
+20,
+y
 );
 
 
 
 pdf.text(
-document.getElementById(
-"finalResult"
-).innerText,
+data[1].innerText,
+120,
+y
+);
+
+
+
+pdf.text(
+data[2].innerText,
+160,
+y
+);
+
+
+
+y += 7;
+
+
+
+}
+
+
+
+});
+
+
+
+
+
+y += 10;
+
+
+// SUMMARY
+
+
+pdf.text(
+"Total Mark : "+
+document.getElementById("totalMark").innerText,
 20,
-110
+y
+);
+
+
+
+y += 8;
+
+
+
+pdf.text(
+"Percentage : "+
+document.getElementById("percentage").innerText,
+20,
+y
+);
+
+
+
+y += 8;
+
+
+
+pdf.text(
+document.getElementById("finalResult").innerText,
+20,
+y
+);
+
+
+
+y += 20;
+
+
+
+pdf.text(
+"Authorized Signature",
+150,
+y
 );
 
 
 
 pdf.save(
-student.name+"_Result.pdf"
+student.name+"_Result_Card.pdf"
 );
 
 
