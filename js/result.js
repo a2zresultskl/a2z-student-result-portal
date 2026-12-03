@@ -384,7 +384,6 @@ fetch(sem1URL)
 .then(data => {
 
 
-
 let rows = data.split("\n").slice(1);
 
 
@@ -397,20 +396,19 @@ let found = false;
 rows.forEach(row => {
 
 
-
 if(!row.trim()) return;
 
 
+// CSV SAFE SPLIT
 
-let col = row.split(",");
-
-
-
-if(!col[2]) return;
+let col = row.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
 
 
+if(!col || col.length < 7) return;
 
-let admissionNo = col[2]
+
+
+let admissionNo = (col[2] || "")
 .replace(/"/g,"")
 .trim()
 .toUpperCase();
@@ -420,7 +418,6 @@ let admissionNo = col[2]
 if(admissionNo === student.admissionNo
 .trim()
 .toUpperCase()){
-
 
 
 found = true;
@@ -440,23 +437,20 @@ let result = (col[6] || "")
 
 
 
+console.log("SUBJECT:", subject, "RESULT:", result);
 
 
-if(subject){
+
+if(subject && result){
 
 
 table.innerHTML += `
 
 <tr>
 
-<td>
-${subject}
-</td>
+<td>${subject}</td>
 
-<td>
-${result}
-</td>
-
+<td>${result}</td>
 
 </tr>
 
@@ -488,7 +482,9 @@ overall = "FAIL";
 let total = document.getElementById("totalMark");
 
 if(total){
+
 total.parentElement.style.display="none";
+
 }
 
 
@@ -498,13 +494,14 @@ total.parentElement.style.display="none";
 let percentage = document.getElementById("percentage");
 
 if(percentage){
+
 percentage.parentElement.style.display="none";
+
 }
 
 
 
-
-// Show Overall Grade
+// Show Grade
 
 document.getElementById("finalGrade").innerText = overall;
 
@@ -521,7 +518,6 @@ overall.toLowerCase()
 
 
 
-
 if(!found){
 
 
@@ -530,9 +526,7 @@ table.innerHTML = `
 <tr>
 
 <td colspan="2">
-
 NO RESULT FOUND
-
 </td>
 
 </tr>
@@ -557,9 +551,6 @@ error
 
 
 }
-
-
-
 
 // ==========================================
 // PROFESSIONAL PDF DOWNLOAD
