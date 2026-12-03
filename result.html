@@ -7,14 +7,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-
 <title>A2Z Student Result</title>
 
-
 <link rel="stylesheet" href="css/style.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 
 </head>
 
@@ -25,7 +20,7 @@
 <div class="page">
 
 
-<div class="result-card">
+<div class="login-card">
 
 
 <!-- LOGO -->
@@ -33,7 +28,7 @@
 <div class="logo-box">
 
 <img src="images/a2z-logo.png" alt="A2Z Logo">
-  
+
 </div>
 
 
@@ -53,14 +48,11 @@ STUDENT RESULT CARD
 
 <!-- STUDENT DETAILS -->
 
-
-<div class="student-details" id="studentInfo">
-
+<div id="studentInfo">
 
 <p>
 Loading Student Details...
 </p>
-
 
 </div>
 
@@ -71,7 +63,6 @@ Loading Student Details...
 
 
 <!-- SEMESTER SELECT -->
-
 
 <div id="semesterSection">
 
@@ -94,11 +85,20 @@ SEM 2
 </option>
 
 
+<option value="SEM 3">
+SEM 3
+</option>
+
+
+<option value="SEM 4">
+SEM 4
+</option>
+
+
 </select>
 
 
 </div>
-
 
 
 
@@ -135,8 +135,8 @@ Grade
 
 </tr>
 
-</thead>
 
+</thead>
 
 
 <tbody id="markTable">
@@ -169,12 +169,10 @@ Percentage :
 </p>
 
 
-
 </div>
 
 
 </div>
-
 
 
 
@@ -185,7 +183,7 @@ Percentage :
 <!-- SHORT COURSE RESULT -->
 
 
-<div id="passFailSection" style="display:none;">
+<div id="passFailSection">
 
 
 <table>
@@ -227,15 +225,12 @@ Result
 
 
 
+
 <h2 id="finalResult">
 
 </h2>
 
 
-
-
-
-<!-- PDF BUTTON -->
 
 
 <button onclick="downloadPDF()">
@@ -255,7 +250,6 @@ DOWNLOAD PDF
 
 
 
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 
@@ -263,6 +257,5 @@ DOWNLOAD PDF
 
 
 </body>
-
 
 </html>
