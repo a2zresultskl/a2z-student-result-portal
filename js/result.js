@@ -1016,4 +1016,4 @@ student.name+"_Result_Card.pdf"
 );
 
 
-}   // downloadPDF function close
+}   
