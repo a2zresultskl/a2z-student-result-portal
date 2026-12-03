@@ -507,13 +507,7 @@ document.getElementById("finalGrade").innerText = overall;
 
 
 
-showFinalResult(
-
-overall,
-
-overall.toLowerCase()
-
-);
+document.getElementById("finalResult").innerText = overall;
 
 
 
