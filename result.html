@@ -9,7 +9,9 @@
 
 <title>A2Z Student Result</title>
 
+
 <link rel="stylesheet" href="css/style.css">
+
 
 </head>
 
@@ -20,10 +22,11 @@
 <div class="page">
 
 
-<div class="login-card">
+<div class="result-card">
 
 
-<!-- LOGO -->
+
+<!-- HEADER -->
 
 <div class="logo-box">
 
@@ -48,6 +51,14 @@ STUDENT RESULT CARD
 
 <!-- STUDENT DETAILS -->
 
+<div class="student-box">
+
+
+<h3>
+STUDENT DETAILS
+</h3>
+
+
 <div id="studentInfo">
 
 <p>
@@ -57,14 +68,23 @@ Loading Student Details...
 </div>
 
 
+</div>
 
 
 
 
 
-<!-- SEMESTER SELECT -->
+
+
+<!-- SEMESTER SELECTION (PDAME ONLY) -->
+
 
 <div id="semesterSection">
+
+
+<h3>
+SEMESTER RESULT
+</h3>
 
 
 <label>
@@ -73,6 +93,7 @@ Select Semester
 
 
 <select id="semesterSelect" onchange="changeSemester()">
+
 
 
 <option value="SEM 1">
@@ -95,6 +116,7 @@ SEM 4
 </option>
 
 
+
 </select>
 
 
@@ -105,16 +127,25 @@ SEM 4
 
 
 
-<!-- MARK RESULT -->
+
+
+<!-- PDAME MARK RESULT -->
 
 
 <div id="markResultSection">
+
+
+<h3>
+MARK DETAILS
+</h3>
+
 
 
 <table>
 
 
 <thead>
+
 
 <tr>
 
@@ -139,51 +170,77 @@ Grade
 </thead>
 
 
+
 <tbody id="markTable">
 
 
 </tbody>
 
 
+
 </table>
 
 
 
-<div class="summary">
+
+
+
+<div class="summary-box">
 
 
 <p>
+
+<b>
 Total Mark :
+</b>
+
 <span id="totalMark">
 0
 </span>
+
 </p>
+
 
 
 
 <p>
+
+<b>
 Percentage :
+</b>
+
 <span id="percentage">
 0%
 </span>
+
 </p>
 
 
-</div>
-
 
 </div>
 
 
 
+</div>
 
 
 
 
-<!-- SHORT COURSE RESULT -->
+
+
+
+
+
+<!-- OTHER COURSE RESULT -->
 
 
 <div id="passFailSection">
+
+
+<h3>
+SUBJECT RESULT
+</h3>
+
 
 
 <table>
@@ -191,7 +248,9 @@ Percentage :
 
 <thead>
 
+
 <tr>
+
 
 <th>
 Subject
@@ -209,13 +268,17 @@ Result
 </thead>
 
 
+
+
 <tbody id="passFailTable">
 
 
 </tbody>
 
 
+
 </table>
+
 
 
 </div>
@@ -224,6 +287,15 @@ Result
 
 
 
+
+
+
+
+
+<!-- FINAL RESULT -->
+
+
+<div class="final-box">
 
 
 <h2 id="finalResult">
@@ -231,16 +303,31 @@ Result
 </h2>
 
 
+</div>
+
+
+
+
+
+
+
+
+
+<!-- PDF BUTTON -->
 
 
 <button onclick="downloadPDF()">
 
-DOWNLOAD PDF
+DOWNLOAD RESULT PDF
 
 </button>
 
 
 
+
+
+
+
 </div>
 
 
@@ -249,11 +336,21 @@ DOWNLOAD PDF
 
 
 
+
+
+
+
+<!-- PDF LIBRARY -->
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 
+
+
+<!-- RESULT SCRIPT -->
+
 <script src="js/result.js"></script>
+
 
 
 </body>
