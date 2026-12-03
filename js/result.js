@@ -370,11 +370,9 @@ return subjects[index-6] || "Subject";
 
 function loadOtherCourse(){
 
-
 let table = document.getElementById("resultTableBody");
 
 table.innerHTML = "";
-
 
 
 fetch(sem1URL)
@@ -384,7 +382,7 @@ fetch(sem1URL)
 .then(data => {
 
 
-let rows = data.split("\n").slice(1);
+let rows = data.split("\n");
 
 
 let overall = "PASS";
@@ -393,18 +391,16 @@ let found = false;
 
 
 
-rows.forEach(row => {
+rows.forEach((row,index)=>{
 
+
+if(index === 0) return;
 
 if(!row.trim()) return;
 
 
-// CSV SAFE SPLIT
 
-let col = row.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
-
-
-if(!col || col.length < 7) return;
+let col = row.split(",");
 
 
 
@@ -415,14 +411,15 @@ let admissionNo = (col[2] || "")
 
 
 
-if(admissionNo === student.admissionNo
-.trim()
-.toUpperCase()){
+if(admissionNo === student.admissionNo.trim().toUpperCase()){
+
 
 
 found = true;
 
 
+
+// COLUMN CHECK
 
 let subject = (col[5] || "")
 .replace(/"/g,"")
@@ -437,11 +434,15 @@ let result = (col[6] || "")
 
 
 
-console.log("SUBJECT:", subject, "RESULT:", result);
+console.log(
+"FOUND:",
+subject,
+result
+);
 
 
 
-if(subject && result){
+if(subject !== ""){
 
 
 table.innerHTML += `
@@ -462,67 +463,47 @@ table.innerHTML += `
 
 if(result === "FAIL"){
 
-overall = "FAIL";
+overall="FAIL";
 
 }
 
 
-
 }
-
 
 
 });
 
 
 
-
-// Hide Total Mark
-
-let total = document.getElementById("totalMark");
-
-if(total){
-
-total.parentElement.style.display="none";
-
-}
-
-
-
-// Hide Percentage
-
-let percentage = document.getElementById("percentage");
-
-if(percentage){
-
-percentage.parentElement.style.display="none";
-
-}
-
-
-
-// Show Grade
+// Grade
 
 document.getElementById("finalGrade").innerText = overall;
 
 
 
-document.getElementById("finalResult").innerText = overall;
+// Hide Total & Percentage
 
+let total = document.getElementById("totalMark");
+
+if(total)
+total.parentElement.style.display="none";
+
+
+let percentage = document.getElementById("percentage");
+
+if(percentage)
+percentage.parentElement.style.display="none";
 
 
 
 if(!found){
 
-
 table.innerHTML = `
 
 <tr>
-
 <td colspan="2">
 NO RESULT FOUND
 </td>
-
 </tr>
 
 `;
@@ -530,21 +511,10 @@ NO RESULT FOUND
 }
 
 
-
-})
-
-.catch(error=>{
-
-console.log(
-"Other Course Error:",
-error
-);
-
-
 });
 
-
 }
+
 
 // ==========================================
 // PROFESSIONAL PDF DOWNLOAD
