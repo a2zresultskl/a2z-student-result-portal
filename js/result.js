@@ -377,24 +377,22 @@ table.innerHTML = "";
 
 fetch(sem1URL)
 
-.then(response => response.text())
+.then(res => res.text())
 
 .then(data => {
 
 
-let rows = data.split("\n");
+let rows = data.split("\n").slice(1);
 
 
 let overall = "PASS";
 
-let found = false;
+let count = 0;
 
 
 
-rows.forEach((row,index)=>{
+rows.forEach(row=>{
 
-
-if(index === 0) return;
 
 if(!row.trim()) return;
 
@@ -404,22 +402,17 @@ let col = row.split(",");
 
 
 
-let admissionNo = (col[2] || "")
+let admission = (col[2] || "")
 .replace(/"/g,"")
-.trim()
-.toUpperCase();
+.trim();
 
 
 
-if(admissionNo === student.admissionNo.trim().toUpperCase()){
+if(
+admission.toUpperCase() === 
+student.admissionNo.toUpperCase()
+){
 
-
-
-found = true;
-
-
-
-// COLUMN CHECK
 
 let subject = (col[5] || "")
 .replace(/"/g,"")
@@ -434,15 +427,7 @@ let result = (col[6] || "")
 
 
 
-console.log(
-"FOUND:",
-subject,
-result
-);
-
-
-
-if(subject !== ""){
+if(subject){
 
 
 table.innerHTML += `
@@ -457,6 +442,10 @@ table.innerHTML += `
 
 `;
 
+
+count++;
+
+
 }
 
 
@@ -468,41 +457,39 @@ overall="FAIL";
 }
 
 
+
 }
+
 
 
 });
 
 
 
-// Grade
+// Overall Result
 
 document.getElementById("finalGrade").innerText = overall;
 
 
 
-// Hide Total & Percentage
+// Hide unwanted fields
 
-let total = document.getElementById("totalMark");
-
-if(total)
-total.parentElement.style.display="none";
+let total=document.getElementById("totalMark");
+if(total) total.parentElement.style.display="none";
 
 
-let percentage = document.getElementById("percentage");
-
-if(percentage)
-percentage.parentElement.style.display="none";
+let percentage=document.getElementById("percentage");
+if(percentage) percentage.parentElement.style.display="none";
 
 
 
-if(!found){
+if(count===0){
 
-table.innerHTML = `
+table.innerHTML=`
 
 <tr>
 <td colspan="2">
-NO RESULT FOUND
+NO SUBJECT FOUND
 </td>
 </tr>
 
@@ -514,7 +501,6 @@ NO RESULT FOUND
 });
 
 }
-
 
 // ==========================================
 // PROFESSIONAL PDF DOWNLOAD
