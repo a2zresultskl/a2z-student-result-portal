@@ -1,75 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A2Z Student Result Portal</title>
 
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="css/style.css">
+<title>A2Z Student Result Portal</title>
 
-    <!-- Website Icon -->
-    <link rel="icon" href="images/a2z-logo.png">
+
+<!-- CSS -->
+
+<link rel="stylesheet" href="css/style.css">
+
+
 </head>
+
 
 <body>
 
-<div class="page">
 
-    <!-- Login Card -->
+<div class="login-container">
+
+
     <div class="login-card">
 
-        <!-- Logo -->
-        <div class="logo-box">
-            <img src="images/a2z-logo.png" alt="A2Z Logo">
-        </div>
 
-        <!-- Heading -->
-        <h1>A2Z TECHNICAL INSTITUTE</h1>
+        <!-- LOGO -->
 
-        <p class="portal-title">
+        <img src="images/a2z-logo.png"
+             class="logo"
+             alt="A2Z Logo">
+
+
+
+        <h1>
+            A2Z TECHNICAL INSTITUTE
+        </h1>
+
+
+        <h2>
             Student Result Portal
-        </p>
+        </h2>
 
-        <!-- Login Form -->
-        <form id="loginForm">
 
-            <label for="admissionNo">
-                Admission Number
-            </label>
 
-            <input
-                type="text"
-                id="admissionNo"
-                placeholder="Enter Admission Number"
-                autocomplete="off"
-                required
-            >
+        <!-- ALERT MESSAGE -->
 
-            <button type="submit">
-                LOGIN
-            </button>
+        <div id="message"></div>
 
-        </form>
 
-        <!-- Footer -->
-        <div class="footer">
+
+
+        <!-- LOGIN FORM -->
+
+
+        <input 
+        type="text"
+        id="admissionNo"
+        class="input-box"
+        placeholder="Enter Admission Number">
+
+
+
+        <button 
+        class="login-btn"
+        onclick="loginStudent()">
+
+            LOGIN
+
+        </button>
+
+
+
+
+        <p class="footer">
 
             © 2026 A2Z Technical Institute
 
-        </div>
+        </p>
+
+
 
     </div>
 
+
+
 </div>
 
-<!-- Login Script -->
-<script src="login.js"></script>
-    
+
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/login.js"></script>
+
+
 </body>
+
+
 </html>
