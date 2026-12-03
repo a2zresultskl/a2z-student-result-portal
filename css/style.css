@@ -221,3 +221,106 @@ button:hover{
     font-size:13px;
 
 }
+
+
+.result-card{
+
+    width:900px;
+    max-width:95%;
+    background:white;
+    padding:45px;
+    border-radius:20px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.15);
+
+}
+
+
+.result-header{
+
+    text-align:center;
+    margin-bottom:30px;
+
+}
+
+
+.result-header img{
+
+    width:120px;
+
+}
+
+
+.result-header h1{
+
+    font-size:24px;
+    color:#a00000;
+    margin-top:10px;
+
+}
+
+
+.result-header p{
+
+    font-size:16px;
+
+}
+
+
+
+
+.student-table{
+
+    width:100%;
+    border-collapse:collapse;
+    margin:25px 0;
+
+}
+
+
+.student-table td{
+
+    border:1px solid #ddd;
+    padding:12px;
+    font-size:15px;
+
+}
+
+
+
+.result-table{
+
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+
+}
+
+
+
+.result-table th{
+
+    background:#a00000;
+    color:white;
+    padding:12px;
+
+}
+
+
+
+.result-table td{
+
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+
+}
+
+
+
+#finalResult{
+
+    margin-top:25px;
+    font-size:22px;
+    font-weight:700;
+
+}
