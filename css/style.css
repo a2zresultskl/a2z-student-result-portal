@@ -1,101 +1,69 @@
-/* ==================================================
-   A2Z STUDENT RESULT PORTAL
-   FINAL STYLE SHEET
-================================================== */
-
-
 *{
-
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
 }
-
 
 
 body{
 
-background:#f4f6f9;
-min-height:100vh;
+    min-height:100vh;
+    background:#f1f4f9;
 
-display:flex;
-justify-content:center;
-align-items:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
 
 }
 
 
-
+/* MAIN PAGE */
 
 .page{
 
-width:100%;
-padding:20px;
+    width:100%;
+    padding:20px;
 
 }
 
 
 
-
-
-/* ================= CARD ================= */
-
-
-.login-card,
-.result-card{
-
-
-background:white;
-
-width:420px;
-max-width:100%;
-
-margin:auto;
-
-padding:30px;
-
-border-radius:18px;
-
-box-shadow:0 10px 30px rgba(0,0,0,0.12);
-
-border-top:6px solid #d71920;
-
-
-}
-
-
-
-
+/* RESULT CARD */
 
 .result-card{
 
-width:900px;
+    max-width:850px;
+    margin:auto;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:0 8px 30px rgba(0,0,0,0.15);
 
 }
 
 
 
-
-
-/* ================= LOGO ================= */
-
+/* LOGO */
 
 .logo-box{
 
-text-align:center;
+    text-align:center;
 
-margin-bottom:15px;
+    margin-bottom:15px;
 
 }
 
 
 .logo-box img{
 
-width:110px;
-
-height:auto;
+    width:120px;
 
 }
 
@@ -103,31 +71,31 @@ height:auto;
 
 
 
-/* ================= TITLE ================= */
-
+/* TITLE */
 
 h1{
 
-text-align:center;
+    text-align:center;
 
-font-size:24px;
+    font-size:28px;
 
-color:#d71920;
+    color:#b30000;
 
-font-weight:700;
+    font-weight:700;
 
 }
+
 
 
 .portal-title{
 
-text-align:center;
+    text-align:center;
 
-margin:8px 0 25px;
+    font-size:18px;
 
-color:#555;
+    margin-bottom:30px;
 
-font-weight:500;
+    color:#555;
 
 }
 
@@ -135,38 +103,31 @@ font-weight:500;
 
 
 
-/* ================= STUDENT DETAILS ================= */
-
+/* STUDENT DETAILS */
 
 .student-details{
 
-background:#f8f8f8;
+    background:#f8f8f8;
 
-padding:20px;
+    padding:20px;
 
-border-radius:12px;
+    border-radius:15px;
 
-margin-bottom:20px;
+    margin:auto;
 
-}
+    width:90%;
 
-
-.student-details h2{
-
-font-size:18px;
-
-color:#d71920;
-
-margin-bottom:10px;
+    text-align:center;
 
 }
+
 
 
 .student-details p{
 
-font-size:14px;
+    margin:8px;
 
-margin:6px 0;
+    font-size:15px;
 
 }
 
@@ -175,186 +136,14 @@ margin:6px 0;
 
 
 
-/* ================= SEMESTER ================= */
 
+/* SEMESTER */
 
 #semesterSection{
 
-margin-bottom:20px;
+    margin:25px auto;
 
-}
-
-
-select{
-
-width:100%;
-
-padding:12px;
-
-border-radius:8px;
-
-border:1px solid #ccc;
-
-font-size:14px;
-
-}
-
-
-
-
-
-/* ================= TABLE ================= */
-
-
-table{
-
-width:100%;
-
-border-collapse:collapse;
-
-margin-top:15px;
-
-}
-
-
-
-th{
-
-background:#d71920;
-
-color:white;
-
-padding:12px;
-
-font-size:14px;
-
-}
-
-
-
-td{
-
-padding:12px;
-
-text-align:center;
-
-border-bottom:1px solid #ddd;
-
-font-size:14px;
-
-}
-
-
-
-
-
-tr:hover{
-
-background:#f9f9f9;
-
-}
-
-
-
-
-
-/* ================= SUMMARY ================= */
-
-
-.summary{
-
-margin-top:25px;
-
-padding:20px;
-
-background:#f8f8f8;
-
-border-radius:12px;
-
-}
-
-
-
-.summary p{
-
-margin:8px 0;
-
-font-weight:500;
-
-}
-
-
-
-#finalResult{
-
-margin-top:15px;
-
-text-align:center;
-
-font-size:20px;
-
-font-weight:700;
-
-}
-
-
-
-
-
-
-/* ================= BUTTON ================= */
-
-
-button{
-
-width:100%;
-
-margin-top:25px;
-
-padding:14px;
-
-background:#d71920;
-
-color:white;
-
-border:none;
-
-border-radius:10px;
-
-font-size:16px;
-
-font-weight:600;
-
-cursor:pointer;
-
-}
-
-
-
-button:hover{
-
-background:#a00000;
-
-}
-
-
-
-
-
-/* ================= LOGIN INPUT ================= */
-
-
-input{
-
-width:100%;
-
-padding:14px;
-
-border-radius:8px;
-
-border:1px solid #ccc;
-
-margin-top:8px;
+    width:50%;
 
 }
 
@@ -362,7 +151,23 @@ margin-top:8px;
 
 label{
 
-font-weight:600;
+    font-weight:600;
+
+}
+
+
+
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:10px;
+
+    border-radius:8px;
+
+    border:1px solid #ccc;
 
 }
 
@@ -370,40 +175,165 @@ font-weight:600;
 
 
 
-/* ================= MOBILE ================= */
+/* TABLE */
 
+table{
+
+    width:90%;
+
+    margin:25px auto;
+
+    border-collapse:collapse;
+
+}
+
+
+
+th{
+
+    background:#b30000;
+
+    color:white;
+
+    padding:12px;
+
+}
+
+
+
+td{
+
+    padding:12px;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+
+
+
+
+/* SUMMARY */
+
+
+.summary{
+
+    width:50%;
+
+    margin:20px auto;
+
+    background:#f8f8f8;
+
+    padding:15px;
+
+    border-radius:12px;
+
+}
+
+
+
+.summary p{
+
+    font-size:16px;
+
+    margin:8px;
+
+    font-weight:600;
+
+}
+
+
+
+
+/* FINAL RESULT */
+
+
+#finalResult{
+
+    margin:25px;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    text-align:center;
+
+}
+
+
+
+
+
+/* BUTTON */
+
+
+button{
+
+    width:250px;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#b30000;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+}
+
+
+
+button:hover{
+
+    background:#800000;
+
+}
+
+
+
+
+
+
+/* MOBILE */
 
 @media(max-width:600px){
 
 
-
 .result-card{
 
-padding:20px;
+    padding:20px;
 
 }
 
 
 h1{
 
-font-size:20px;
+    font-size:21px;
 
 }
 
 
 table{
 
-font-size:12px;
+    width:100%;
 
 }
 
 
-th,td{
+#semesterSection,
+.summary{
 
-padding:8px;
+    width:90%;
 
 }
-
 
 
 }
