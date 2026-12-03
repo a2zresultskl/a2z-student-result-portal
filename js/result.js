@@ -392,10 +392,9 @@ data.split("\n").slice(1);
 
 
 
-let overall = "PASS";
+let overall="PASS";
 
-let found = false;
-
+let found=false;
 
 
 
@@ -406,14 +405,8 @@ if(!row.trim()) return;
 
 
 
-// CSV SAFE SPLIT
-
 let col =
-row.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
-
-
-
-if(!col || col.length < 7) return;
+row.split(",");
 
 
 
@@ -425,15 +418,14 @@ let adm =
 
 
 
-
 if(
 adm === student.admissionNo
+.trim()
 .toUpperCase()
 ){
 
 
-
-found = true;
+found=true;
 
 
 
@@ -452,13 +444,7 @@ let result =
 
 
 
-
-
-if(subject){
-
-
-
-table.innerHTML += `
+table.innerHTML +=`
 
 <tr>
 
@@ -483,20 +469,15 @@ ${result}
 
 
 
-}
-
-
-
-
-if(result === "FAIL"){
+if(result==="FAIL"){
 
 overall="FAIL";
 
 }
 
 
-
 }
+
 
 
 });
@@ -505,94 +486,46 @@ overall="FAIL";
 
 
 
+// Hide Total & Percentage
 
-// NO RESULT
+document.querySelectorAll(".summary-box")[0]
+.style.display="none";
+
+
+document.querySelectorAll(".summary-box")[1]
+.style.display="none";
+
+
+
+
+// Grade
+
+document.getElementById("finalGrade")
+.innerText=overall;
+
+
+
+showFinalResult(
+overall,
+overall.toLowerCase()
+);
+
+
 
 if(!found){
 
-
-table.innerHTML = `
+table.innerHTML=`
 
 <tr>
-
 <td colspan="3">
-
-NO RESULT FOUND
-
+NO SUBJECT RESULT FOUND
 </td>
-
 </tr>
 
 `;
 
-
-overall="FAIL";
-
-
 }
 
-
-
-
-
-
-
-// HIDE TOTAL & PERCENTAGE
-
-
-document
-.querySelectorAll(".summary-box")[0]
-.style.display="none";
-
-
-
-document
-.querySelectorAll(".summary-box")[1]
-.style.display="none";
-
-
-
-
-
-
-
-// SHOW OVERALL GRADE
-
-
-document
-.getElementById("finalGrade")
-.innerText =
-overall;
-
-
-
-
-
-
-// FINAL RESULT
-
-
-showFinalResult(
-
-overall,
-
-overall.toLowerCase()
-
-);
-
-
-
-
-
-})
-
-.catch(error=>{
-
-
-console.log(
-"Other Course Error:",
-error
-);
 
 
 });
