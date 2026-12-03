@@ -364,103 +364,94 @@ return subjects[index-6] || "Subject";
 
 
 
-// ===============================
+// =================================
 // OTHER COURSE RESULT
-// ===============================
+// =================================
 
 function loadOtherCourse(){
 
 
-let table =
-document.getElementById("resultTableBody");
+let table = document.getElementById("resultTableBody");
 
-    
-console.log("TABLE:", table);
-console.log("ADMISSION:", student.admissionNo);
+table.innerHTML = "";
 
-table.innerHTML="";
 
 
 fetch(sem1URL)
 
+.then(response => response.text())
 
-.then(res=>res.text())
-
-
-.then(data=>{
-
-
-let rows =
-data.split("\n").slice(1);
+.then(data => {
 
 
 
-let overall="PASS";
-
-let found=false;
+let rows = data.split("\n").slice(1);
 
 
+let overall = "PASS";
 
-rows.forEach(row=>{
+let found = false;
+
+
+
+rows.forEach(row => {
+
 
 
 if(!row.trim()) return;
 
 
 
-let col =
-row.split(",");
+let col = row.split(",");
 
 
 
-let adm =
-(col[2] || "")
+if(!col[2]) return;
+
+
+
+let admissionNo = col[2]
 .replace(/"/g,"")
 .trim()
 .toUpperCase();
 
 
 
-if(
-adm === student.admissionNo
+if(admissionNo === student.admissionNo
 .trim()
-.toUpperCase()
-){
-
-
-found=true;
+.toUpperCase()){
 
 
 
-let subject =
-(col[5] || "")
+found = true;
+
+
+
+let subject = (col[5] || "")
 .replace(/"/g,"")
 .trim();
 
 
 
-let result =
-(col[6] || "")
+let result = (col[6] || "")
 .replace(/"/g,"")
 .trim()
 .toUpperCase();
-    
 
-console.log("SUBJECT:", subject, "RESULT:", result);
 
-table.innerHTML +=`
+
+
+
+if(subject){
+
+
+table.innerHTML += `
 
 <tr>
 
 <td>
 ${subject}
 </td>
-
-
-<td>
--
-</td>
-
 
 <td>
 ${result}
@@ -471,13 +462,16 @@ ${result}
 
 `;
 
+}
 
 
-if(result==="FAIL"){
 
-overall="FAIL";
+if(result === "FAIL"){
+
+overall = "FAIL";
 
 }
+
 
 
 }
@@ -489,41 +483,58 @@ overall="FAIL";
 
 
 
+// Hide Total Mark
 
-// Hide Total & Percentage
+let total = document.getElementById("totalMark");
 
-document.querySelectorAll(".summary-box")[0]
-.style.display="none";
-
-
-document.querySelectorAll(".summary-box")[1]
-.style.display="none";
+if(total){
+total.parentElement.style.display="none";
+}
 
 
 
+// Hide Percentage
 
-// Grade
+let percentage = document.getElementById("percentage");
 
-document.getElementById("finalGrade")
-.innerText=overall;
+if(percentage){
+percentage.parentElement.style.display="none";
+}
+
+
+
+
+// Show Overall Grade
+
+document.getElementById("finalGrade").innerText = overall;
 
 
 
 showFinalResult(
+
 overall,
+
 overall.toLowerCase()
+
 );
+
+
 
 
 
 if(!found){
 
-table.innerHTML=`
+
+table.innerHTML = `
 
 <tr>
-<td colspan="3">
-NO SUBJECT RESULT FOUND
+
+<td colspan="2">
+
+NO RESULT FOUND
+
 </td>
+
 </tr>
 
 `;
@@ -532,145 +543,20 @@ NO SUBJECT RESULT FOUND
 
 
 
+})
+
+.catch(error=>{
+
+console.log(
+"Other Course Error:",
+error
+);
+
+
 });
 
 
 }
-
-// CALCULATE RESULT
-
-
-function calculateResult(total,count){
-
-
-
-let percentage =
-(
-total/(count*100)*100
-)
-.toFixed(2);
-
-
-
-document.getElementById(
-"totalMark"
-)
-.innerText =
-total;
-
-
-
-document.getElementById(
-"percentage"
-)
-.innerText =
-percentage+"%";
-
-
-
-document.getElementById(
-"finalGrade"
-)
-.innerText =
-getGrade(percentage);
-
-
-
-
-if(percentage>=40){
-
-
-showFinalResult(
-"PASS",
-"pass"
-);
-
-
-}
-
-else{
-
-
-showFinalResult(
-"FAIL",
-"fail"
-);
-
-
-}
-
-
-
-}
-
-
-
-
-
-
-
-// GRADE
-
-
-function getGrade(mark){
-
-
-mark=Number(mark);
-
-
-if(mark>=90)
-return "A+";
-
-
-if(mark>=80)
-return "A";
-
-
-if(mark>=70)
-return "B";
-
-
-if(mark>=60)
-return "C";
-
-
-return "D";
-
-
-
-}
-
-
-
-
-
-
-
-// FINAL RESULT
-
-
-function showFinalResult(text,type){
-
-
-let box =
-document.getElementById(
-"finalResult"
-);
-
-
-box.innerText =
-"OVERALL RESULT : "+text;
-
-
-box.className =
-"final-result "+type;
-
-
-
-}
-
-
-
 
 
 
