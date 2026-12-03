@@ -1,69 +1,53 @@
-// ======================================================
-// A2Z STUDENT RESULT PORTAL
-// FINAL RESULT SYSTEM
-// PART 1 : STUDENT DATA LOADING & COURSE DETECTION
-// ======================================================
-
-
-// ================= GOOGLE SHEET LINKS =================
-
-
-// Student Details Sheet
-
-const STUDENT_DETAILS_URL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vT763S5Y_gyrmZq8QjX94W9gUgwcGqEXCa2nr18mLdqWfALq9luGeE8sQwSSw0E0j3dB_2JSxJPDa5Q/pub?output=csv";
-
-
-// PDAME / PDDME Marks Sheet
-
-const SEMESTER_RESULTS_URL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vTo6Y5uupGDZ9jWYody4pmgMku_cHasO7sDyIh2PDnLLBpUmlm7-UxGbxO2pI0PHyIux_m8PvtCZJQE/pub?output=csv";
-
-
-// Other Course Result Sheet
-
-const SHORT_COURSE_RESULTS_URL =
-"https://docs.google.com/spreadsheets/d/e/2PACX-1vT8PbCN18-Hw-ja1f7RDbvU9SQQ9c7cdAHzEIMBErrMGOHaAF6pSaO6OnGyUUHeNrfuX0scoKr9_et6/pub?output=csv";
+// ======================================
+// A2Z STUDENT RESULT PORTAL V2
+// RESULT SYSTEM
+// ======================================
 
 
 
+let student =
+JSON.parse(
+localStorage.getItem("studentData")
+);
 
-// ================= VARIABLES =================
 
 
-let student = {};
+// CHECK LOGIN
 
-let admissionNumber = "";
+if(!student){
 
-let isPDAME = false;
+    window.location.href="index.html";
+
+}
 
 
 
 
 
-// ================= PAGE LOAD =================
+// GOOGLE SHEET LINKS
+
+const pdameSheetURL =
+"https://docs.google.com/spreadsheets/d/YOUR_PDAME_SHEET_ID/pub?output=csv";
 
 
-window.onload = function(){
-
-
-    admissionNumber =
-    localStorage.getItem("studentAdmissionNo");
-
-
-
-    if(!admissionNumber){
-
-
-        window.location.href="index.html";
-
-        return;
-
-    }
+const otherCourseSheetURL =
+"https://docs.google.com/spreadsheets/d/YOUR_OTHER_SHEET_ID/pub?output=csv";
 
 
 
-    loadStudentDetails();
+
+
+
+// PAGE LOAD
+
+window.onload=function(){
+
+
+loadStudentDetails();
+
+
+loadResult();
+
 
 
 };
@@ -73,134 +57,31 @@ window.onload = function(){
 
 
 
-// ================= LOAD STUDENT DETAILS =================
 
+// LOAD STUDENT DETAILS
 
-async function loadStudentDetails(){
+function loadStudentDetails(){
 
 
-try{
+document.getElementById("studentName")
+.innerText =
+student.name;
 
 
-let response =
-await fetch(STUDENT_DETAILS_URL);
+document.getElementById("admissionNo")
+.innerText =
+student.admissionNo;
 
 
+document.getElementById("course")
+.innerText =
+student.course;
 
-let csv =
-await response.text();
 
+document.getElementById("examDate")
+.innerText =
+student.examDate;
 
-
-let rows =
-convertCSV(csv);
-
-
-
-
-
-for(let i=1;i<rows.length;i++){
-
-
-
-let data = rows[i];
-
-
-
-// SHEET FORMAT:
-//
-// SL NO
-// NAME
-// ADMISSION NO
-// COURSE
-// EXAM DATE
-// SUBJECT
-// RESULT
-// STATUS
-
-
-
-if(data[2].trim() === admissionNumber){
-
-
-
-student = {
-
-
-name : data[1],
-
-admissionNo : data[2],
-
-course : data[3],
-
-examDate : data[4],
-
-subject : data[5],
-
-result : data[6],
-
-status : data[7].trim()
-
-};
-
-
-// ================= STATUS CHECK =================
-
-if(student.status.trim().toUpperCase() !== "ACTIVE"){
-
-document.body.innerHTML = `
-
-<div class="result-card">
-
-
-<img src="images/a2z-logo.png" width="120">
-
-
-<h1>
-A2Z TECHNICAL INSTITUTE
-</h1>
-
-
-<h2>
-RESULT ACCESS RESTRICTED
-</h2>
-
-
-<p>
-Your result is currently restricted.
-Please contact institute office.
-</p>
-
-
-</div>
-
-`;
-
-
-return;
-
-
-}
-
-
-// COURSE CHECK
-
-
-let courseName =
-student.course.toUpperCase();
-
-
-
-if(
-
-courseName.includes("PDAME") ||
-
-courseName.includes("PDDME")
-
-){
-
-
-isPDAME = true;
 
 
 }
@@ -209,32 +90,26 @@ isPDAME = true;
 
 
 
-displayStudentDetails();
+
+
+// LOAD RESULT
+
+function loadResult(){
 
 
 
-
-if(isPDAME){
-
-
-document.getElementById(
-"semesterSection"
-).style.display="block";
-
-
-document.getElementById(
-"markResultSection"
-).style.display="block";
-
-
-document.getElementById(
-"passFailSection"
-).style.display="none";
+let course =
+student.course
+.toUpperCase();
 
 
 
-loadSemesterResult();
+if(course.includes("PDAME")
+||
+course.includes("PDDME")){
 
+
+loadPDAMEResult();
 
 
 }
@@ -242,67 +117,7 @@ loadSemesterResult();
 else{
 
 
-document.getElementById(
-"semesterSection"
-).style.display="none";
-
-
-document.getElementById(
-"markResultSection"
-).style.display="none";
-
-
-document.getElementById(
-"passFailSection"
-).style.display="block";
-
-
-
-loadShortCourseResult();
-
-
-
-}
-
-
-
-return;
-
-
-
-}
-
-
-
-}
-
-
-
-
-
-document.getElementById("studentInfo").innerHTML =
-
-`
-<p>Student Not Found</p>
-`;
-
-
-
-}
-
-catch(error){
-
-
-console.log(error);
-
-
-
-document.getElementById("studentInfo").innerHTML =
-
-`
-<p>Unable to load result</p>
-`;
-
+loadOtherCourseResult();
 
 
 }
@@ -317,356 +132,273 @@ document.getElementById("studentInfo").innerHTML =
 
 
 
-// ================= DISPLAY STUDENT DETAILS =================
+// ================================
+// PDAME RESULT
+// ================================
 
 
-function displayStudentDetails(){
+function loadPDAMEResult(){
 
 
-let html = `
 
+fetch(pdameSheetURL)
 
-<p>
-<b>Name :</b> ${student.name}
-</p>
 
 
-<p>
-<b>Admission No :</b> ${student.admissionNo}
-</p>
+.then(res=>res.text())
 
 
-<p>
-<b>Course :</b> ${student.course}
-</p>
 
-
-`;
-
-
-
-
-if(isPDAME){
-
-
-html += `
-
-<p>
-<b>Batch :</b> ${student.examDate}
-</p>
-
-`;
-
-
-
-}
-
-else{
-
-
-html += `
-
-<p>
-<b>Exam Date :</b> ${student.examDate}
-</p>
-
-`;
-
-
-
-}
-
-
-
-
-document.getElementById(
-"studentInfo"
-).innerHTML = html;
-
-
-
-}
-
-
-
-
-
-
-// ================= CSV CONVERTER =================
-
-
-function convertCSV(csv){
-
-
-let lines =
-csv.trim().split("\n");
-
-
-
-return lines.map(row => {
-
-
-return row.split(",");
-
-
-});
-
-
-}
-// ======================================================
-// PART 2 : PDAME / PDDME SEMESTER RESULT SYSTEM
-// ======================================================
-
-
-
-// ================= LOAD SEMESTER RESULT =================
-
-
-async function loadSemesterResult(){
-
-
-try{
-
-
-let response =
-await fetch(SEMESTER_RESULTS_URL);
-
-
-
-let csv =
-await response.text();
-
+.then(data=>{
 
 
 let rows =
-convertCSV(csv);
+data.split("\n")
+.slice(1);
 
 
 
-
-let semester =
+let table =
 document.getElementById(
-"semesterSelect"
-).value;
+"resultTableBody"
+);
 
 
 
-displaySemesterResult(rows, semester);
+table.innerHTML="";
 
 
 
-}
+let total=0;
 
-catch(error){
+let count=0;
 
 
-console.log(error);
 
+rows.forEach(row=>{
 
 
-document.getElementById(
-"markTable"
-).innerHTML =
+let col =
+row.split(",");
 
 
-`
-<tr>
-<td colspan="3">
-Unable to load result
-</td>
-</tr>
-`;
 
+let adm =
+col[0]
+.trim()
+.toUpperCase();
 
 
-}
 
-
-
-}
-
-
-
-
-
-
-// ================= SEMESTER CHANGE =================
-
-
-function changeSemester(){
-
-
-loadSemesterResult();
-
-
-}
-
-
-
-
-
-
-
-// ================= DISPLAY PDAME RESULT =================
-
-
-function displaySemesterResult(rows, semester){
-
-
-
-let table = "";
-
-let totalMark = 0;
-
-let subjectCount = 0;
-
-
-
-
-
-for(let i=1;i<rows.length;i++){
-
-
-
-let data = rows[i];
-
-
-
-// FORMAT:
-//
-// SL NO
-// NAME
-// ADMISSION NO
-// COURSE
-// BATCH
-// SEMESTER
-// SUBJECT 1
-// SUBJECT 2
-// SUBJECT 3
-// SUBJECT 4
-// SUBJECT 5
-
-
-
-if(
-
-data[2].trim() === student.admissionNo &&
-
-data[5].trim() === semester
-
-){
-
-
-
-let subjects = [
-
-
-{
-
-name:"Communicative English And Computer Fundamentals",
-
-mark:data[6]
-
-},
-
-
-{
-
-name:"Basic Science And Mathematics",
-
-mark:data[7]
-
-},
-
-
-
-{
-
-name:"Hydraulics And Engine Technology",
-
-mark:data[8]
-
-},
-
-
-
-{
-
-name:"Forklift Operations And Maintenance",
-
-mark:data[9]
-
-},
-
-
-
-{
-
-name:"Engineering Drawing",
-
-mark:data[10]
-
-}
-
-
-
-];
-
-
-
-
-
-
-subjects.forEach(function(subject){
+if(adm === student.admissionNo){
 
 
 
 let mark =
-Number(subject.mark);
+Number(col[3]);
 
 
 
-if(!isNaN(mark)){
+total += mark;
 
-
-
-totalMark += mark;
-
-
-subjectCount++;
+count++;
 
 
 
 
-table += `
+let grade =
+calculateGrade(mark);
 
+
+
+table.innerHTML += `
 
 <tr>
 
+<td>${col[2]}</td>
+
+<td>${mark}</td>
 
 <td>
-${subject.name}
+<span class="grade grade-a">
+${grade}
+</span>
 </td>
-
-
-
-<td>
-${mark}
-</td>
-
-
-
-<td>
-${calculateGrade(mark)}
-</td>
-
-
 
 </tr>
 
+`;
 
+
+
+}
+
+
+
+
+});
+
+
+
+showSummary(
+total,
+count
+);
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// ================================
+// OTHER COURSE RESULT
+// ================================
+
+
+function loadOtherCourseResult(){
+
+
+
+document.getElementById(
+"semesterBox"
+).style.display="none";
+
+
+
+fetch(otherCourseSheetURL)
+
+
+
+.then(res=>res.text())
+
+
+
+.then(data=>{
+
+
+
+let rows =
+data.split("\n")
+.slice(1);
+
+
+
+let table =
+document.getElementById(
+"resultTableBody"
+);
+
+
+
+table.innerHTML="";
+
+
+
+let pass=true;
+
+let count=0;
+
+
+
+rows.forEach(row=>{
+
+
+let col =
+row.split(",");
+
+
+
+if(
+col[0]
+.trim()
+.toUpperCase()
+===
+student.admissionNo
+){
+
+
+count++;
+
+
+
+if(
+col[2]
+.trim()
+.toUpperCase()
+!=="PASS"
+){
+
+pass=false;
+
+}
+
+
+
+
+table.innerHTML +=`
+
+<tr>
+
+<td>${col[1]}</td>
+
+<td>-</td>
+
+<td>
+
+${col[2]}
+
+</td>
+
+</tr>
 
 `;
+
+
+
+}
+
+
+
+});
+
+
+
+
+if(count>0){
+
+
+if(pass){
+
+
+showFinalResult(
+"PASS",
+"pass"
+);
+
+
+}
+
+else{
+
+
+showFinalResult(
+"FAIL",
+"fail"
+);
+
+
+}
 
 
 
@@ -684,111 +416,62 @@ ${calculateGrade(mark)}
 
 
 
-}
 
 
 
 
+// ================================
+// SUMMARY
+// ================================
 
 
-if(table===""){
-
-
-table =
-
-`
-<tr>
-
-<td colspan="3">
-
-No Result Found
-
-</td>
-
-</tr>
-
-`;
+function showSummary(total,count){
 
 
 
-}
-
-
-
-
-
-document.getElementById(
-"markTable"
-).innerHTML = table;
-
-
-
-
-
-
-// ================= TOTAL & PERCENTAGE =================
-
-
-
-let maxMark =
-subjectCount * 100;
-
-
-
-let percentage = 0;
-
-
-
-if(maxMark > 0){
-
-
-percentage =
-(totalMark / maxMark) * 100;
-
-
-}
-
-
-
+let percentage =
+(
+total /
+(count*100)
+*100
+)
+.toFixed(2);
 
 
 
 document.getElementById(
 "totalMark"
-).innerHTML =
-
-totalMark + " / " + maxMark;
-
-
-
+)
+.innerText =
+total;
 
 
 
 document.getElementById(
 "percentage"
-).innerHTML =
+)
+.innerText =
+percentage+"%";
 
-percentage.toFixed(2) + "%";
-
-
-
-
-
-
-
-let finalStatus;
-
-
-
-if(percentage >= 40){
-
-
-finalStatus="PASS";
 
 
 document.getElementById(
-"finalResult"
-).style.color="green";
+"finalGrade"
+)
+.innerText =
+calculateGrade(
+percentage
+);
+
+
+
+if(percentage>=40){
+
+
+showFinalResult(
+"PASS",
+"pass"
+);
 
 
 }
@@ -796,28 +479,13 @@ document.getElementById(
 else{
 
 
-finalStatus="FAIL";
-
-
-document.getElementById(
-"finalResult"
-).style.color="red";
+showFinalResult(
+"FAIL",
+"fail"
+);
 
 
 }
-
-
-
-
-
-
-document.getElementById(
-"finalResult"
-).innerHTML =
-
-
-"OVERALL RESULT : " + finalStatus;
-
 
 
 
@@ -828,116 +496,65 @@ document.getElementById(
 
 
 
-// ================= GRADE =================
+
+
+// FINAL RESULT
+
+
+function showFinalResult(text,type){
+
+
+
+let box =
+document.getElementById(
+"finalResult"
+);
+
+
+
+box.innerText =
+"OVERALL RESULT : "+text;
+
+
+box.className =
+"final-result "+type;
+
+
+
+}
+
+
+
+
+
+
+
+
+// GRADE
 
 
 function calculateGrade(mark){
 
 
-if(mark>=90){
 
+if(mark>=90)
 return "A+";
 
-}
 
-else if(mark>=80){
-
+if(mark>=80)
 return "A";
 
-}
 
-else if(mark>=70){
-
+if(mark>=70)
 return "B";
 
-}
 
-else if(mark>=60){
-
+if(mark>=60)
 return "C";
 
-}
-
-else if(mark>=50){
 
 return "D";
 
-}
-
-else{
-
-return "F";
-
-}
-
-
-} 
-// ======================================================
-// PART 3 : SHORT COURSE RESULT + PDF DOWNLOAD
-// ======================================================
-
-
-
-// ================= SHORT COURSE RESULT =================
-
-
-async function loadShortCourseResult(){
-
-
-try{
-
-
-let response =
-await fetch(SHORT_COURSE_RESULTS_URL);
-
-
-
-let csv =
-await response.text();
-
-
-
-let rows =
-convertCSV(csv);
-
-
-
-displayShortCourseResult(rows);
-
-
-
-}
-
-catch(error){
-
-
-console.log(error);
-
-
-
-document.getElementById(
-"passFailTable"
-).innerHTML =
-
-
-`
-<tr>
-
-<td colspan="2">
-
-Unable to load result
-
-</td>
-
-</tr>
-
-`;
-
-
-
-}
-
-
 
 }
 
@@ -948,227 +565,30 @@ Unable to load result
 
 
 
-// ================= DISPLAY SHORT COURSE RESULT =================
+// ================================
+// PDF DOWNLOAD
+// ================================
 
-
-function displayShortCourseResult(rows){
-
-
-
-let table = "";
-
-let overallResult = "PASS";
-
-
-
-
-
-for(let i=1;i<rows.length;i++){
-
-
-
-let data = rows[i];
-
-
-
-// FORMAT:
-//
-// SL NO
-// NAME
-// ADMISSION NO
-// COURSE
-// EXAM DATE
-// SUBJECT
-// RESULT
-// STATUS
-
-
-
-if(data[2].trim() === student.admissionNo){
-
-
-
-let subjectResult =
-data[6].trim().toUpperCase();
-
-
-
-
-if(subjectResult === "FAIL"){
-
-
-overallResult = "FAIL";
-
-
-}
-
-
-
-
-
-let resultColor =
-
-subjectResult==="PASS"
-?
-"green"
-:
-"red";
-
-
-
-
-
-table += `
-
-
-<tr>
-
-<td>
-
-${data[5]}
-
-</td>
-
-
-<td style="color:${resultColor};font-weight:bold">
-
-${subjectResult}
-
-</td>
-
-
-</tr>
-
-
-`;
-
-
-
-}
-
-
-
-}
-
-
-
-
-
-
-if(table===""){
-
-
-table =
-
-`
-<tr>
-
-<td colspan="2">
-
-No Result Found
-
-</td>
-
-</tr>
-
-`;
-
-
-
-}
-
-
-
-
-
-document.getElementById(
-"passFailTable"
-).innerHTML = table;
-
-
-
-
-
-
-
-document.getElementById(
-"finalResult"
-).innerHTML =
-
-"OVERALL RESULT : " + overallResult;
-
-
-
-
-
-document.getElementById(
-"finalResult"
-).style.color =
-
-overallResult==="PASS"
-?
-"green"
-:
-"red";
-
-
-
-}
-
-
-
-
-
-
-
-
-
-// ======================================================
-// PDF DOWNLOAD SYSTEM
-// ======================================================
 
 function downloadPDF(){
 
 
-const { jsPDF } = window.jspdf;
+
+const {jsPDF}=window.jspdf;
 
 
-let pdf = new jsPDF();
-
-
-
-let logo = new Image();
-
-
-logo.src = "images/a2z-logo.png";
+let pdf =
+new jsPDF();
 
 
 
-logo.onload = function(){
+pdf.setFontSize(18);
 
-
-
-// LOGO
-
-pdf.addImage(
-logo,
-"PNG",
-85,
-10,
-40,
-40
-);
-
-
-
-// TITLE
-
-pdf.setFontSize(16);
 
 pdf.text(
 "A2Z TECHNICAL INSTITUTE",
 105,
-65,
+25,
 {
 align:"center"
 }
@@ -1176,12 +596,14 @@ align:"center"
 
 
 
-pdf.setFontSize(13);
+pdf.setFontSize(12);
+
+
 
 pdf.text(
-"STUDENT RESULT CARD",
+"Student Result Card",
 105,
-78,
+40,
 {
 align:"center"
 }
@@ -1189,103 +611,44 @@ align:"center"
 
 
 
-// DETAILS
-
-let y = 100;
-
-
-pdf.setFontSize(11);
-
-
 pdf.text(
-"Name : " + student.name,
+"Name : "+student.name,
 20,
-y
-);
-
-
-y += 10;
-
-
-pdf.text(
-"Admission No : " + student.admissionNo,
-20,
-y
-);
-
-
-y += 10;
-
-
-pdf.text(
-"Course : " + student.course,
-20,
-y
-);
-
-
-y += 10;
-
-
-
-if(isPDAME){
-
-
-pdf.text(
-"Batch : " + student.examDate,
-20,
-y
-);
-
-
-y += 10;
-
-
-pdf.text(
-"Percentage : " +
-document.getElementById("percentage").innerText,
-20,
-y
-);
-
-
-}
-
-else{
-
-
-pdf.text(
-"Exam Date : " + student.examDate,
-20,
-y
-);
-
-
-}
-
-
-
-y += 20;
-
-
-
-pdf.text(
-document.getElementById("finalResult").innerText,
-20,
-y
+65
 );
 
 
 
-// SAVE PDF
+pdf.text(
+"Admission No : "+student.admissionNo,
+20,
+75
+);
+
+
+
+pdf.text(
+"Course : "+student.course,
+20,
+85
+);
+
+
+
+pdf.text(
+document.getElementById(
+"finalResult"
+).innerText,
+20,
+110
+);
+
+
 
 pdf.save(
-student.name + "_Result.pdf"
+student.name+"_Result.pdf"
 );
 
-
-
-};
 
 
 }
