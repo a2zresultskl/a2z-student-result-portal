@@ -263,25 +263,28 @@ body{
 /* DOWNLOAD BUTTON */
 
 
-.pdf-btn{
+.download-btn{
 
-    display:block;
-    margin:30px auto 0;
-    padding:14px 35px;
-    background:#a00000;
-    color:white;
-    border:none;
-    border-radius:10px;
-    font-size:16px;
-    font-weight:600;
-    cursor:pointer;
+display:block;
+margin:25px auto;
+padding:12px 35px;
+
+background:#a00000;
+color:white;
+
+border:none;
+border-radius:8px;
+
+font-size:16px;
+font-weight:600;
+
+cursor:pointer;
 
 }
 
+.download-btn:hover{
 
-.pdf-btn:hover{
-
-    background:#750000;
+background:#700000;
 
 }
 
