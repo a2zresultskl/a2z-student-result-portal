@@ -1,55 +1,258 @@
-// ==========================================
-// A2Z STUDENT RESULT PORTAL
+// ======================================
+// A2Z STUDENT RESULT PORTAL V2
 // LOGIN SYSTEM
-// ==========================================
-
-
-const loginForm = document.getElementById("loginForm");
+// ======================================
 
 
 
-loginForm.addEventListener("submit", function(event){
+// GOOGLE SHEET CSV LINK
+// Replace this with your published Google Sheet CSV link
 
-
-    event.preventDefault();
-
-
-
-    let admissionNo = document
-        .getElementById("admissionNo")
-        .value
-        .trim();
+const studentSheetURL =
+"https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/pub?output=csv";
 
 
 
-    // Empty Check
+
+// LOGIN FUNCTION
+
+function loginStudent(){
+
+
+
+    let admissionNo = 
+    document.getElementById("admissionNo")
+    .value
+    .trim()
+    .toUpperCase();
+
+
+
+    let message =
+    document.getElementById("message");
+
+
 
     if(admissionNo === ""){
 
 
-        alert("Please Enter Admission Number");
+        message.innerHTML =
+        `
+        <div class="alert alert-error">
+        Please enter Admission Number
+        </div>
+        `;
 
 
         return;
-
 
     }
 
 
 
-    // Store Admission Number
-
-    localStorage.setItem(
-        "studentAdmissionNo",
-        admissionNo
-    );
 
 
-
-    // Move to Result Page
-
-    window.location.href = "result.html";
+    message.innerHTML =
+    `
+    <div class="loader"></div>
+    `;
 
 
 
-});
+
+    fetch(studentSheetURL)
+
+
+
+    .then(response => response.text())
+
+
+
+    .then(data => {
+
+
+
+        let rows = data
+        .split("\n")
+        .slice(1);
+
+
+
+        let student = null;
+
+
+
+
+        rows.forEach(row=>{
+
+
+            let columns =
+            row.split(",");
+
+
+
+            let adm =
+            columns[2]
+            ?.trim()
+            .toUpperCase();
+
+
+
+            if(adm === admissionNo){
+
+
+                student = {
+
+
+                    name:
+                    columns[1],
+
+
+                    admissionNo:
+                    columns[2],
+
+
+                    course:
+                    columns[3],
+
+
+                    examDate:
+                    columns[4],
+
+
+                    subject:
+                    columns[5],
+
+
+                    result:
+                    columns[6],
+
+
+                    status:
+                    columns[7]
+
+
+
+                };
+
+
+            }
+
+
+
+        });
+
+
+
+
+
+
+        if(student === null){
+
+
+            message.innerHTML =
+
+            `
+            <div class="alert alert-error">
+
+            Student not found
+
+            </div>
+            `;
+
+
+            return;
+
+        }
+
+
+
+
+
+
+
+        // STATUS CHECK
+
+
+        if(
+        student.status
+        .trim()
+        .toUpperCase()
+        !== "ACTIVE"
+        ){
+
+
+            message.innerHTML =
+
+            `
+            <div class="alert alert-warning">
+
+            Result Access Restricted
+
+            </div>
+            `;
+
+
+            return;
+
+
+        }
+
+
+
+
+
+
+        // SAVE STUDENT DATA
+
+
+        localStorage.setItem(
+
+            "studentData",
+
+            JSON.stringify(student)
+
+        );
+
+
+
+
+
+
+        // GO RESULT PAGE
+
+
+        window.location.href =
+        "result.html";
+
+
+
+
+    })
+
+
+
+    .catch(error=>{
+
+
+        console.log(error);
+
+
+
+        message.innerHTML =
+
+        `
+        <div class="alert alert-error">
+
+        Server Error. Try Again.
+
+        </div>
+        `;
+
+
+
+    });
+
+
+
+}
