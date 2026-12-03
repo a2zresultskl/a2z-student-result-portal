@@ -400,8 +400,8 @@ let found = false;
 rows.forEach(row=>{
 
 
-let col =
-row.split(",");
+let col = 
+    row.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g);
 
 
 
