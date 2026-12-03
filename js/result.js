@@ -1013,7 +1013,7 @@ new Image();
 
 
 logo.src =
-"a2z-logo.png";
+"images/a2z-logo.png";";
 
 
 
