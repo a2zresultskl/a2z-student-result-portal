@@ -303,39 +303,61 @@ subjects
 
 // SUBJECT NAME
 
-
 function getSubjectName(index){
 
 
-let subjects = [
+let sem = 
+document.getElementById("semesterSelect").value;
 
-"Communicative English and Computer Fundamentals",
 
-"Basic Science and Mathematics",
+let subjects = [];
 
-"Hydraulics and Engine Technology",
 
-"Forklift Operations and Maintenance",
 
-"Engineering Drawing",
+if(sem === "SEM 1"){
 
-"Transmission System",
 
-"Automobile Engineering",
+subjects = [
 
-"Quality Control and Industrial Management",
+"COMMUNICATIVE ENGLISH AND COMPUTER FUNDAMENTALS",
 
-"Excavators and Crane Operation and Management"
+"BASIC SCIENCE AND MATHEMATICS",
+
+"HYDRAULICS AND ENGINE TECHNOLOGY",
+
+"FORKLIFT OPERATIONS AND MAINTENANCE",
+
+"ENGINEERING DRAWING"
 
 ];
+
+
+}
+
+else{
+
+
+subjects = [
+
+"TRANSMISSION SYSTEM",
+
+"AUTOMOBILE ENGINEERING",
+
+"QUALITY CONTROL AND INDUSTRIAL MANAGEMENT",
+
+"EXCAVATORS AND CRANE OPERATION AND MANAGEMENT"
+
+];
+
+
+}
+
 
 
 return subjects[index-6] || "Subject";
 
 
-
 }
-
 
 
 
