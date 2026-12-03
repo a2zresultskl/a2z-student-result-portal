@@ -568,128 +568,213 @@ function downloadPDF(){
 
 const { jsPDF } = window.jspdf;
 
-
 let pdf = new jsPDF("p","mm","a4");
 
+let pageWidth = pdf.internal.pageSize.getWidth();
 
 
-let y = 20;
-
-
+// ==============================
 // HEADER
+// ==============================
 
-pdf.setFontSize(18);
+
+pdf.setFillColor(160,0,0);
+
+pdf.rect(
+0,
+0,
+pageWidth,
+35,
+"F"
+);
+
+
+
+// LOGO
+
+let logo =
+document.querySelector(".result-header img").src;
+
+
+
+pdf.addImage(
+logo,
+"PNG",
+15,
+6,
+25,
+25
+);
+
+
+
+
+pdf.setTextColor(255,255,255);
+
+pdf.setFontSize(16);
 
 pdf.text(
 "A2Z TECHNICAL INSTITUTE",
-105,
-y,
-{
-align:"center"
-}
+55,
+15
 );
 
-
-y += 8;
-
-
-pdf.setFontSize(13);
-
-pdf.text(
-"STUDENT RESULT CARD",
-105,
-y,
-{
-align:"center"
-}
-);
-
-
-y += 15;
-
-
-
-// STUDENT DETAILS
 
 
 pdf.setFontSize(11);
 
+pdf.text(
+"STUDENT RESULT CARD",
+55,
+24
+);
+
+
+
+pdf.setTextColor(0,0,0);
+
+
+
+// ==============================
+// STUDENT DETAILS BOX
+// ==============================
+
+
+let y=50;
+
+
+
+pdf.setFontSize(12);
 
 pdf.text(
-"Student Name : "+student.name,
+"Student Details",
 20,
 y
 );
 
 
-y += 8;
+
+y+=8;
+
+
+
+pdf.roundRect(
+15,
+y,
+180,
+35,
+3,
+3
+);
+
+
+
+pdf.setFontSize(10);
+
+
+
+pdf.text(
+"Name : "+student.name,
+25,
+y+10
+);
+
 
 
 pdf.text(
 "Admission No : "+student.admissionNo,
-20,
-y
+25,
+y+18
 );
 
-
-y += 8;
 
 
 pdf.text(
 "Course : "+student.course,
-20,
-y
+110,
+y+10
 );
 
-
-y += 8;
 
 
 pdf.text(
-"Batch / Exam Date : "+student.examDate,
+"Batch : "+student.examDate,
+110,
+y+18
+);
+
+
+
+
+
+// ==============================
+// MARK TABLE
+// ==============================
+
+
+y+=50;
+
+
+
+pdf.setFontSize(12);
+
+
+pdf.text(
+"Academic Performance",
 20,
 y
 );
 
 
 
-y += 15;
+y+=8;
 
 
 
 // TABLE HEADER
 
 
-pdf.setFontSize(11);
+pdf.setFillColor(160,0,0);
 
+pdf.rect(
+15,
+y,
+180,
+10,
+"F"
+);
+
+
+
+pdf.setTextColor(255,255,255);
 
 pdf.text(
-"Subject",
-20,
-y
+"SUBJECT",
+22,
+y+7
 );
 
 
 pdf.text(
-"Mark",
-120,
-y
+"MARK",
+125,
+y+7
 );
 
 
 pdf.text(
-"Grade",
+"GRADE",
 160,
-y
+y+7
 );
 
 
 
-y += 8;
+pdf.setTextColor(0,0,0);
 
 
+y+=10;
 
-// GET TABLE DATA
 
 
 let rows =
@@ -707,21 +792,30 @@ row.querySelectorAll("td");
 
 
 
-if(data.length>0){
+if(data.length){
+
+
+pdf.rect(
+15,
+y,
+180,
+10
+);
+
 
 
 pdf.text(
 data[0].innerText.substring(0,35),
-20,
-y
+22,
+y+7
 );
 
 
 
 pdf.text(
 data[1].innerText,
-120,
-y
+130,
+y+7
 );
 
 
@@ -729,17 +823,15 @@ y
 pdf.text(
 data[2].innerText,
 160,
-y
+y+7
 );
 
 
 
-y += 7;
-
+y+=10;
 
 
 }
-
 
 
 });
@@ -748,55 +840,79 @@ y += 7;
 
 
 
-y += 10;
+// ==============================
+// SUMMARY BOX
+// ==============================
 
 
-// SUMMARY
+y+=15;
+
+
+
+pdf.roundRect(
+15,
+y,
+180,
+35,
+3,
+3
+);
+
+
+
+pdf.setFontSize(11);
 
 
 pdf.text(
 "Total Mark : "+
 document.getElementById("totalMark").innerText,
-20,
-y
+25,
+y+10
 );
-
-
-
-y += 8;
 
 
 
 pdf.text(
 "Percentage : "+
 document.getElementById("percentage").innerText,
-20,
-y
+25,
+y+20
 );
-
-
-
-y += 8;
 
 
 
 pdf.text(
 document.getElementById("finalResult").innerText,
-20,
-y
+110,
+y+15
 );
 
 
 
-y += 20;
 
+
+
+// ==============================
+// SIGNATURE
+// ==============================
 
 
 pdf.text(
 "Authorized Signature",
-150,
-y
+130,
+270
 );
+
+
+
+pdf.line(
+130,
+265,
+180,
+265
+);
+
+
 
 
 
