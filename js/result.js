@@ -607,7 +607,6 @@ logo,
 // LOGO TEMP OFF
 
 // logo disabled for testing
-
 pdf.setTextColor(255,255,255);
 
 pdf.setFont("helvetica","bold");
