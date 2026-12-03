@@ -11,6 +11,9 @@
 <title>A2Z Student Result</title>
 
 
+<link rel="icon" href="a2z-logo.png">
+
+
 <link rel="stylesheet" href="style.css">
 
 
@@ -23,10 +26,16 @@
 <body>
 
 
-<div class="container">
+<div class="page">
 
 
-<div class="logo">
+<div class="result-card">
+
+
+
+<!-- Logo -->
+
+<div class="logo-box">
 
 <img src="a2z-logo.png" alt="A2Z Logo">
 
@@ -34,18 +43,36 @@
 
 
 
-<h1>A2Z TECHNICAL INSTITUTE</h1>
+<h1>
+A2Z TECHNICAL INSTITUTE
+</h1>
 
 
-<h3>Student Result Portal</h3>
+<p class="portal-title">
+Student Result Portal
+</p>
 
 
 
 
 
-<div id="loading">
+<!-- Student Details -->
 
-Loading Result Please Wait...
+
+<div class="student-details">
+
+
+<h2>Student Details</h2>
+
+
+<div id="studentInfo">
+
+
+<p>Loading student details...</p>
+
+
+</div>
+
 
 </div>
 
@@ -53,32 +80,94 @@ Loading Result Please Wait...
 
 
 
-<div style="text-align:center;margin:20px;">
+<!-- Semester -->
 
 
-<select id="semesterSelect" onchange="filterSemester()">
+<div class="semester-box">
 
 
+<label>
+Select Semester
+</label>
 
-<option value="SEM 1">
 
-SEM 1
+<select id="semesterSelect">
 
+
+<option value="SEM1">
+Semester 1
 </option>
 
 
-
-<option value="SEM 2">
-
-SEM 2
-
+<option value="SEM2">
+Semester 2
 </option>
-
 
 
 </select>
 
 
+</div>
+
+
+
+
+
+<!-- Result Table -->
+
+
+<div class="table-container">
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+<th>
+Subject
+</th>
+
+
+<th>
+Mark
+</th>
+
+
+<th>
+Grade
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="resultTable">
+
+
+<tr>
+
+<td colspan="3">
+
+Loading Result...
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>
+
 
 </div>
 
@@ -86,7 +175,42 @@ SEM 2
 
 
 
-<div id="studentDetails">
+
+
+<!-- Summary -->
+
+
+<div class="summary">
+
+
+<p>
+
+Total Mark :
+<span id="totalMark">
+-
+</span>
+
+</p>
+
+
+<p>
+
+Percentage :
+<span id="percentage">
+-
+</span>
+
+</p>
+
+
+
+
+<h3 id="finalResult">
+
+-
+
+</h3>
+
 
 
 </div>
@@ -95,25 +219,9 @@ SEM 2
 
 
 
-<div id="fullResult">
 
 
-</div>
-
-
-
-
-
-<div id="summary">
-
-
-</div>
-
-
-
-
-
-<div style="text-align:center;">
+<!-- PDF Button -->
 
 
 <button onclick="downloadPDF()">
@@ -123,37 +231,17 @@ Download PDF
 </button>
 
 
-</div>
-
-
-
-
 
 </div>
 
 
 
+</div>
 
 
-
-
-<!-- PDF LIBRARY -->
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-
-
-
-
-
-<!-- RESULT SCRIPT -->
 
 
 <script src="result.js"></script>
-
 
 
 </body>
