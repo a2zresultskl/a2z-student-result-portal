@@ -568,68 +568,62 @@ function downloadPDF(){
 
 const { jsPDF } = window.jspdf;
 
-let pdf = new jsPDF("p","mm","a4");
+const pdf = new jsPDF("p", "mm", "a4");
 
-let pageWidth = pdf.internal.pageSize.getWidth();
+const pageWidth = pdf.internal.pageSize.getWidth();
+
+const logo = document.getElementById("a2zLogo");
 
 
-// ==============================
+
+// =====================
 // HEADER
-// ==============================
+// =====================
 
-
-pdf.setFillColor(160,0,0);
-
-pdf.rect(
-0,
-0,
-pageWidth,
-35,
-"F"
-);
+pdf.setFillColor(140,0,0);
+pdf.rect(0,0,pageWidth,35,"F");
 
 
 
-// LOGO
-
-let logoImg =
-document.getElementById("a2zLogo");
-
-
-let logo =
-logoImg.src;
-
+if(logo){
 
 pdf.addImage(
 logo,
 "PNG",
-15,
-6,
-25,
-25
+12,
+5,
+22,
+22
 );
 
+}
 
 
 
 pdf.setTextColor(255,255,255);
 
-pdf.setFontSize(16);
+pdf.setFont("helvetica","bold");
+
+pdf.setFontSize(18);
 
 pdf.text(
 "A2Z TECHNICAL INSTITUTE",
-55,
+40,
 15
 );
-
-
 
 pdf.setFontSize(11);
 
 pdf.text(
-"STUDENT RESULT CARD",
-55,
-24
+"Student Result Card",
+40,
+23
+);
+
+pdf.text(
+"www.a2zinstitute.in",
+40,
+29
 );
 
 
@@ -638,204 +632,117 @@ pdf.setTextColor(0,0,0);
 
 
 
-// ==============================
-// STUDENT DETAILS BOX
-// ==============================
 
-
-let y=50;
-
-
-
-pdf.setFontSize(12);
-
-pdf.text(
-"Student Details",
-20,
-y
-);
-
-
-
-y+=8;
-
-
+// =====================
+// STUDENT DETAILS CARD
+// =====================
 
 pdf.roundRect(
-15,
-y,
-180,
-35,
-3,
-3
+12,
+42,
+186,
+38,
+2,
+2
 );
 
 
+
+pdf.setFontSize(13);
+
+pdf.setFont("helvetica","bold");
+
+pdf.text(
+"Student Information",
+18,
+50
+);
+
+
+
+pdf.setFont("helvetica","normal");
 
 pdf.setFontSize(10);
 
 
 
 pdf.text(
-"Name : "+student.name,
-25,
-y+10
+"Student Name : " + student.name,
+18,
+60
 );
 
 
 
 pdf.text(
-"Admission No : "+student.admissionNo,
-25,
-y+18
+"Admission No : " + student.admissionNo,
+18,
+68
 );
 
 
 
 pdf.text(
-"Course : "+student.course,
+"Course : " + student.course,
 110,
-y+10
+60
 );
 
 
 
 pdf.text(
-"Batch : "+student.examDate,
+"Batch : " + student.examDate,
 110,
-y+18
+68
 );
 
 
 
+let y = 95;
+    
+// ======================
+// ACADEMIC PERFORMANCE
+// ======================
 
-
-// ==============================
-// MARK TABLE
-// ==============================
-
-
-y+=50;
-
-
-
-pdf.setFontSize(12);
-
+pdf.setFontSize(13);
+pdf.setFont("helvetica","bold");
 
 pdf.text(
 "Academic Performance",
-20,
+15,
 y
 );
 
-
-
-y+=8;
-
-
-
-// TABLE HEADER
-
-
-pdf.setFillColor(160,0,0);
-
-pdf.rect(
-15,
-y,
-180,
-10,
-"F"
-);
+y += 8;
 
 
 
-pdf.setTextColor(255,255,255);
-
-pdf.text(
-"SUBJECT",
-22,
-y+7
-);
-
-
-pdf.text(
-"MARK",
-125,
-y+7
-);
-
-
-pdf.text(
-"GRADE",
-160,
-y+7
-);
+let tableData = [];
 
 
 
-pdf.setTextColor(0,0,0);
+document
+.querySelectorAll("#resultTableBody tr")
+.forEach(row=>{
 
-
-y+=10;
-
-
-
-let rows =
-document.querySelectorAll(
-"#resultTableBody tr"
-);
-
-
-
-rows.forEach(row=>{
-
-
-let data =
+let td =
 row.querySelectorAll("td");
 
 
 
-if(data.length){
+if(td.length==3){
 
+tableData.push([
 
-pdf.rect(
-15,
-y,
-180,
-10
-);
+td[0].innerText,
 
+td[1].innerText,
 
+td[2].innerText
 
-pdf.text(
-data[0].innerText.substring(0,35),
-22,
-y+7
-);
-
-
-
-pdf.text(
-data[1].innerText,
-130,
-y+7
-);
-
-
-
-pdf.text(
-data[2].innerText,
-160,
-y+7
-);
-
-
-
-y+=10;
-
+]);
 
 }
-
 
 });
 
@@ -843,14 +750,83 @@ y+=10;
 
 
 
+pdf.autoTable({
+
+startY:y,
+
+head:[
+
+["Subject","Mark","Grade"]
+
+],
+
+body:tableData,
+
+theme:"grid",
+
+styles:{
+
+fontSize:10,
+
+cellPadding:3,
+
+halign:"center",
+
+valign:"middle"
+
+},
+
+headStyles:{
+
+fillColor:[140,0,0],
+
+textColor:255,
+
+fontStyle:"bold"
+
+},
+
+columnStyles:{
+
+0:{halign:"left",cellWidth:110},
+
+1:{cellWidth:30},
+
+2:{cellWidth:30}
+
+}
+
+});
+
+
+
+y = pdf.lastAutoTable.finalY + 10;
+
 // ==============================
+// RESULT SUMMARY BOX
+// ==============================
+
+
+pdf.setFontSize(13);
+
+pdf.setFont(
+"helvetica",
+"bold"
+);
+
+
+pdf.text(
+"Result Summary",
+15,
+y
+);
+
+
+y += 8;
+
+
+
 // SUMMARY BOX
-// ==============================
-
-
-y+=15;
-
-
 
 pdf.roundRect(
 15,
@@ -865,28 +841,147 @@ y,
 
 pdf.setFontSize(11);
 
+pdf.setFont(
+"helvetica",
+"normal"
+);
+
+
 
 pdf.text(
-"Total Mark : "+
+"Total Mark : " +
 document.getElementById("totalMark").innerText,
 25,
-y+10
+y+12
 );
 
 
 
 pdf.text(
-"Percentage : "+
+"Percentage : " +
 document.getElementById("percentage").innerText,
 25,
-y+20
+y+22
+);
+
+
+
+
+
+// RESULT STATUS
+
+
+let resultText =
+document.getElementById("finalResult")
+.innerText;
+
+
+
+if(resultText.includes("PASS")){
+
+
+pdf.setFillColor(
+0,
+150,
+0
+);
+
+
+}
+else{
+
+
+pdf.setFillColor(
+200,
+0,
+0
+);
+
+
+}
+
+
+
+pdf.roundRect(
+120,
+y+8,
+55,
+15,
+3,
+3,
+"F"
+);
+
+
+
+pdf.setTextColor(
+255,
+255,
+255
+);
+
+
+
+pdf.setFont(
+"helvetica",
+"bold"
 );
 
 
 
 pdf.text(
-document.getElementById("finalResult").innerText,
-110,
+resultText,
+147,
+y+18,
+{
+align:"center"
+}
+);
+
+
+
+pdf.setTextColor(
+0,
+0,
+0
+);
+
+
+
+
+
+// ==============================
+// SIGNATURE SECTION
+// ==============================
+
+
+y += 65;
+
+
+
+pdf.setFontSize(10);
+
+
+pdf.line(
+130,
+y,
+180,
+y
+);
+
+
+
+pdf.text(
+"Authorized Signature",
+132,
+y+8
+);
+
+
+
+pdf.text(
+"Academic Department",
+132,
 y+15
 );
 
@@ -894,35 +989,29 @@ y+15
 
 
 
+// ==============================
+// FOOTER
+// ==============================
 
-// ==============================
-// SIGNATURE
-// ==============================
+
+pdf.setFontSize(9);
+
 
 
 pdf.text(
-"Authorized Signature",
-130,
-270
+"A2Z Technical Institute | Official Student Result Portal",
+105,
+285,
+{
+align:"center"
+}
 );
 
 
 
-pdf.line(
-130,
-265,
-180,
-265
-);
-
-
-
+// SAVE PDF
 
 
 pdf.save(
 student.name+"_Result_Card.pdf"
 );
-
-
-
-}
