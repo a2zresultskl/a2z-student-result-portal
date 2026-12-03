@@ -1011,7 +1011,9 @@ align:"center"
 
 // SAVE PDF
 
-
 pdf.save(
 student.name+"_Result_Card.pdf"
 );
+
+
+}   // downloadPDF function close
