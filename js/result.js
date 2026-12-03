@@ -604,22 +604,9 @@ logo,
 );
 
 
-const logo = document.getElementById("a2zLogo");
+// LOGO TEMP OFF
 
-...
-
-if(logo){
-
-pdf.addImage(
-logo,
-"PNG",
-12,
-5,
-22,
-22
-);
-
-}
+// logo disabled for testing
 
 pdf.setTextColor(255,255,255);
 
