@@ -1,13 +1,15 @@
-// ======================================
+// ==========================================
 // A2Z STUDENT RESULT PORTAL
-// LOGIN SYSTEM - UPDATED VERSION
-// ======================================
+// LOGIN SYSTEM - FINAL UPDATED
+// ==========================================
 
 
-// GOOGLE SHEET (STUDENT DETAILS)
+// GOOGLE SHEET CSV LINK
 
 const studentSheetURL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vT763S5Y_gyrmZq8QjX94W9gUgwcGqEXCa2nr18mLdqWfALq9luGeE8sQwSSw0E0j3dB_2JSxJPDa5Q/pub?output=csv";
+
+
 
 
 
@@ -16,228 +18,281 @@ const studentSheetURL =
 function loginStudent(){
 
 
-    console.log("Login button clicked");
+console.log("Login button clicked");
 
 
-    const admissionInput =
-    document.getElementById("admissionNo");
 
+let admissionNo = 
+document.getElementById("admissionNo")
+.value
+.trim()
+.toUpperCase();
 
-    const message =
-    document.getElementById("message");
 
 
+let message =
+document.getElementById("message");
 
-    let admissionNo =
-    admissionInput.value
-    .trim()
-    .toUpperCase();
 
 
+if(admissionNo === ""){
 
-    if(admissionNo === ""){
 
+message.innerHTML =
+`
+<div class="alert alert-error">
+Enter Admission Number
+</div>
+`;
 
-        message.innerHTML =
-        `
-        <div class="alert alert-error">
-        Enter Admission Number
-        </div>
-        `;
+return;
 
-        return;
 
-    }
+}
 
 
 
-    message.innerHTML =
-    `
-    <div class="loader"></div>
-    `;
 
+message.innerHTML =
+`
+<div class="loader"></div>
+`;
 
 
-    fetch(studentSheetURL)
 
 
 
-    .then(response=>{
+fetch(studentSheetURL)
 
 
-        if(!response.ok){
 
-            throw new Error("Sheet connection failed");
+.then(response=>{
 
-        }
 
+if(!response.ok){
 
-        return response.text();
+throw new Error("Google Sheet not loading");
 
+}
 
-    })
 
+return response.text();
 
 
-    .then(data=>{
+})
 
 
-        console.log("Google Sheet Loaded");
 
+.then(csv=>{
 
 
-        let rows =
-        data.split("\n");
+console.log("Google Sheet Loaded");
 
 
 
-        let student = null;
+let rows =
+csv.split(/\r?\n/);
 
 
 
+let student=null;
 
-        for(let i=1;i<rows.length;i++){
 
 
+for(let i=1;i<rows.length;i++){
 
-            let columns =
-            rows[i]
-            .split(",")
-            .map(
-            item=>item
-            .replace(/"/g,"")
-            .trim()
-            );
 
 
+let columns =
+rows[i]
+.split(",")
+.map(value=>
+value
+.replace(/"/g,"")
+.trim()
+);
 
-            let sheetAdmission =
-            columns[2]
-            ?.toUpperCase();
 
 
+console.log(columns);
 
 
-            if(sheetAdmission === admissionNo){
 
 
+let sheetAdmission =
+columns[2]
+?
+columns[2]
+.trim()
+.toUpperCase()
+:
+"";
 
-                student = {
 
 
-                    name: columns[1],
 
-                    admissionNo: columns[2],
+if(
+sheetAdmission === admissionNo
+){
 
-                    course: columns[3],
 
-                    examDate: columns[4],
 
-                    subject: columns[5],
+student={
 
-                    result: columns[6],
 
-                    status: columns[7]
+name: columns[1] || "",
 
 
-                };
+admissionNo: columns[2] || "",
 
 
-                break;
+course: columns[3] || "",
 
 
-            }
+examDate: columns[4] || "",
 
 
+subject: columns[5] || "",
 
-        }
 
+result: columns[6] || "",
 
 
+status: columns[7] || ""
 
-        if(student === null){
 
 
+};
 
-            message.innerHTML =
-            `
-            <div class="alert alert-error">
-            Student Not Found
-            </div>
-            `;
 
 
-            return;
+break;
 
 
-        }
-
-
-
-
-
-        if(
-        student.status
-        .toUpperCase()
-        !==
-        "ACTIVE"
-        ){
-
-
-            message.innerHTML =
-            `
-            <div class="alert alert-warning">
-            Result Access Restricted
-            </div>
-            `;
-
-
-            return;
-
-
-        }
-
-
-
-
-        localStorage.setItem(
-            "studentData",
-            JSON.stringify(student)
-        );
-
-
-
-        window.location.href =
-        "result.html";
-
-
-
-    })
-
-
-
-    .catch(error=>{
-
-
-        console.error(error);
-
-
-
-        message.innerHTML =
-        `
-        <div class="alert alert-error">
-        Google Sheet Connection Error
-        </div>
-        `;
-
-
-    });
+}
 
 
 
 }
 
 
-// CHECK FILE LOADING
+
+
+
+
+if(student===null){
+
+
+
+message.innerHTML =
+`
+<div class="alert alert-error">
+
+Student Not Found
+
+</div>
+`;
+
+return;
+
+
+}
+
+
+
+
+
+console.log("Student Found",student);
+
+
+
+
+
+
+if(
+student.status
+.trim()
+.toUpperCase()
+!=="ACTIVE"
+
+){
+
+
+
+message.innerHTML =
+`
+<div class="alert alert-warning">
+
+Result Access Restricted
+
+</div>
+`;
+
+return;
+
+
+}
+
+
+
+
+
+
+// SAVE STUDENT DATA
+
+
+localStorage.setItem(
+
+"studentData",
+
+JSON.stringify(student)
+
+);
+
+
+
+
+
+
+// REDIRECT
+
+
+window.location.href =
+"result.html";
+
+
+
+
+})
+
+
+
+
+.catch(error=>{
+
+
+console.error(error);
+
+
+
+message.innerHTML =
+`
+<div class="alert alert-error">
+
+Google Sheet Connection Error
+
+</div>
+`;
+
+
+
+});
+
+
+
+}
+
+
+
 
 console.log("LOGIN JS LOADED");
