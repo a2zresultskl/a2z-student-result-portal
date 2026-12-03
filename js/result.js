@@ -1016,4 +1016,7 @@ student.name+"_Result_Card.pdf"
 );
 
 
-}   
+}
+
+
+console.log("RESULT JS LOADED");
