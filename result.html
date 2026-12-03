@@ -4,15 +4,18 @@
 <head>
 
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 
 <title>A2Z Student Result</title>
 
-<link rel="icon" href="a2z-logo.png">
 
 <link rel="stylesheet" href="style.css">
 
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 
 </head>
 
@@ -42,7 +45,7 @@ A2Z TECHNICAL INSTITUTE
 
 
 <p class="portal-title">
-Student Result Portal
+STUDENT RESULT CARD
 </p>
 
 
@@ -52,17 +55,12 @@ Student Result Portal
 <!-- STUDENT DETAILS -->
 
 
-<div class="student-details">
+<div class="student-details" id="studentInfo">
 
 
-<h2>Student Details</h2>
-
-
-<div id="studentInfo">
-
-<p>Loading...</p>
-
-</div>
+<p>
+Loading Student Details...
+</p>
 
 
 </div>
@@ -72,7 +70,9 @@ Student Result Portal
 
 
 
-<!-- SEMESTER -->
+
+<!-- SEMESTER SELECT -->
+
 
 <div id="semesterSection">
 
@@ -82,8 +82,7 @@ Select Semester
 </label>
 
 
-<select id="semesterSelect"
-onchange="changeSemester()">
+<select id="semesterSelect" onchange="changeSemester()">
 
 
 <option value="SEM 1">
@@ -93,11 +92,6 @@ SEM 1
 
 <option value="SEM 2">
 SEM 2
-</option>
-
-
-<option value="SEM 3">
-SEM 3
 </option>
 
 
@@ -112,15 +106,10 @@ SEM 3
 
 
 
-<!-- MARK RESULT TABLE -->
+<!-- MARK RESULT -->
 
 
 <div id="markResultSection">
-
-
-<h2>
-Subject Marks
-</h2>
 
 
 <table>
@@ -131,39 +120,27 @@ Subject Marks
 <tr>
 
 <th>
-SUBJECT
+Subject
 </th>
 
 
 <th>
-MARK
+Mark
 </th>
 
 
 <th>
-GRADE
+Grade
 </th>
 
 
 </tr>
-
 
 </thead>
 
 
+
 <tbody id="markTable">
-
-
-<tr>
-
-<td colspan="3">
-
-Loading Result...
-
-</td>
-
-
-</tr>
 
 
 </tbody>
@@ -171,6 +148,30 @@ Loading Result...
 
 </table>
 
+
+
+<div class="summary">
+
+
+<p>
+Total Mark :
+<span id="totalMark">
+0
+</span>
+</p>
+
+
+
+<p>
+Percentage :
+<span id="percentage">
+0%
+</span>
+</p>
+
+
+
+</div>
 
 
 </div>
@@ -181,15 +182,11 @@ Loading Result...
 
 
 
-<!-- PASS FAIL RESULT TABLE -->
+
+<!-- SHORT COURSE RESULT -->
 
 
-<div id="passFailSection">
-
-
-<h2>
-Subject Result
-</h2>
+<div id="passFailSection" style="display:none;">
 
 
 <table>
@@ -197,16 +194,15 @@ Subject Result
 
 <thead>
 
-
 <tr>
 
 <th>
-SUBJECT
+Subject
 </th>
 
 
 <th>
-RESULT
+Result
 </th>
 
 
@@ -219,18 +215,6 @@ RESULT
 <tbody id="passFailTable">
 
 
-<tr>
-
-<td colspan="2">
-
-Loading Result...
-
-</td>
-
-
-</tr>
-
-
 </tbody>
 
 
@@ -244,55 +228,15 @@ Loading Result...
 
 
 
+<h2 id="finalResult">
 
-
-<!-- SUMMARY -->
-
-
-<div class="summary">
-
-
-<p>
-
-Total Mark :
-<span id="totalMark">
--
-</span>
-
-
-</p>
-
-
-
-<p>
-
-Percentage :
-<span id="percentage">
--
-</span>
-
-
-</p>
-
-
-
-
-<h3 id="finalResult">
-
--
-
-</h3>
-
-
-</div>
+</h2>
 
 
 
 
 
-
-
-<!-- PDF -->
+<!-- PDF BUTTON -->
 
 
 <button onclick="downloadPDF()">
@@ -303,17 +247,20 @@ DOWNLOAD PDF
 
 
 
-
 </div>
 
 
 </div>
+
 
 
 
 
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+<script src="result.js"></script>
 
 
 </body>
