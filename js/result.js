@@ -139,16 +139,14 @@ subject : data[5],
 
 result : data[6],
 
-status : data[7]
-
+status : data[7].trim()
 
 };
 
 
 // ================= STATUS CHECK =================
 
-if(student.status.toUpperCase() !== "ACTIVE"){
-
+if(student.status.trim().toUpperCase() !== "ACTIVE"){
 
 document.body.innerHTML = `
 
