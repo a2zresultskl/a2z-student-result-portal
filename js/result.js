@@ -374,6 +374,9 @@ function loadOtherCourse(){
 let table =
 document.getElementById("resultTableBody");
 
+    
+console.log("TABLE:", table);
+console.log("ADMISSION:", student.admissionNo);
 
 table.innerHTML="";
 
@@ -441,8 +444,9 @@ let result =
 .replace(/"/g,"")
 .trim()
 .toUpperCase();
+    
 
-
+console.log("SUBJECT:", subject, "RESULT:", result);
 
 table.innerHTML +=`
 
