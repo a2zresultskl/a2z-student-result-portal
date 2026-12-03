@@ -604,12 +604,14 @@ logo,
 );
 
 
-let logoData =
-canvas.toDataURL("image/png");
+const logo = document.getElementById("a2zLogo");
 
+...
+
+if(logo){
 
 pdf.addImage(
-logoData,
+logo,
 "PNG",
 12,
 5,
