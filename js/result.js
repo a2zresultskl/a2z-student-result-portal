@@ -1129,29 +1129,20 @@ overallResult==="PASS"
 // PDF DOWNLOAD SYSTEM
 // ======================================================
 
-
-
 function downloadPDF(){
 
 
-
 const { jsPDF } = window.jspdf;
-
 
 
 let pdf = new jsPDF();
 
 
 
-
-
 let logo = new Image();
 
 
-
 logo.src = "images/a2z-logo.png";
-
-
 
 
 
@@ -1159,221 +1150,120 @@ logo.onload = function(){
 
 
 
-
-
 // LOGO
 
-
 pdf.addImage(
-
 logo,
-
 "PNG",
-
 85,
-
 10,
-
 40,
-
 40
-
 );
 
 
 
-
+// TITLE
 
 pdf.setFontSize(16);
 
-
-
 pdf.text(
-
 "A2Z TECHNICAL INSTITUTE",
-
 105,
-
 65,
-
 {
-
 align:"center"
-
 }
-
 );
 
 
 
-
-
-
-pdf.setFontSize(14);
-
-
+pdf.setFontSize(13);
 
 pdf.text(
-
 "STUDENT RESULT CARD",
-
 105,
-
 78,
-
 {
-
 align:"center"
-
 }
-
 );
 
 
 
+// DETAILS
 
+let y = 100;
 
 
 pdf.setFontSize(11);
 
 
-
-let y = 100;
-
-
-
-
 pdf.text(
-
 "Name : " + student.name,
-
 20,
-
 y
-
 );
-
 
 
 y += 10;
 
 
-
-
 pdf.text(
-
 "Admission No : " + student.admissionNo,
-
 20,
-
 y
-
 );
 
 
-
 y += 10;
-
-
 
 
 pdf.text(
-
 "Course : " + student.course,
-
 20,
-
 y
-
 );
 
 
-
-
-
-
 y += 10;
-
 
 
 
 if(isPDAME){
 
 
-
 pdf.text(
-
 "Batch : " + student.examDate,
-
 20,
-
 y
-
 );
-
 
 
 y += 10;
 
 
-
 pdf.text(
-
-"Total Mark : " +
-
-document.getElementById("totalMark").innerText,
-
-20,
-
-y
-
-);
-
-
-
-y += 10;
-
-
-
-
-pdf.text(
-
 "Percentage : " +
-
 document.getElementById("percentage").innerText,
-
 20,
-
 y
-
 );
-
 
 
 }
-
-
 
 else{
 
 
-
 pdf.text(
-
 "Exam Date : " + student.examDate,
-
 20,
-
 y
-
 );
 
 
-
 }
-
-
-
 
 
 
@@ -1381,34 +1271,23 @@ y += 20;
 
 
 
-
 pdf.text(
-
 document.getElementById("finalResult").innerText,
-
 20,
-
 y
-
 );
 
 
 
-
-
-
+// SAVE PDF
 
 pdf.save(
-
 student.name + "_Result.pdf"
-
 );
 
 
 
 };
-
-
 
 
 }
