@@ -364,8 +364,9 @@ return subjects[index-6] || "Subject";
 
 
 
-// OTHER COURSE
-
+// ===============================
+// OTHER COURSE RESULT
+// ===============================
 
 function loadOtherCourse(){
 
@@ -377,13 +378,10 @@ document.getElementById("resultTableBody");
 table.innerHTML="";
 
 
-let url = sem1URL;   // Non PDAME sheet etha aano ath replace cheyyuka
-
-
-
-fetch(url)
+fetch(sem1URL)
 
 .then(res=>res.text())
+
 
 .then(data=>{
 
@@ -394,6 +392,8 @@ data.split("\n").slice(1);
 
 
 let overall = "PASS";
+
+let found = false;
 
 
 
@@ -407,6 +407,7 @@ row.split(",");
 
 let adm =
 col[2]
+.replace(/"/g,"")
 .trim()
 .toUpperCase();
 
@@ -416,12 +417,23 @@ if(adm === student.admissionNo.toUpperCase()){
 
 
 
+found = true;
+
+
+
 let subject =
-col[5];
+col[5]
+.replace(/"/g,"")
+.trim();
+
 
 
 let result =
-col[6];
+col[6]
+.replace(/"/g,"")
+.trim()
+.toUpperCase();
+
 
 
 
@@ -443,17 +455,20 @@ ${subject}
 ${result}
 </td>
 
+
 </tr>
 
 `;
 
 
 
-if(result.trim().toUpperCase()=="FAIL"){
+
+if(result === "FAIL"){
 
 overall="FAIL";
 
 }
+
 
 
 }
@@ -464,6 +479,60 @@ overall="FAIL";
 
 
 
+
+// IF NO RESULT FOUND
+
+if(!found){
+
+
+table.innerHTML = `
+
+<tr>
+
+<td colspan="3">
+
+No Result Found
+
+</td>
+
+</tr>
+
+`;
+
+overall="FAIL";
+
+
+}
+
+
+
+
+
+
+
+// HIDE TOTAL AND PERCENTAGE
+
+document.querySelectorAll(".summary-box")[0]
+.style.display="none";
+
+
+document.querySelectorAll(".summary-box")[1]
+.style.display="none";
+
+
+
+
+// SHOW OVERALL GRADE
+
+document.getElementById("finalGrade")
+.innerText =
+overall;
+
+
+
+
+
+// FINAL RESULT
 
 showFinalResult(
 
@@ -475,22 +544,11 @@ overall.toLowerCase()
 
 
 
-document.getElementById("totalMark").innerText="-";
-
-
-document.getElementById("percentage").innerText="-";
-
-
-document.getElementById("finalGrade").innerText="-";
-
-
-
 });
 
 
+
 }
-
-
 
 
 
