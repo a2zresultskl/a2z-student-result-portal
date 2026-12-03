@@ -587,8 +587,29 @@ pdf.rect(0,0,pageWidth,35,"F");
 
 if(logo){
 
-pdf.addImage(
+let canvas = document.createElement("canvas");
+
+let ctx = canvas.getContext("2d");
+
+
+canvas.width = logo.width;
+
+canvas.height = logo.height;
+
+
+ctx.drawImage(
 logo,
+0,
+0
+);
+
+
+let logoData =
+canvas.toDataURL("image/png");
+
+
+pdf.addImage(
+logoData,
 "PNG",
 12,
 5,
@@ -597,8 +618,6 @@ logo,
 );
 
 }
-
-
 
 pdf.setTextColor(255,255,255);
 
