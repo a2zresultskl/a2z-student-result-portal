@@ -4,21 +4,15 @@
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 
 <title>A2Z Student Result</title>
 
-
 <link rel="icon" href="a2z-logo.png">
-
 
 <link rel="stylesheet" href="style.css">
 
-
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 
 </head>
 
@@ -32,8 +26,7 @@
 <div class="result-card">
 
 
-
-<!-- Logo -->
+<!-- LOGO -->
 
 <div class="logo-box">
 
@@ -56,7 +49,7 @@ Student Result Portal
 
 
 
-<!-- Student Details -->
+<!-- STUDENT DETAILS -->
 
 
 <div class="student-details">
@@ -67,9 +60,7 @@ Student Result Portal
 
 <div id="studentInfo">
 
-
-<p>Loading student details...</p>
-
+<p>Loading...</p>
 
 </div>
 
@@ -80,10 +71,10 @@ Student Result Portal
 
 
 
-<!-- Semester -->
 
+<!-- SEMESTER -->
 
-<div class="semester-box">
+<div id="semesterSection">
 
 
 <label>
@@ -91,16 +82,22 @@ Select Semester
 </label>
 
 
-<select id="semesterSelect">
+<select id="semesterSelect"
+onchange="changeSemester()">
 
 
-<option value="SEM1">
-Semester 1
+<option value="SEM 1">
+SEM 1
 </option>
 
 
-<option value="SEM2">
-Semester 2
+<option value="SEM 2">
+SEM 2
+</option>
+
+
+<option value="SEM 3">
+SEM 3
 </option>
 
 
@@ -113,10 +110,86 @@ Semester 2
 
 
 
-<!-- Result Table -->
 
 
-<div class="table-container">
+<!-- MARK RESULT TABLE -->
+
+
+<div id="markResultSection">
+
+
+<h2>
+Subject Marks
+</h2>
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>
+SUBJECT
+</th>
+
+
+<th>
+MARK
+</th>
+
+
+<th>
+GRADE
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+<tbody id="markTable">
+
+
+<tr>
+
+<td colspan="3">
+
+Loading Result...
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- PASS FAIL RESULT TABLE -->
+
+
+<div id="passFailSection">
+
+
+<h2>
+Subject Result
+</h2>
 
 
 <table>
@@ -128,17 +201,12 @@ Semester 2
 <tr>
 
 <th>
-Subject
+SUBJECT
 </th>
 
 
 <th>
-Mark
-</th>
-
-
-<th>
-Grade
+RESULT
 </th>
 
 
@@ -148,12 +216,12 @@ Grade
 </thead>
 
 
-<tbody id="resultTable">
+<tbody id="passFailTable">
 
 
 <tr>
 
-<td colspan="3">
+<td colspan="2">
 
 Loading Result...
 
@@ -177,7 +245,8 @@ Loading Result...
 
 
 
-<!-- Summary -->
+
+<!-- SUMMARY -->
 
 
 <div class="summary">
@@ -190,7 +259,9 @@ Total Mark :
 -
 </span>
 
+
 </p>
+
 
 
 <p>
@@ -199,6 +270,7 @@ Percentage :
 <span id="percentage">
 -
 </span>
+
 
 </p>
 
@@ -212,7 +284,6 @@ Percentage :
 </h3>
 
 
-
 </div>
 
 
@@ -221,22 +292,23 @@ Percentage :
 
 
 
-<!-- PDF Button -->
+<!-- PDF -->
 
 
 <button onclick="downloadPDF()">
 
-Download PDF
+DOWNLOAD PDF
 
 </button>
 
 
 
-</div>
-
-
 
 </div>
+
+
+</div>
+
 
 
 
