@@ -4,7 +4,6 @@
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>A2Z Student Result</title>
@@ -13,27 +12,35 @@
 <link rel="stylesheet" href="css/style.css">
 
 
+<!-- PDF Library -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
 </head>
+
 
 
 <body>
 
 
-<div class="page">
+
+<div class="result-page">
 
 
-<div class="result-card">
+
+<div class="result-card" id="resultCard">
 
 
 
 <!-- HEADER -->
 
-<div class="logo-box">
 
-<img src="images/a2z-logo.png" alt="A2Z Logo">
+<div class="result-header">
 
-</div>
 
+<img src="images/a2z-logo.png"
+alt="A2Z Logo">
 
 
 <h1>
@@ -41,9 +48,18 @@ A2Z TECHNICAL INSTITUTE
 </h1>
 
 
-<p class="portal-title">
+<p>
 STUDENT RESULT CARD
 </p>
+
+
+<span class="institute-badge">
+Official Result Portal
+</span>
+
+
+</div>
+
 
 
 
@@ -51,25 +67,65 @@ STUDENT RESULT CARD
 
 <!-- STUDENT DETAILS -->
 
-<div class="student-box">
+
+<h2 class="result-title">
+Student Information
+</h2>
 
 
-<h3>
-STUDENT DETAILS
-</h3>
+
+<div class="student-details">
 
 
-<div id="studentInfo" class="student-details">
 
-</div>
+<div class="detail-box">
 
-<p>
-Loading Student Details...
+<span>Name</span>
+
+<p id="studentName">
+-
 </p>
 
 </div>
 
 
+
+<div class="detail-box">
+
+<span>Admission No</span>
+
+<p id="admissionNo">
+-
+</p>
+
+</div>
+
+
+
+<div class="detail-box">
+
+<span>Course</span>
+
+<p id="course">
+-
+</p>
+
+</div>
+
+
+
+<div class="detail-box">
+
+<span>Batch / Exam Date</span>
+
+<p id="examDate">
+-
+</p>
+
+</div>
+
+
+
 </div>
 
 
@@ -77,46 +133,32 @@ Loading Student Details...
 
 
 
-
-<!-- SEMESTER SELECTION (PDAME ONLY) -->
-
-
-<div id="semesterSection">
+<!-- SEMESTER -->
 
 
-<h3>
-SEMESTER RESULT
-</h3>
+<div 
+class="semester-box"
+id="semesterBox">
 
 
 <label>
-Select Semester
+Semester
 </label>
 
 
-<select id="semesterSelect" onchange="changeSemester()">
+<select 
+id="semesterSelect"
+class="semester-select">
 
 
-
-<option value="SEM 1">
+<option>
 SEM 1
 </option>
 
 
-<option value="SEM 2">
+<option>
 SEM 2
 </option>
-
-
-<option value="SEM 3">
-SEM 3
-</option>
-
-
-<option value="SEM 4">
-SEM 4
-</option>
-
 
 
 </select>
@@ -130,24 +172,24 @@ SEM 4
 
 
 
-
-<!-- PDAME MARK RESULT -->
-
-
-<div id="markResultSection">
+<!-- RESULT TABLE -->
 
 
-<h3>
-MARK DETAILS
-</h3>
+<h2 class="result-title">
+Academic Performance
+</h2>
 
 
 
-<table>
+
+<div class="result-table-container">
+
+
+<table class="result-table">
+
 
 
 <thead>
-
 
 <tr>
 
@@ -168,12 +210,15 @@ Grade
 
 </tr>
 
-
 </thead>
 
 
 
-<tbody id="markTable">
+
+<tbody id="resultTableBody">
+
+
+<!-- DATA LOAD HERE -->
 
 
 </tbody>
@@ -182,6 +227,36 @@ Grade
 
 </table>
 
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SUMMARY -->
+
+
+<div class="result-summary">
+
+
+
+<div class="summary-box">
+
+<h3>
+Total
+</h3>
+
+<p id="totalMark">
+-
+</p>
+
+
+</div>
 
 
 
@@ -189,104 +264,37 @@ Grade
 
 <div class="summary-box">
 
-
-<p>
-
-<b>
-Total Mark :
-</b>
-
-<span id="totalMark">
-0
-</span>
-
-</p>
-
-
-
-
-<p>
-
-<b>
-Percentage :
-</b>
-
-<span id="percentage">
-0%
-</span>
-
-</p>
-
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<!-- OTHER COURSE RESULT -->
-
-
-<div id="passFailSection">
-
-
 <h3>
-SUBJECT RESULT
+Percentage
 </h3>
 
-
-
-<table>
-
-
-<thead>
-
-
-<tr>
-
-
-<th>
-Subject
-</th>
-
-
-<th>
-Result
-</th>
-
-
-</tr>
-
-
-</thead>
-
-
-
-
-<tbody id="passFailTable">
-
-
-</tbody>
-
-
-
-</table>
-
+<p id="percentage">
+-
+</p>
 
 
 </div>
 
 
 
+
+
+<div class="summary-box">
+
+<h3>
+Grade
+</h3>
+
+<p id="finalGrade">
+-
+</p>
+
+
+</div>
+
+
+
+</div>
 
 
 
@@ -297,17 +305,15 @@ Result
 <!-- FINAL RESULT -->
 
 
-<div class="final-box">
+<div 
+id="finalResult"
+class="final-result">
 
 
-<h2 id="finalResult">
-
-</h2>
+Result Loading...
 
 
 </div>
-
-
 
 
 
@@ -318,9 +324,13 @@ Result
 <!-- PDF BUTTON -->
 
 
-<button onclick="downloadPDF()">
+<button 
+class="pdf-btn"
+onclick="downloadPDF()">
 
-DOWNLOAD RESULT PDF
+
+Download PDF
+
 
 </button>
 
@@ -328,28 +338,25 @@ DOWNLOAD RESULT PDF
 
 
 
+<p class="footer">
+
+© 2026 A2Z Technical Institute
+
+</p>
+
+
 
 
 </div>
 
 
+
 </div>
 
 
 
 
 
-
-
-
-<!-- PDF LIBRARY -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-
-
-
-<!-- RESULT SCRIPT -->
 
 <script src="js/result.js"></script>
 
