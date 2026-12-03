@@ -370,39 +370,78 @@ return subjects[index-6] || "Subject";
 function loadOtherCourse(){
 
 
-
 let table =
-document.getElementById(
-"resultTableBody"
-);
-
+document.getElementById("resultTableBody");
 
 
 table.innerHTML="";
 
 
+let url = sem1URL;   // Non PDAME sheet etha aano ath replace cheyyuka
+
+
+
+fetch(url)
+
+.then(res=>res.text())
+
+.then(data=>{
+
+
+let rows =
+data.split("\n").slice(1);
+
+
+
+let overall = "PASS";
+
+
+
+rows.forEach(row=>{
+
+
+let col =
+row.split(",");
+
+
+
+let adm =
+col[2]
+.trim()
+.toUpperCase();
+
+
+
+if(adm === student.admissionNo.toUpperCase()){
+
+
+
+let subject =
+col[5];
+
 
 let result =
-student.result.toUpperCase();
+col[6];
 
 
 
-table.innerHTML +=`
+table.innerHTML += `
 
 <tr>
 
 <td>
-${student.subject}
+${subject}
 </td>
+
 
 <td>
 -
 </td>
 
+
 <td>
 ${result}
 </td>
-
 
 </tr>
 
@@ -410,33 +449,46 @@ ${result}
 
 
 
-if(result==="PASS"){
+if(result.trim().toUpperCase()=="FAIL"){
+
+overall="FAIL";
+
+}
+
+
+}
+
+
+});
+
+
+
 
 
 showFinalResult(
-"PASS",
-"pass"
+
+overall,
+
+overall.toLowerCase()
+
 );
 
 
+
+document.getElementById("totalMark").innerText="-";
+
+
+document.getElementById("percentage").innerText="-";
+
+
+document.getElementById("finalGrade").innerText="-";
+
+
+
+});
+
+
 }
-
-else{
-
-
-showFinalResult(
-"FAIL",
-"fail"
-);
-
-
-}
-
-
-
-}
-
-
 
 
 
