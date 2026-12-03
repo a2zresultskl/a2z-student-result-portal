@@ -592,9 +592,12 @@ pageWidth,
 
 // LOGO
 
-let logo =
-document.querySelector(".result-header img").src;
+let logoImg =
+document.getElementById("a2zLogo");
 
+
+let logo =
+logoImg.src;
 
 
 pdf.addImage(
