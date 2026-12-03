@@ -18,70 +18,53 @@ body{
 }
 
 
-/* MAIN PAGE */
-
 .page{
 
     width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
     padding:20px;
 
 }
 
 
 
-/* RESULT CARD */
+.login-card{
 
-.result-card{
-
-    max-width:850px;
-    margin:auto;
-
+    width:400px;
     background:white;
 
-    padding:40px;
+    padding:40px 35px;
 
     border-radius:20px;
 
     text-align:center;
 
-    box-shadow:0 8px 30px rgba(0,0,0,0.15);
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
 
 }
 
-
-
-/* LOGO */
-
-.logo-box{
-
-    text-align:center;
-
-    margin-bottom:15px;
-
-}
 
 
 .logo-box img{
 
     width:120px;
+    height:auto;
+
+    margin-bottom:20px;
 
 }
 
 
 
-
-
-/* TITLE */
-
 h1{
 
-    text-align:center;
-
-    font-size:28px;
+    font-size:22px;
 
     color:#b30000;
 
-    font-weight:700;
+    margin-bottom:10px;
 
 }
 
@@ -89,61 +72,19 @@ h1{
 
 .portal-title{
 
-    text-align:center;
+    color:#555;
 
     font-size:18px;
 
     margin-bottom:30px;
 
-    color:#555;
-
 }
 
 
 
+form{
 
-
-/* STUDENT DETAILS */
-
-.student-details{
-
-    background:#f8f8f8;
-
-    padding:20px;
-
-    border-radius:15px;
-
-    margin:auto;
-
-    width:90%;
-
-    text-align:center;
-
-}
-
-
-
-.student-details p{
-
-    margin:8px;
-
-    font-size:15px;
-
-}
-
-
-
-
-
-
-
-/* SEMESTER */
-
-#semesterSection{
-
-    margin:25px auto;
-
-    width:50%;
+    width:100%;
 
 }
 
@@ -151,125 +92,39 @@ h1{
 
 label{
 
+    display:block;
+
+    text-align:left;
+
     font-weight:600;
+
+    margin-bottom:8px;
 
 }
 
 
 
-select{
+input{
 
     width:100%;
 
-    padding:12px;
-
-    margin-top:10px;
-
-    border-radius:8px;
+    padding:13px;
 
     border:1px solid #ccc;
 
-}
+    border-radius:10px;
 
+    font-size:15px;
 
-
-
-
-/* TABLE */
-
-table{
-
-    width:90%;
-
-    margin:25px auto;
-
-    border-collapse:collapse;
+    margin-bottom:20px;
 
 }
 
-
-
-th{
-
-    background:#b30000;
-
-    color:white;
-
-    padding:12px;
-
-}
-
-
-
-td{
-
-    padding:12px;
-
-    border-bottom:1px solid #ddd;
-
-}
-
-
-
-
-
-/* SUMMARY */
-
-
-.summary{
-
-    width:50%;
-
-    margin:20px auto;
-
-    background:#f8f8f8;
-
-    padding:15px;
-
-    border-radius:12px;
-
-}
-
-
-
-.summary p{
-
-    font-size:16px;
-
-    margin:8px;
-
-    font-weight:600;
-
-}
-
-
-
-
-/* FINAL RESULT */
-
-
-#finalResult{
-
-    margin:25px;
-
-    font-size:22px;
-
-    font-weight:700;
-
-    text-align:center;
-
-}
-
-
-
-
-
-/* BUTTON */
 
 
 button{
 
-    width:250px;
+    width:100%;
 
     padding:14px;
 
@@ -281,9 +136,9 @@ button{
 
     color:white;
 
-    font-size:16px;
-
     font-weight:600;
+
+    font-size:16px;
 
     cursor:pointer;
 
@@ -299,41 +154,12 @@ button:hover{
 
 
 
+.footer{
 
+    margin-top:25px;
 
+    font-size:13px;
 
-/* MOBILE */
-
-@media(max-width:600px){
-
-
-.result-card{
-
-    padding:20px;
-
-}
-
-
-h1{
-
-    font-size:21px;
-
-}
-
-
-table{
-
-    width:100%;
-
-}
-
-
-#semesterSection,
-.summary{
-
-    width:90%;
-
-}
-
+    color:#777;
 
 }
