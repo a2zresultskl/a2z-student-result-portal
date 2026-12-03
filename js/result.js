@@ -145,7 +145,44 @@ status : data[7]
 };
 
 
+// ================= STATUS CHECK =================
 
+if(student.status.toUpperCase() !== "ACTIVE"){
+
+
+document.body.innerHTML = `
+
+<div class="result-card">
+
+
+<img src="images/a2z-logo.png" width="120">
+
+
+<h1>
+A2Z TECHNICAL INSTITUTE
+</h1>
+
+
+<h2>
+RESULT ACCESS RESTRICTED
+</h2>
+
+
+<p>
+Your result is currently restricted.
+Please contact institute office.
+</p>
+
+
+</div>
+
+`;
+
+
+return;
+
+
+}
 
 
 // COURSE CHECK
