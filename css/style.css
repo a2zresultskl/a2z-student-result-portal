@@ -1,253 +1,207 @@
-/* =====================================
-A2Z STUDENT RESULT PORTAL
-STANDARD RED & WHITE THEME
-===================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
 
 
-*{
+body {
 
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
+    min-height: 100vh;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+
+/* Main Page */
+
+.page {
+
+    width: 100%;
+    padding: 20px;
+
+}
+
+
+/* Login Card */
+
+.login-card {
+
+    width: 380px;
+    max-width: 100%;
+    margin: auto;
+    background: #ffffff;
+    padding: 35px 30px;
+    border-radius: 18px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.12);
+
+    text-align: center;
+
+    border-top: 6px solid #d71920;
+
+    animation: fadeIn 0.6s ease;
 
 }
 
 
 
-body{
+/* Logo */
 
-min-height:100vh;
+.logo-box {
 
-background:#ffffff;
+    width: 120px;
+    height: 120px;
 
-padding:20px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+
+.logo-box img {
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
 
 }
 
 
 
-/* MAIN CONTAINER */
+/* Institute Name */
 
-.container{
+h1 {
 
-width:95%;
+    font-size: 22px;
+    font-weight: 700;
 
-max-width:900px;
+    color: #d71920;
 
-margin:auto;
-
-background:white;
-
-padding:30px;
-
-border-radius:15px;
-
-border-top:6px solid #d71920;
-
-box-shadow:
-
-0 5px 20px rgba(0,0,0,0.12);
+    line-height: 1.4;
 
 }
 
 
 
-/* LOGO */
+.portal-title {
 
-.logo{
+    margin-top: 8px;
+    margin-bottom: 30px;
 
-text-align:center;
+    font-size: 16px;
 
-margin-bottom:15px;
+    color: #555;
 
-}
-
-
-.logo img{
-
-width:130px;
-
-height:auto;
-
-}
-
-
-
-
-
-/* HEADER */
-
-
-h1{
-
-text-align:center;
-
-color:#d71920;
-
-font-size:28px;
-
-font-weight:700;
-
-}
-
-
-
-h3{
-
-text-align:center;
-
-color:#333;
-
-margin:8px 0 20px;
-
-}
-
-
-
-
-
-/* SELECT BOX */
-
-
-select{
-
-padding:12px 20px;
-
-border:2px solid #d71920;
-
-border-radius:8px;
-
-font-size:15px;
-
-color:#333;
-
-background:white;
+    font-weight: 500;
 
 }
 
 
 
 
+/* Form */
 
-/* LOADING */
+form {
+
+    text-align: left;
+
+}
 
 
-#loading{
 
-display:none;
+label {
 
-text-align:center;
+    display: block;
 
-color:#d71920;
+    margin-bottom: 8px;
 
-font-weight:600;
+    font-size: 14px;
 
-margin:20px;
+    font-weight: 600;
+
+    color: #333;
+
+}
+
+
+
+input {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    border: 1px solid #ddd;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.3s;
+
+}
+
+
+
+input:focus {
+
+    border-color: #d71920;
+
+    box-shadow:
+    0 0 0 3px rgba(215,25,32,0.1);
 
 }
 
 
 
 
+/* Login Button */
 
-/* STUDENT DETAILS */
+button {
 
+    width: 100%;
 
-.student-card{
+    margin-top: 25px;
 
+    padding: 14px;
 
-background:#fff5f5;
+    border: none;
 
-border-left:5px solid #d71920;
+    border-radius: 10px;
 
-padding:20px;
+    background: #d71920;
 
-margin-top:20px;
+    color: white;
 
-border-radius:10px;
+    font-size: 16px;
 
-}
+    font-weight: 600;
 
+    cursor: pointer;
 
-
-.student-card p{
-
-
-margin:8px 0;
-
-font-size:15px;
-
-color:#333;
+    transition: 0.3s;
 
 }
 
 
 
+button:hover {
 
+    background: #a90000;
 
-/* RESULT TITLE */
-
-
-#fullResult h3{
-
-
-color:#d71920;
-
-font-size:20px;
-
-margin-top:25px;
-
-}
-
-
-
-
-
-/* RESULT TABLE */
-
-
-.result-table{
-
-width:100%;
-
-border-collapse:collapse;
-
-margin-top:15px;
-
-}
-
-
-
-.result-table th{
-
-
-background:#d71920;
-
-color:white;
-
-padding:12px;
-
-}
-
-
-
-.result-table td{
-
-
-border:1px solid #ddd;
-
-padding:12px;
-
-text-align:center;
-
-}
-
-
-
-.result-table tr:nth-child(even){
-
-background:#fff5f5;
+    transform: translateY(-2px);
 
 }
 
@@ -255,60 +209,39 @@ background:#fff5f5;
 
 
 
-/* SUMMARY */
+/* Footer */
 
+.footer {
 
-.summary-card{
+    margin-top: 30px;
 
+    font-size: 12px;
 
-background:#fff;
-
-border:2px solid #d71920;
-
-padding:20px;
-
-margin-top:20px;
-
-border-radius:12px;
-
-text-align:center;
-
-}
-
-
-
-.summary-card h3{
-
-color:#d71920;
+    color: #777;
 
 }
 
 
 
 
+/* Animation */
 
-/* PASS FAIL */
+@keyframes fadeIn {
 
+    from {
 
-.pass{
+        opacity: 0;
+        transform: translateY(20px);
 
-color:green;
-
-font-weight:700;
-
-font-size:20px;
-
-}
+    }
 
 
+    to {
 
-.fail{
+        opacity: 1;
+        transform: translateY(0);
 
-color:red;
-
-font-weight:700;
-
-font-size:20px;
+    }
 
 }
 
@@ -316,147 +249,23 @@ font-size:20px;
 
 
 
-/* BUTTON */
+/* Mobile */
+
+@media(max-width:480px){
 
 
-button{
+.login-card {
 
-
-background:#d71920;
-
-color:white;
-
-border:none;
-
-padding:13px 30px;
-
-border-radius:8px;
-
-font-size:16px;
-
-font-weight:600;
-
-cursor:pointer;
-
-margin-top:20px;
+    padding:30px 20px;
 
 }
 
 
+h1 {
 
-button:hover{
-
-
-background:#a90000;
-
+    font-size:20px;
 
 }
-
-
-
-
-
-/* MESSAGE BOX */
-
-
-.message-box{
-
-
-background:#fff3f3;
-
-border:1px solid #d71920;
-
-color:#d71920;
-
-padding:20px;
-
-text-align:center;
-
-border-radius:10px;
-
-margin-top:20px;
-
-font-weight:600;
-
-}
-
-
-
-
-/* RESTRICTED */
-
-
-.restricted-box{
-
-
-background:#fff0f0;
-
-border:2px solid red;
-
-color:red;
-
-padding:25px;
-
-text-align:center;
-
-border-radius:12px;
-
-}
-
-
-
-
-
-/* MOBILE */
-
-
-@media(max-width:600px){
-
-
-
-.container{
-
-padding:20px;
-
-width:100%;
-
-}
-
-
-
-h1{
-
-font-size:22px;
-
-}
-
-
-
-.logo img{
-
-width:100px;
-
-}
-
-
-
-.result-table th,
-.result-table td{
-
-padding:8px;
-
-font-size:13px;
-
-}
-
-
-
-button{
-
-width:100%;
-
-}
-
 
 
 }
