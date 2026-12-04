@@ -741,11 +741,16 @@ pdf.text(
 
 
 // ==========================
-// TABLE
+// TABLE DATA
 // ==========================
 
+let tableData = [];
 
-let tableData=[];
+let isOtherCourse =
+!(
+student.course.toUpperCase().includes("PDAME") ||
+student.course.toUpperCase().includes("PDDME")
+);
 
 
 
@@ -754,12 +759,26 @@ document
 .forEach(row=>{
 
 
-let td =
-row.querySelectorAll("td");
+let td = row.querySelectorAll("td");
 
 
 
-if(td.length==3){
+if(isOtherCourse && td.length==2){
+
+
+tableData.push([
+
+td[0].innerText,
+
+td[1].innerText
+
+]);
+
+
+}
+
+
+else if(!isOtherCourse && td.length==3){
 
 
 tableData.push([
@@ -780,15 +799,21 @@ td[2].innerText
 
 
 
-
-
 pdf.autoTable({
-
 
 startY:105,
 
 
 head:[
+
+isOtherCourse ?
+
+[
+"SUBJECT",
+"RESULT"
+]
+
+:
 
 [
 "SUBJECT",
@@ -805,30 +830,13 @@ body:tableData,
 theme:"grid",
 
 
-headStyles:{
-
-fillColor:[
-160,
-0,
-0
-],
-
-textColor:255
-
-},
-
-
 styles:{
 
 fontSize:10
 
 }
 
-
-
 });
-
-
 
 
 
