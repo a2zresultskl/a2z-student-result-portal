@@ -947,3 +947,114 @@ function gradeMark(mark){
     }
 
 }
+
+
+// =================================
+// CALCULATE RESULT
+// =================================
+
+function calculateResult(total, count){
+
+
+let percentage = 0;
+
+
+if(count > 0){
+
+percentage = 
+(total / (count * 100)) * 100;
+
+}
+
+
+
+let grade;
+
+
+if(percentage >= 90){
+
+grade = "A+";
+
+}
+else if(percentage >= 80){
+
+grade = "A";
+
+}
+else if(percentage >= 70){
+
+grade = "B+";
+
+}
+else if(percentage >= 60){
+
+grade = "B";
+
+}
+else if(percentage >= 50){
+
+grade = "C";
+
+}
+else{
+
+grade = "FAIL";
+
+}
+
+
+
+
+
+let totalBox =
+document.getElementById("totalMark");
+
+
+if(totalBox){
+
+totalBox.innerText = total;
+
+}
+
+
+
+let percentageBox =
+document.getElementById("percentage");
+
+
+if(percentageBox){
+
+percentageBox.innerText =
+percentage.toFixed(2)+"%";
+
+}
+
+
+
+let gradeBox =
+document.getElementById("finalGrade");
+
+
+if(gradeBox){
+
+gradeBox.innerText = grade;
+
+}
+
+
+
+let resultBox =
+document.getElementById("finalResult");
+
+
+if(resultBox){
+
+resultBox.innerText =
+"OVERALL RESULT : " +
+(grade==="FAIL" ? "FAIL" : "PASS");
+
+}
+
+
+
+}
