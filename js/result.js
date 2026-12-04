@@ -953,8 +953,7 @@ function gradeMark(mark){
 // CALCULATE RESULT
 // =================================
 
-function calculateResult(total, count){
-
+ // calculateResult(total,count);
 
 let percentage = 0;
 
