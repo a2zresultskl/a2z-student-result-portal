@@ -624,7 +624,42 @@ new jsPDF(
 let width =
 pdf.internal.pageSize.getWidth();
 
+let logo = document.getElementById("a2zLogo");
 
+
+if(logo){
+
+let canvas = document.createElement("canvas");
+
+let ctx = canvas.getContext("2d");
+
+
+canvas.width = logo.naturalWidth;
+
+canvas.height = logo.naturalHeight;
+
+
+ctx.drawImage(
+logo,
+0,
+0
+);
+
+
+let logoData =
+canvas.toDataURL("image/png");
+
+
+pdf.addImage(
+logoData,
+"PNG",
+15,
+7,
+25,
+25
+);
+
+}
 
 
 // HEADER
