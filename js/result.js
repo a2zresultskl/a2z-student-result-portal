@@ -959,7 +959,8 @@ function gradeMark(mark){
 // CALCULATE RESULT
 // =================================
 
- // calculateResult(total,count);
+function calculateResult(total,count){
+
 
 let percentage = 0;
 
@@ -1010,14 +1011,12 @@ else if(percentage >= 30){
 
 grade = "D+";
 
-}    
+}
 else{
 
 grade = "FAIL";
 
 }
-
-
 
 
 
@@ -1069,7 +1068,6 @@ resultBox.innerText =
 (grade==="FAIL" ? "FAIL" : "PASS");
 
 }
-
 
 
 }
