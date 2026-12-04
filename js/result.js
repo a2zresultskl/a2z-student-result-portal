@@ -529,51 +529,6 @@ err
 
 }
 
-// =================================
-// GRADE FUNCTION
-// =================================
-
-function getGrade(mark){
-
-
-if(mark >= 90){
-
-return "A+";
-
-}
-
-else if(mark >= 80){
-
-return "A";
-
-}
-
-else if(mark >= 70){
-
-return "B+";
-
-}
-
-else if(mark >= 60){
-
-return "B";
-
-}
-
-else if(mark >= 50){
-
-return "C";
-
-}
-
-else{
-
-return "FAIL";
-
-}
-
-
-}
 
 // ==========================================
 // PROFESSIONAL PDF DOWNLOAD
@@ -962,6 +917,52 @@ pdf.save(
 student.name+"_Result_Card.pdf"
 );
 
+
+
+}
+
+// =================================
+// GRADE FUNCTION
+// =================================
+
+function getGrade(mark){
+
+
+if(mark >= 90){
+
+return "A+";
+
+}
+
+else if(mark >= 80){
+
+return "A";
+
+}
+
+else if(mark >= 70){
+
+return "B+";
+
+}
+
+else if(mark >= 60){
+
+return "B";
+
+}
+
+else if(mark >= 50){
+
+return "C";
+
+}
+
+else{
+
+return "FAIL";
+
+}
 
 
 }
