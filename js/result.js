@@ -18,7 +18,9 @@ if(!student){
 
 
 // GOOGLE SHEET LINKS
-
+const sem1URL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vT763S5Y_gyrmZq8QjX94W9gUgwcGqEXCa2nr18mLdqWfALq9luGeE8sQwSSw0E0j3dB_2JSxJPDa5Q/pub?output=csv";
+    
 const sem1URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTo6Y5uupGDZ9jWYody4pmgMku_cHasO7sDyIh2PDnLLBpUmlm7-UxGbxO2pI0PHyIux_m8PvtCZJQE/pub?output=csv";
 
@@ -380,18 +382,16 @@ adm === student.admissionNo.toUpperCase()
 
 
 let subject =
-(col[5]||"")
+(col[col.length-3] || "")
 .replace(/"/g,"")
 .trim();
 
 
-
 let result =
-(col[6]||"")
+(col[col.length-2] || "")
 .replace(/"/g,"")
 .trim()
 .toUpperCase();
-
 
 
 if(subject){
