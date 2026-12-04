@@ -940,7 +940,13 @@ function gradeMark(mark){
         return "B";
     }
     else if(mark >= 50){
+        return "C+";
+    }
+    else if(mark >= 40){
         return "C";
+    }
+    else if(mark >= 30){
+        return "D+";
     }
     else{
         return "FAIL";
@@ -992,9 +998,19 @@ grade = "B";
 }
 else if(percentage >= 50){
 
+grade = "C+";
+
+}
+else if(percentage >= 40){
+
 grade = "C";
 
 }
+else if(percentage >= 30){
+
+grade = "D+";
+
+}    
 else{
 
 grade = "FAIL";
