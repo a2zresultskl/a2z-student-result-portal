@@ -24,6 +24,10 @@ if(!student){
 // GOOGLE SHEET LINKS
 
 
+const otherCourseURL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vT763S5Y_gyrmZq8QjX94W9gUgwcGqEXCa2nr18mLdqWfALq9luGeE8sQwSSw0E0j3dB_2JSxJPDa5Q/pub?output=csv";
+
+
 const sem1URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTo6Y5uupGDZ9jWYody4pmgMku_cHasO7sDyIh2PDnLLBpUmlm7-UxGbxO2pI0PHyIux_m8PvtCZJQE/pub?output=csv";
 
@@ -365,77 +369,77 @@ return subjects[index-6] || "Subject";
 
 
 // =================================
-// OTHER COURSE RESULT UPDATED
+// OTHER COURSE RESULT
 // =================================
 
 function loadOtherCourse(){
 
-let table = document.getElementById("resultTableBody");
 
-table.innerHTML = "";
-
-
-fetch(sem1URL)
-
-.then(res => res.text())
-
-.then(data => {
+let table =
+document.getElementById("resultTableBody");
 
 
-let rows = data.split("\n").slice(1);
-
-
-let overall = "PASS";
-
-let count = 0;
+table.innerHTML="";
 
 
 
-rows.forEach(row => {
+fetch(otherCourseURL)
+
+.then(res=>res.text())
+
+.then(data=>{
+
+
+let rows =
+data.split("\n").slice(1);
+
+
+let overall="PASS";
+
+let count=0;
+
+
+
+rows.forEach(row=>{
 
 
 if(!row.trim()) return;
 
 
 
-// CSV SAFE SPLIT
-
-let col = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
-
+let col =
+row.split(",");
 
 
-// ADMISSION NUMBER
 
-let admission = (col[2] || "")
+let admission =
+(col[2] || "")
 .replace(/"/g,"")
 .trim()
 .toUpperCase();
 
 
 
-
 if(
-admission.includes(
-student.admissionNo
+admission === student.admissionNo
 .trim()
 .toUpperCase()
-)
 ){
 
 
 
-let subject = (col[5] || "")
+let subject =
+(col[5] || "")
 .replace(/"/g,"")
 .trim();
 
 
 
-let result = (col[6] || "")
+let result =
+(col[6] || "")
 .replace(/"/g,"")
 .trim()
 .toUpperCase();
-
-
 
 
 
@@ -450,11 +454,9 @@ table.innerHTML +=`
 ${subject}
 </td>
 
-
 <td>
 ${result}
 </td>
-
 
 </tr>
 
@@ -462,18 +464,15 @@ ${result}
 
 count++;
 
-
 }
 
 
 
+if(result==="FAIL"){
 
-if(result === "FAIL"){
-
-overall = "FAIL";
+overall="FAIL";
 
 }
-
 
 
 }
@@ -486,28 +485,21 @@ overall = "FAIL";
 
 
 
-// OVERALL RESULT
-
-let grade =
-document.getElementById("finalGrade");
-
-
-if(grade){
-
-grade.innerText = overall;
-
-}
+document.getElementById("finalGrade")
+.innerText = overall;
 
 
 
+document.getElementById("finalResult")
+.innerText =
+"OVERALL RESULT : "+overall;
 
 
-// NO SUBJECT FOUND
 
-if(count === 0){
+if(count===0){
 
 
-table.innerHTML = `
+table.innerHTML=`
 
 <tr>
 
@@ -525,20 +517,17 @@ NO SUBJECT RESULT FOUND
 
 })
 
-.catch(error=>{
+.catch(err=>{
 
 console.log(
 "OTHER COURSE ERROR:",
-error
+err
 );
 
 });
 
 
 }
-
-
-
 
 
 // ==========================================
