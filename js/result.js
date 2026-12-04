@@ -24,6 +24,10 @@ if(!student){
 // GOOGLE SHEET LINKS
 
 
+const otherCourseURL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vT763S5Y_gyrmZq8QjX94W9gUgwcGqEXCa2nr18mLdqWfALq9luGeE8sQwSSw0E0j3dB_2JSxJPDa5Q/pub?output=csv";
+
+
 const sem1URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vTo6Y5uupGDZ9jWYody4pmgMku_cHasO7sDyIh2PDnLLBpUmlm7-UxGbxO2pI0PHyIux_m8PvtCZJQE/pub?output=csv";
 
@@ -254,7 +258,7 @@ ${mark}
 
 
 <td>
-${getGrade(mark)}
+${gradeMark(mark)}
 </td>
 
 
@@ -364,27 +368,82 @@ return subjects[index-6] || "Subject";
 
 
 
-// OTHER COURSE
-
+// =================================
+// OTHER COURSE RESULT
+// =================================
 
 function loadOtherCourse(){
 
 
-
 let table =
-document.getElementById(
-"resultTableBody"
-);
-
+document.getElementById("resultTableBody");
 
 
 table.innerHTML="";
 
 
 
-let result =
-student.result.toUpperCase();
+fetch(otherCourseURL)
 
+.then(res=>res.text())
+
+.then(data=>{
+
+
+let rows =
+data.split("\n").slice(1);
+
+
+let overall="PASS";
+
+let count=0;
+
+
+
+rows.forEach(row=>{
+
+
+if(!row.trim()) return;
+
+
+
+let col =
+row.split(",");
+
+
+
+let admission =
+(col[2] || "")
+.replace(/"/g,"")
+.trim()
+.toUpperCase();
+
+
+
+if(
+admission === student.admissionNo
+.trim()
+.toUpperCase()
+){
+
+
+
+let subject =
+(col[5] || "")
+.replace(/"/g,"")
+.trim();
+
+
+
+let result =
+(col[6] || "")
+.replace(/"/g,"")
+.trim()
+.toUpperCase();
+
+
+
+if(subject){
 
 
 table.innerHTML +=`
@@ -392,193 +451,83 @@ table.innerHTML +=`
 <tr>
 
 <td>
-${student.subject}
-</td>
-
-<td>
--
+${subject}
 </td>
 
 <td>
 ${result}
 </td>
 
+</tr>
+
+`;
+
+count++;
+
+}
+
+
+
+if(result==="FAIL"){
+
+overall="FAIL";
+
+}
+
+
+}
+
+
+
+});
+
+
+
+
+
+document.getElementById("finalGrade")
+.innerText = overall;
+
+
+
+document.getElementById("finalResult")
+.innerText =
+"OVERALL RESULT : "+overall;
+
+
+
+if(count===0){
+
+
+table.innerHTML=`
+
+<tr>
+
+<td colspan="2">
+NO SUBJECT RESULT FOUND
+</td>
 
 </tr>
 
 `;
 
+}
 
 
-if(result==="PASS"){
 
+})
 
-showFinalResult(
-"PASS",
-"pass"
+.catch(err=>{
+
+console.log(
+"OTHER COURSE ERROR:",
+err
 );
 
-
-}
-
-else{
-
-
-showFinalResult(
-"FAIL",
-"fail"
-);
+});
 
 
 }
-
-
-
-}
-
-
-
-
-
-
-
-
-// CALCULATE RESULT
-
-
-function calculateResult(total,count){
-
-
-
-let percentage =
-(
-total/(count*100)*100
-)
-.toFixed(2);
-
-
-
-document.getElementById(
-"totalMark"
-)
-.innerText =
-total;
-
-
-
-document.getElementById(
-"percentage"
-)
-.innerText =
-percentage+"%";
-
-
-
-document.getElementById(
-"finalGrade"
-)
-.innerText =
-getGrade(percentage);
-
-
-
-
-if(percentage>=40){
-
-
-showFinalResult(
-"PASS",
-"pass"
-);
-
-
-}
-
-else{
-
-
-showFinalResult(
-"FAIL",
-"fail"
-);
-
-
-}
-
-
-
-}
-
-
-
-
-
-
-
-// GRADE
-
-
-function getGrade(mark){
-
-
-mark=Number(mark);
-
-
-if(mark>=90)
-return "A+";
-
-
-if(mark>=80)
-return "A";
-
-
-if(mark>=70)
-return "B";
-
-
-if(mark>=60)
-return "C";
-
-
-return "D";
-
-
-
-}
-
-
-
-
-
-
-
-// FINAL RESULT
-
-
-function showFinalResult(text,type){
-
-
-let box =
-document.getElementById(
-"finalResult"
-);
-
-
-box.innerText =
-"OVERALL RESULT : "+text;
-
-
-box.className =
-"final-result "+type;
-
-
-
-}
-
-
-
-
-
 
 
 // ==========================================
@@ -792,11 +741,16 @@ pdf.text(
 
 
 // ==========================
-// TABLE
+// TABLE DATA
 // ==========================
 
+let tableData = [];
 
-let tableData=[];
+let isOtherCourse =
+!(
+student.course.toUpperCase().includes("PDAME") ||
+student.course.toUpperCase().includes("PDDME")
+);
 
 
 
@@ -805,12 +759,26 @@ document
 .forEach(row=>{
 
 
-let td =
-row.querySelectorAll("td");
+let td = row.querySelectorAll("td");
 
 
 
-if(td.length==3){
+if(isOtherCourse && td.length==2){
+
+
+tableData.push([
+
+td[0].innerText,
+
+td[1].innerText
+
+]);
+
+
+}
+
+
+else if(!isOtherCourse && td.length==3){
 
 
 tableData.push([
@@ -831,15 +799,21 @@ td[2].innerText
 
 
 
-
-
 pdf.autoTable({
-
 
 startY:105,
 
 
 head:[
+
+isOtherCourse ?
+
+[
+"SUBJECT",
+"RESULT"
+]
+
+:
 
 [
 "SUBJECT",
@@ -856,30 +830,13 @@ body:tableData,
 theme:"grid",
 
 
-headStyles:{
-
-fillColor:[
-160,
-0,
-0
-],
-
-textColor:255
-
-},
-
-
 styles:{
 
 fontSize:10
 
 }
 
-
-
 });
-
-
 
 
 
@@ -960,6 +917,157 @@ pdf.save(
 student.name+"_Result_Card.pdf"
 );
 
+
+
+}
+
+// =================================
+// GRADE FUNCTION
+// =================================
+
+function gradeMark(mark){
+
+    if(mark >= 90){
+        return "A+";
+    }
+    else if(mark >= 80){
+        return "A";
+    }
+    else if(mark >= 70){
+        return "B+";
+    }
+    else if(mark >= 60){
+        return "B";
+    }
+    else if(mark >= 50){
+        return "C+";
+    }
+    else if(mark >= 40){
+        return "C";
+    }
+    else if(mark >= 30){
+        return "D+";
+    }
+    else{
+        return "FAIL";
+    }
+
+}
+
+
+// =================================
+// CALCULATE RESULT
+// =================================
+
+function calculateResult(total,count){
+
+
+let percentage = 0;
+
+
+if(count > 0){
+
+percentage = 
+(total / (count * 100)) * 100;
+
+}
+
+
+
+let grade;
+
+
+if(percentage >= 90){
+
+grade = "A+";
+
+}
+else if(percentage >= 80){
+
+grade = "A";
+
+}
+else if(percentage >= 70){
+
+grade = "B+";
+
+}
+else if(percentage >= 60){
+
+grade = "B";
+
+}
+else if(percentage >= 50){
+
+grade = "C+";
+
+}
+else if(percentage >= 40){
+
+grade = "C";
+
+}
+else if(percentage >= 30){
+
+grade = "D+";
+
+}
+else{
+
+grade = "FAIL";
+
+}
+
+
+
+let totalBox =
+document.getElementById("totalMark");
+
+
+if(totalBox){
+
+totalBox.innerText = total;
+
+}
+
+
+
+let percentageBox =
+document.getElementById("percentage");
+
+
+if(percentageBox){
+
+percentageBox.innerText =
+percentage.toFixed(2)+"%";
+
+}
+
+
+
+let gradeBox =
+document.getElementById("finalGrade");
+
+
+if(gradeBox){
+
+gradeBox.innerText = grade;
+
+}
+
+
+
+let resultBox =
+document.getElementById("finalResult");
+
+
+if(resultBox){
+
+resultBox.innerText =
+"OVERALL RESULT : " +
+(grade==="FAIL" ? "FAIL" : "PASS");
+
+}
 
 
 }
